@@ -328,6 +328,18 @@
       "created_at": "2026-12-03T09:24:07.368Z",
       "sender": "ios",
       "is_cancelled": false
+    },
+    {
+      "id": "6b0782d3-923f-470b-bd28-82f82f8086b5",
+      "role": "user",
+      "content": "I attached an image: .antigravity/uploads/photo-1796329368-1.jpg.\n\nقم بتعديل حقل خباز باضافة البئر رقم 18  واخذ اعلى OT Prod من الفحوصات  مع الحفاظ ع التفاصيل الاخرى",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-03T20:23:42.886Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }

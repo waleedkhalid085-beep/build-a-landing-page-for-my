@@ -68,7 +68,7 @@
             <h1 id="appTitleHeading" class="text-lg sm:text-xl font-black text-white tracking-wide" data-i18n="appTitle">Khabbaz Oil Field - Peak Well Production Dashboard</h1>
             <span class="text-[11px] bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider" data-i18n="peakBadge">Highest OT Prod Rate Mode</span>
           </div>
-          <p id="appSubtitlePara" class="text-xs text-slate-400" data-i18n="appSubtitle">Strictly using the highest tested OT Prod Rate (and its exact test point parameters) for each of the 7 wells</p>
+          <p id="appSubtitlePara" class="text-xs text-slate-400" data-i18n="appSubtitle">Strictly using the highest tested OT Prod Rate (and its exact test point parameters) for each of the 8 wells</p>
         </div>
       </div>
 
@@ -129,15 +129,15 @@
           </button>
         </div>
         
-        <!-- Table Scope Toggle: 7 Peak Wells vs All 28 Tests -->
+        <!-- Table Scope Toggle: 8 Peak Wells vs All 32 Tests -->
         <div id="viewScopeToggleWrapper" class="flex items-center bg-slate-800 p-0.5 rounded-xl border border-slate-700 text-xs">
           <button id="btnViewPeak" onclick="setTableViewMode('peak')" class="px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow">
             <i class="fa-solid fa-crown text-slate-950"></i>
-            <span data-i18n="viewPeakBtn">Only Highest Tested OT Prod (7 Wells)</span>
+            <span id="btnViewPeakText" data-i18n="viewPeakBtn">Only Highest Tested OT Prod (8 Wells)</span>
           </button>
           <button id="btnViewAll" onclick="setTableViewMode('all')" class="px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center gap-2">
             <i class="fa-solid fa-list-check"></i>
-            <span data-i18n="viewAllBtn">All 28 Flow Test Points</span>
+            <span data-i18n="viewAllBtn">All 32 Flow Test Points</span>
           </button>
         </div>
 
@@ -146,7 +146,7 @@
       <!-- Scope Indicator Badge -->
       <div class="flex items-center gap-2 shrink-0 text-xs">
         <span class="text-slate-400" data-i18n="currentScopeLabel">Active Wells:</span>
-        <span id="scopeBadgeText" class="px-2.5 py-1 rounded-lg bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 font-bold font-mono">7 Khabbaz Wells (Natural Flow)</span>
+        <span id="scopeBadgeText" class="px-2.5 py-1 rounded-lg bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 font-bold font-mono">8 Khabbaz Wells (Natural Flow)</span>
       </div>
 
     </div>
@@ -163,31 +163,31 @@
         </div>
         <div>
           <div class="flex items-center gap-2.5 flex-wrap">
-            <span id="bannerTitleEl" class="text-lg font-black text-white" data-i18n="bannerTitle">Khabbaz Field Peak Capacity: 12,735 STB/D</span>
+            <span id="bannerTitleEl" class="text-lg font-black text-white" data-i18n="bannerTitle">Khabbaz Field Peak Capacity: 13,493 STB/D</span>
             <span id="bannerModePill" class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold font-mono">Peak OT Rate Sum</span>
           </div>
           <p id="bannerDescEl" class="text-xs text-slate-300 mt-1" data-i18n="bannerDesc">
-            Strictly calculated from the single highest tested OT Prod Rate row of each of the 7 wells (Well 35, 11, 33, 43, 25, 015, 22) and their corresponding parameters.
+            Strictly calculated from the single highest tested OT Prod Rate row of each of the 8 wells (Well 35, 11, 33, 43, 25, 015, 22, 18) and their corresponding parameters.
           </p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0 text-xs">
-        <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-amber-300 border border-slate-700 font-mono font-bold" id="bannerGasText">Total Gas: 33.16 MMSCFD</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 font-mono font-bold" id="bannerWellsCount">7 Wells Active</span>
+        <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-amber-300 border border-slate-700 font-mono font-bold" id="bannerGasText">Total Gas: 34.07 MMSCFD</span>
+        <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 font-mono font-bold" id="bannerWellsCount">8 Wells Active</span>
       </div>
     </div>
 
-    <!-- 7 Wells Breakdown Grid (Each Well with its exact Peak OT Test) -->
+    <!-- Wells Breakdown Grid (Each Well with its exact Peak OT Test) -->
     <section class="space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
           <i class="fa-solid fa-crown text-amber-400"></i>
-          <span id="gridTitleEl" data-i18n="gridTitle">The 7 Khabbaz Wells (Highest Tested OT Prod Rate & Parameters)</span>
+          <span id="gridTitleEl" data-i18n="gridTitle">The 8 Khabbaz Wells (Highest Tested OT Prod Rate & Parameters)</span>
         </h2>
         <span class="text-xs text-slate-500" data-i18n="gridSubtitle">Click any well card to filter the dashboard</span>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3" id="wellsPeakCards">
-        <!-- Dynamically rendered 7 cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3" id="wellsPeakCards">
+        <!-- Dynamically rendered cards -->
       </div>
     </section>
 
@@ -204,7 +204,7 @@
               <span data-i18n="filterWellLabel">Well No:</span>
             </span>
             <select id="wellFilterSelect" class="bg-slate-800 border border-slate-700 text-slate-200 text-sm rounded-xl px-3 py-1.5 focus:outline-none focus:border-sky-500 cursor-pointer">
-              <option value="ALL">All 7 Wells (الكل)</option>
+              <option value="ALL">All 8 Wells (الكل)</option>
               <option value="35">Well 35 (Peak: 2,671 STB/D)</option>
               <option value="11">Well 11 (Peak: 2,459 STB/D)</option>
               <option value="33">Well 33 (Peak: 2,246 STB/D)</option>
@@ -212,6 +212,7 @@
               <option value="25">Well 25 (Peak: 1,169 STB/D)</option>
               <option value="015">Well 015 (Peak: 1,147 STB/D)</option>
               <option value="22">Well 22 (Peak: 958 STB/D)</option>
+              <option value="18">Well 18 (Peak: 758 STB/D)</option>
             </select>
           </div>
 
@@ -249,7 +250,7 @@
       <!-- KPI 1: Active Wells -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-sky-500/50 transition">
         <div class="text-xs text-slate-400 font-medium" data-i18n="kpiWellsTitle">Monitored Wells</div>
-        <div class="text-2xl font-black text-sky-400 mt-1" id="kpiWellsCount">7</div>
+        <div class="text-2xl font-black text-sky-400 mt-1" id="kpiWellsCount">8</div>
         <div class="text-[11px] text-slate-500 mt-1" id="kpiWellsSubtitle" data-i18n="kpiWellsSubtitle">Khabbaz Field Wells</div>
         <i class="fa-solid fa-bore-hole absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-sky-500/10 transition"></i>
       </div>
@@ -257,7 +258,7 @@
       <!-- KPI 2: Total Oil Production (Strict Peak Sum) -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-emerald-500/50 transition">
         <div class="text-xs text-slate-400 font-medium" id="kpiOilTitle" data-i18n="kpiOilTitlePeak">Peak Field Oil Prod</div>
-        <div class="text-2xl font-black text-emerald-400 mt-1" id="kpiTotalOil">12,735 <span class="text-xs text-slate-400 font-normal">STB/D</span></div>
+        <div class="text-2xl font-black text-emerald-400 mt-1" id="kpiTotalOil">13,493 <span class="text-xs text-slate-400 font-normal">STB/D</span></div>
         <div class="text-[11px] text-slate-500 mt-1" id="kpiOilSubtitle">Sum of Highest OT Tests</div>
         <i class="fa-solid fa-barrel-oil absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-emerald-500/10 transition"></i>
       </div>
@@ -265,7 +266,7 @@
       <!-- KPI 3: Total Gas Rate / Gas Injection -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-amber-500/50 transition">
         <div class="text-xs text-slate-400 font-medium" id="kpiGasTitle" data-i18n="kpiGasTitlePeak">Peak Gas Flow Rate</div>
-        <div class="text-2xl font-black text-amber-400 mt-1" id="kpiTotalGas">33.16 <span class="text-xs text-slate-400 font-normal">MMSCFD</span></div>
+        <div class="text-2xl font-black text-amber-400 mt-1" id="kpiTotalGas">34.07 <span class="text-xs text-slate-400 font-normal">MMSCFD</span></div>
         <div class="text-[11px] text-slate-500 mt-1" id="kpiGasSubtitle">At Highest Oil Flows</div>
         <i class="fa-solid fa-fire-flame-simple absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-amber-500/10 transition"></i>
       </div>
@@ -273,7 +274,7 @@
       <!-- KPI 4: Avg WHP -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-indigo-500/50 transition">
         <div class="text-xs text-slate-400 font-medium" id="kpiWhpTitle" data-i18n="kpiWhpTitle">Avg Wellhead Pressure</div>
-        <div class="text-2xl font-black text-indigo-400 mt-1" id="kpiAvgWHP">1,202 <span class="text-xs text-slate-400 font-normal">Psig</span></div>
+        <div class="text-2xl font-black text-indigo-400 mt-1" id="kpiAvgWHP">1,211 <span class="text-xs text-slate-400 font-normal">Psig</span></div>
         <div class="text-[11px] text-slate-500 mt-1" id="kpiWhpSubtitle">WHP Psig</div>
         <i class="fa-solid fa-gauge-high absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-indigo-500/10 transition"></i>
       </div>
@@ -281,7 +282,7 @@
       <!-- KPI 5: Avg API / G.L Press -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-purple-500/50 transition">
         <div class="text-xs text-slate-400 font-medium" id="kpi5Title" data-i18n="kpiApiTitle">Avg Crude Oil Gravity</div>
-        <div class="text-2xl font-black text-purple-400 mt-1" id="kpiAvgAPI">34.4° <span class="text-xs text-slate-400 font-normal">API</span></div>
+        <div class="text-2xl font-black text-purple-400 mt-1" id="kpiAvgAPI">34.1° <span class="text-xs text-slate-400 font-normal">API</span></div>
         <div class="text-[11px] text-slate-500 mt-1" id="kpi5Subtitle">Light / Medium Crude</div>
         <i id="kpi5Icon" class="fa-solid fa-flask absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-purple-500/10 transition"></i>
       </div>
@@ -289,7 +290,7 @@
       <!-- KPI 6: Water Production / Total Deviation -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-cyan-500/50 transition">
         <div class="text-xs text-slate-400 font-medium" id="kpi6Title" data-i18n="kpiWaterTitle">Produced Water</div>
-        <div class="text-2xl font-black text-cyan-400 mt-1" id="kpiTotalWater">15.5 <span class="text-xs text-slate-400 font-normal">STB/D</span></div>
+        <div class="text-2xl font-black text-cyan-400 mt-1" id="kpiTotalWater">180.9 <span class="text-xs text-slate-400 font-normal">STB/D</span></div>
         <div class="text-[11px] text-slate-500 mt-1" id="kpi6Subtitle">Water Rate</div>
         <i id="kpi6Icon" class="fa-solid fa-droplet absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-cyan-500/10 transition"></i>
       </div>
@@ -323,7 +324,7 @@
               <i class="fa-solid fa-chart-pie text-purple-400"></i>
               <span id="chart2TitleText">Peak Well Production Share (%)</span>
             </h3>
-            <p class="text-xs text-slate-400" id="chart2Subtitle">Percentage contribution of each well to total capacity (12,735 STB/D)</p>
+            <p class="text-xs text-slate-400" id="chart2Subtitle">Percentage contribution of each well to total capacity (13,493 STB/D)</p>
           </div>
         </div>
         <div class="relative h-72">
@@ -375,14 +376,14 @@
             <i class="fa-solid fa-table-list"></i>
           </div>
           <div>
-            <h3 class="font-bold text-white text-base" id="tableMainTitle" data-i18n="tableTitlePeak">Highest Tested OT Prod Records (7 Wells)</h3>
+            <h3 class="font-bold text-white text-base" id="tableMainTitle" data-i18n="tableTitlePeak">Highest Tested OT Prod Records (8 Wells)</h3>
             <p class="text-xs text-slate-400" id="tableMainSubtitle" data-i18n="tableSubtitlePeak">Showing each well's single highest production test row with exact test point parameters</p>
           </div>
         </div>
         
         <div class="flex items-center gap-2 text-xs">
           <span class="text-slate-400" data-i18n="tableShowing">Showing:</span>
-          <span class="font-black text-amber-400 text-sm px-2 py-0.5 rounded bg-amber-950/60 border border-amber-800/60 font-mono" id="filteredRowsCount">7</span>
+          <span class="font-black text-amber-400 text-sm px-2 py-0.5 rounded bg-amber-950/60 border border-amber-800/60 font-mono" id="filteredRowsCount">8</span>
           <span class="text-slate-400" data-i18n="tableRecords">records</span>
         </div>
       </div>
@@ -500,7 +501,7 @@
             <i class="fa-solid fa-file-csv text-emerald-400"></i>
             <span id="pbiExportTitleEl" data-i18n="pbiExportTitle">Cleaned Khabbaz Peak Dataset (CSV)</span>
           </h4>
-          <p class="text-xs text-slate-400" data-i18n="pbiExportDesc">The 7 wells peak production dataset ready for immediate Power BI model ingestion:</p>
+          <p id="pbiExportDescEl" class="text-xs text-slate-400" data-i18n="pbiExportDesc">The 8 wells peak production dataset ready for immediate Power BI model ingestion:</p>
           <button id="downloadPbiCsvBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition">
             <i class="fa-solid fa-download"></i>
             <span id="downloadDatasetBtnText" data-i18n="downloadDatasetBtn">Download Khabbaz_Peak_Wells_Data.csv</span>
@@ -526,7 +527,7 @@
     // -------------------------------------------------------------
     // 1. Datasets
     // -------------------------------------------------------------
-    // PRIMARY: Strictly the 7 Peak Well Records
+    // PRIMARY: Strictly the 8 Peak Well Records
     const peakDataset = [
   {
     "well": "33",
@@ -660,9 +661,28 @@
     "spGr": 0.84,
     "api": 36.9,
     "bsw": 0.0
+  },
+  {
+    "well": "18",
+    "field": "Khabbaz",
+    "fieldAr": "حقل خباز",
+    "date": "14/11/2026",
+    "choke": "22/64",
+    "otChoke": "NA",
+    "type": "T",
+    "whp": 1167.0,
+    "nocProd": 350.0,
+    "otProdRate": 758.0,
+    "deviation": 408.0,
+    "prodWHP": 1163.0,
+    "gasRate": 0.91,
+    "water": 29.2,
+    "spGr": 0.864,
+    "api": 32.4,
+    "bsw": 3.5
   }
 ];
-    // SECONDARY: All 28 test records if user toggles to view them
+    // SECONDARY: All 32 test records if user toggles to view them
     const allDataset = [
   {
     "well": "33",
@@ -1195,6 +1215,82 @@
     "spGr": 0.84,
     "api": 36.9,
     "bsw": 0.0
+  },
+  {
+    "well": "18",
+    "field": "Khabbaz",
+    "fieldAr": "حقل خباز",
+    "date": "14/11/2026",
+    "choke": "22/64",
+    "otChoke": "NA",
+    "type": "T",
+    "whp": 1167.0,
+    "nocProd": 350.0,
+    "otProdRate": 758.0,
+    "deviation": 408.0,
+    "prodWHP": 1163.0,
+    "gasRate": 0.91,
+    "water": 29.2,
+    "spGr": 0.864,
+    "api": 32.4,
+    "bsw": 3.5
+  },
+  {
+    "well": "18",
+    "field": "Khabbaz",
+    "fieldAr": "حقل خباز",
+    "date": "15/11/2026",
+    "choke": "20/64",
+    "otChoke": "NA",
+    "type": "T",
+    "whp": 1167.0,
+    "nocProd": 350.0,
+    "otProdRate": 755.0,
+    "deviation": 405.0,
+    "prodWHP": 1204.0,
+    "gasRate": 0.959,
+    "water": 13.0,
+    "spGr": 0.845,
+    "api": 36.0,
+    "bsw": 1.6
+  },
+  {
+    "well": "18",
+    "field": "Khabbaz",
+    "fieldAr": "حقل خباز",
+    "date": "15/11/2026",
+    "choke": "18/64",
+    "otChoke": "NA",
+    "type": "T",
+    "whp": 1167.0,
+    "nocProd": 350.0,
+    "otProdRate": 700.0,
+    "deviation": 350.0,
+    "prodWHP": 1215.0,
+    "gasRate": 0.875,
+    "water": 7.2,
+    "spGr": 0.847,
+    "api": 35.6,
+    "bsw": 1.0
+  },
+  {
+    "well": "18",
+    "field": "Khabbaz",
+    "fieldAr": "حقل خباز",
+    "date": "16/11/2026",
+    "choke": "16/64",
+    "otChoke": "NA",
+    "type": "T",
+    "whp": 1167.0,
+    "nocProd": 350.0,
+    "otProdRate": 509.0,
+    "deviation": 159.0,
+    "prodWHP": 1241.0,
+    "gasRate": 0.616,
+    "water": 5.2,
+    "spGr": 0.837,
+    "api": 37.5,
+    "bsw": 1.0
   }
 ];
 
@@ -1337,7 +1433,7 @@
 
     let activeField = 'khabbaz'; // 'khabbaz' or 'jabal_bur'
     let activeDataset = [...peakDataset];
-    let tableViewMode = 'peak'; // 'peak' (default, 7 rows) or 'all' (28 rows for Khabbaz)
+    let tableViewMode = 'peak'; // 'peak' (default, 8 rows for Khabbaz / 7 for Jabal Bur) or 'all' (32 rows for Khabbaz)
     let selectedWell = 'ALL';
     let currentLang = localStorage.getItem('dashboard_lang') || 'en';
     let charts = {};
@@ -1352,22 +1448,23 @@
         appTitle: "Khabbaz Oil Field - Peak Well Production Dashboard",
         appTitleJabalBur: "Jabal Bur Oil Field - Peak Well Production Dashboard",
         peakBadge: "Highest OT Prod Rate Mode",
-        appSubtitle: "Strictly using the highest tested OT Prod Rate (and its exact test point parameters) for each of the 7 wells",
+        appSubtitle: "Strictly using the highest tested OT Prod Rate (and its exact test point parameters) for each of the 8 wells",
         appSubtitleJabalBur: "Strictly using the highest tested OT Prod Rate (Gas Lift) and exact parameters for each of the 7 wells",
         powerBiHubBtn: "Power BI Hub",
         uploadExcelBtn: "Upload Excel (.xlsx)",
         exportCsvBtn: "Export CSV",
         printBtn: "Print",
-        viewPeakBtn: "Only Highest Tested OT Prod (7 Wells)",
-        viewAllBtn: "All 28 Flow Test Points",
+        viewPeakBtn: "Only Highest Tested OT Prod (8 Wells)",
+        viewPeakBtnJabalBur: "Only Highest Tested OT Prod (7 Wells)",
+        viewAllBtn: "All 32 Flow Test Points",
         currentScopeLabel: "Active Wells:",
-        scopeKhabbaz: "7 Khabbaz Wells (Natural Flow)",
+        scopeKhabbaz: "8 Khabbaz Wells (Natural Flow)",
         scopeJabalBur: "7 Jabal Bur Wells (Gas Lift)",
-        bannerTitle: "Khabbaz Field Peak Capacity: 12,735 STB/D",
+        bannerTitle: "Khabbaz Field Peak Capacity: 13,493 STB/D",
         bannerTitleJabalBur: "Jabal Bur Field Peak Capacity: 6,232 STB/D",
-        bannerDesc: "Strictly calculated from the single highest tested OT Prod Rate row of each of the 7 wells (Well 35, 11, 33, 43, 25, 015, 22) and their corresponding parameters.",
+        bannerDesc: "Strictly calculated from the single highest tested OT Prod Rate row of each of the 8 wells (Well 35, 11, 33, 43, 25, 015, 22, 18) and their corresponding parameters.",
         bannerDescJabalBur: "Strictly calculated from the highest tested OT Prod Rate (Gas Lift) row of each of the 7 wells (Well 280, 423, 426, 263, 422, 259, 276) and their corresponding parameters.",
-        gridTitle: "The 7 Khabbaz Wells (Highest Tested OT Prod Rate & Parameters)",
+        gridTitle: "The 8 Khabbaz Wells (Highest Tested OT Prod Rate & Parameters)",
         gridTitleJabalBur: "The 7 Jabal Bur Wells (Highest Tested OT Prod Rate - Gas Lift)",
         gridSubtitle: "Click any well card to filter the dashboard",
         filterWellLabel: "Well No:",
@@ -1396,14 +1493,15 @@
         kpiWaterSubtitle: "Water Rate",
         kpiDevTitleJabalBur: "Total Deviation vs NOC",
         kpiDevSubtitleJabalBur: "vs NOC Target (9,180 bbl/d)",
-        allWellsOption: "All 7 Wells (Combined)",
+        allWellsOption: "All 8 Wells (Combined)",
+        allWellsOptionJabalBur: "All 7 Wells (Combined)",
         allChokesOption: "All Chokes",
-        tableTitlePeak: "Highest Tested OT Prod Records (7 Wells)",
+        tableTitlePeak: "Highest Tested OT Prod Records (8 Wells)",
         tableSubtitlePeak: "Showing each well's single highest production test row with exact test point parameters",
         tableTitleJabalBur: "Jabal Bur Highest OT Production Records (7 Wells - Gas Lift)",
         tableSubtitleJabalBur: "Showing each well's highest OT production record and exact Gas Lift parameters from Jabal_Bur0000.xlsx",
         tableTitleAll: "Complete Well Test & Surveillance Records",
-        tableSubtitleAll: "Natural flow and choke performance test logs (28 records)",
+        tableSubtitleAll: "Natural flow and choke performance test logs (32 records)",
         tableShowing: "Showing:",
         tableRecords: "records",
         tableEmpty: "No matching records found for the selected filters.",
@@ -1419,7 +1517,8 @@
         pbiPlaceholderNotice: "No Power BI URL entered. Enter a link above to display your online interactive report.",
         pbiExportTitle: "Cleaned Khabbaz Peak Dataset (CSV)",
         pbiExportTitleJabalBur: "Cleaned Jabal Bur Peak Dataset (CSV)",
-        pbiExportDesc: "The 7 wells peak production dataset ready for immediate Power BI model ingestion:",
+        pbiExportDesc: "The 8 wells peak production dataset ready for immediate Power BI model ingestion:",
+        pbiExportDescJabalBur: "The 7 wells peak production dataset ready for immediate Power BI model ingestion:",
         downloadDatasetBtn: "Download Khabbaz_Peak_Wells_Data.csv",
         downloadDatasetBtnJabalBur: "Download Jabal_Bur_Peak_Wells_Data.csv",
         footerText: "Khabbaz Oil Field Surveillance Dashboard • Peak Well Flow Analytics • Saved to GitHub",
@@ -1456,7 +1555,7 @@
         chart1TitleJabalBur: "Highest OT Prod Rate & Gas Injection by Well",
         chart1SubJabalBur: "Peak tested STB/D rate and corresponding MMSCFD gas injection rate (Gas Lift)",
         chart2TitlePeak: "Peak Well Production Share (%)",
-        chart2SubPeak: "Percentage contribution of each well to total capacity (12,735 STB/D)",
+        chart2SubPeak: "Percentage contribution of each well to total capacity (13,493 STB/D)",
         chart2SubJabalBur: "Percentage contribution of each well to total capacity (6,232 STB/D)",
         chart3TitlePeak: "Production Deviation at Peak Tests",
         chart3SubPeak: "Over-quota (+) in green, Under-quota (-) in red against NOC targets",
@@ -1471,22 +1570,23 @@
         appTitle: "داشبورد إنتاج آبار حقل خباز (بأعلى إنتاجية فحص)",
         appTitleJabalBur: "داشبورد إنتاج آبار حقل جبل بور (بأعلى إنتاجية فحص)",
         peakBadge: "نمط أعلى إنتاجية فحص OT Prod",
-        appSubtitle: "اعتماد أعلى فحص إنتاجي (OT Prod Rate) ومعلماته حصراً لكل بئر من الآبار الـ 7",
+        appSubtitle: "اعتماد أعلى فحص إنتاجي (OT Prod Rate) ومعلماته حصراً لكل بئر من الآبار الـ 8",
         appSubtitleJabalBur: "اعتماد أعلى فحص إنتاجي (OT Prod Rate - الرفع بالغاز) ومعلماته حصراً لكل بئر من الآبار الـ 7",
         powerBiHubBtn: "مركز Power BI",
         uploadExcelBtn: "رفع ملف إكسل (.xlsx)",
         exportCsvBtn: "تصدير CSV",
         printBtn: "طباعة",
-        viewPeakBtn: "أعلى إنتاجية فحص فقط (الآبار الـ 7)",
-        viewAllBtn: "كافة فحوصات الجريان الـ 28",
+        viewPeakBtn: "أعلى إنتاجية فحص فقط (الآبار الـ 8)",
+        viewPeakBtnJabalBur: "أعلى إنتاجية فحص فقط (الآبار الـ 7)",
+        viewAllBtn: "كافة فحوصات الجريان الـ 32",
         currentScopeLabel: "الآبار النشطة:",
-        scopeKhabbaz: "7 آبار خباز (جريان طبيعي)",
+        scopeKhabbaz: "8 آبار خباز (جريان طبيعي)",
         scopeJabalBur: "7 آبار جبل بور (الرفع بالغاز)",
-        bannerTitle: "أعلى طاقة إنتاجية كلية لحقل خباز: 12,735 برميل/يوم",
+        bannerTitle: "أعلى طاقة إنتاجية كلية لحقل خباز: 13,493 برميل/يوم",
         bannerTitleJabalBur: "أعلى طاقة إنتاجية كلية لحقل جبل بور: 6,232 برميل/يوم",
-        bannerDesc: "محسوبة بدقة عبر أخذ السطر صاحب أعلى إنتاجية فحص (OT Prod Rate) فقط لكل بئر من الآبار الـ 7 وتفاصيل معلماته الدقيقة.",
+        bannerDesc: "محسوبة بدقة عبر أخذ السطر صاحب أعلى إنتاجية فحص (OT Prod Rate) فقط لكل بئر من الآبار الـ 8 (35، 11، 33، 43، 25، 015، 22، 18) وتفاصيل معلماته الدقيقة.",
         bannerDescJabalBur: "محسوبة بدقة عبر أخذ السطر صاحب أعلى إنتاجية فحص (OT Prod Rate - الرفع بالغاز) فقط لكل بئر من الآبار الـ 7 (280، 423، 426، 263، 422، 259، 276) وتفاصيل معلماته الدقيقة.",
-        gridTitle: "آبار حقل خباز الـ 7 (بأعلى فحص إنتاجي OT Prod ومعلماته)",
+        gridTitle: "آبار حقل خباز الـ 8 (بأعلى فحص إنتاجي OT Prod ومعلماته)",
         gridTitleJabalBur: "آبار حقل جبل بور الـ 7 (بأعلى فحص إنتاجي OT Prod - الرفع بالغاز)",
         gridSubtitle: "اضغط على أي كرت بئر لفلترة الداشبورد",
         filterWellLabel: "رقم البئر:",
@@ -1515,14 +1615,15 @@
         kpiWaterSubtitle: "معدل الماء",
         kpiDevTitleJabalBur: "إجمالي الانحراف عن NOC",
         kpiDevSubtitleJabalBur: "مقارنة بمستهدف NOC (9,180 bbl/d)",
-        allWellsOption: "جميع الآبار الـ 7 (شامل)",
+        allWellsOption: "جميع الآبار الـ 8 (شامل)",
+        allWellsOptionJabalBur: "جميع الآبار الـ 7 (شامل)",
         allChokesOption: "جميع الأحجام",
-        tableTitlePeak: "سجلات أعلى إنتاجية فحص للآبار الـ 7 (Highest OT Prod)",
+        tableTitlePeak: "سجلات أعلى إنتاجية فحص للآبار الـ 8 (Highest OT Prod)",
         tableSubtitlePeak: "عرض السطر صاحب أعلى تدفق إنتاجي لكل بئر مع كافة معلماته الدقيقة من ملفك",
         tableTitleJabalBur: "سجلات أعلى إنتاجية فحص لحقل جبل بور (7 آبار - الرفع بالغاز)",
         tableSubtitleJabalBur: "عرض بيانات أعلى إنتاجية فحص لكل بئر مع كافة معلمات الرفع بالغاز من صورة Jabal_Bur0000.xlsx",
         tableTitleAll: "جدول كافة قراءات واختبارات الآبار الكامل",
-        tableSubtitleAll: "سجلات اختبارات الجريان الطبيعي وأداء الخوانق (28 فحصاً)",
+        tableSubtitleAll: "سجلات اختبارات الجريان الطبيعي وأداء الخوانق (32 فحصاً)",
         tableShowing: "عرض:",
         tableRecords: "سجل",
         tableEmpty: "لا توجد سجلات مطابقة لمعايير البحث المحددة.",
@@ -1538,7 +1639,8 @@
         pbiPlaceholderNotice: "لم يتم إدخال رابط Power BI. أدخل رابط التقرير التفاعلي أعلاه لعرضه هنا.",
         pbiExportTitle: "ملف بيانات خباز المنظف للآبار الـ 7 (CSV)",
         pbiExportTitleJabalBur: "ملف بيانات جبل بور المنظف للآبار الـ 7 (CSV)",
-        pbiExportDesc: "قاعدة بيانات أعلى إنتاجية للآبار الـ 7 جاهزة للاستيراد الفوري في Power BI:",
+        pbiExportDesc: "قاعدة بيانات أعلى إنتاجية للآبار الـ 8 جاهزة للاستيراد الفوري في Power BI:",
+        pbiExportDescJabalBur: "قاعدة بيانات أعلى إنتاجية للآبار الـ 7 جاهزة للاستيراد الفوري في Power BI:",
         downloadDatasetBtn: "تحميل ملف Khabbaz_Peak_Wells_Data.csv",
         downloadDatasetBtnJabalBur: "تحميل ملف Jabal_Bur_Peak_Wells_Data.csv",
         footerText: "داشبورد مراقبة آبار حقل خباز النفطي • حسابات أعلى تدفق إنتاجي • محفوظ في GitHub",
@@ -1571,11 +1673,11 @@
         colDsPress: "ضغط D/S",
         // Chart Titles
         chart1TitlePeak: "أعلى إنتاجية فحص (OT Prod Rate) ومعدل الغاز لكل بئر",
-        chart1SubPeak: "مقارنة أقصى طاقة مفحوصة للآبار الـ 7 (برميل/يوم مقابل MMSCFD)",
+        chart1SubPeak: "مقارنة أقصى طاقة مفحوصة للآبار الـ 8 (برميل/يوم مقابل MMSCFD)",
         chart1TitleJabalBur: "أعلى إنتاجية فحص (OT Prod Rate) ومعدل حقن الغاز لكل بئر",
         chart1SubJabalBur: "مقارنة أقصى طاقة مفحوصة للآبار الـ 7 مع معدل حقن الغاز (MMSCFD)",
         chart2TitlePeak: "حصة كل بئر من إجمالي إنتاجية الحقل القصوى (%)",
-        chart2SubPeak: "نسبة مساهمة كل بئر من طاقة الحقل الإجمالية (12,735 برميل/يوم)",
+        chart2SubPeak: "نسبة مساهمة كل بئر من طاقة الحقل الإجمالية (13,493 برميل/يوم)",
         chart2SubJabalBur: "نسبة مساهمة كل بئر من طاقة حقل جبل بور الإجمالية (6,232 برميل/يوم)",
         chart3TitlePeak: "انحراف الإنتاج عن المستهدف عند أعلى فحص",
         chart3SubPeak: "الفائض الإنتاجي (+) بالأخضر والعجز (-) بالأحمر مقارنة بحصة NOC",
@@ -1652,8 +1754,19 @@
       document.getElementById('bannerDescEl').textContent = isJB ? t('bannerDescJabalBur') : t('bannerDesc');
       document.getElementById('bannerGasText').textContent = isJB
         ? (currentLang === 'ar' ? 'حقن الغاز: 7.07 MMSCFD' : 'Gas Inj: 7.07 MMSCFD')
-        : (currentLang === 'ar' ? 'إجمالي الغاز: 33.16 MMSCFD' : 'Total Gas: 33.16 MMSCFD');
-      document.getElementById('bannerWellsCount').textContent = currentLang === 'ar' ? '7 آبار نشطة' : '7 Wells Active';
+        : (currentLang === 'ar' ? 'إجمالي الغاز: 34.07 MMSCFD' : 'Total Gas: 34.07 MMSCFD');
+      const wellsCount = isJB ? 7 : 8;
+      document.getElementById('bannerWellsCount').textContent = currentLang === 'ar' ? `${wellsCount} آبار نشطة` : `${wellsCount} Wells Active`;
+
+      const viewPeakText = document.getElementById('btnViewPeakText');
+      if (viewPeakText) viewPeakText.textContent = isJB ? t('viewPeakBtnJabalBur') : t('viewPeakBtn');
+
+      const cardsGrid = document.getElementById('wellsPeakCards');
+      if (cardsGrid) {
+        cardsGrid.className = isJB
+          ? 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3'
+          : 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3';
+      }
 
       document.getElementById('gridTitleEl').textContent = isJB ? t('gridTitleJabalBur') : t('gridTitle');
       document.querySelector('[data-i18n="filterChokeLabel"]').textContent = isJB ? t('filterChokeLabelJabalBur') : t('filterChokeLabel');
@@ -1705,6 +1818,8 @@
       // Power BI Modal & Footer
       document.getElementById('pbiModalSubtitleEl').textContent = isJB ? t('pbiModalSubtitleJabalBur') : t('pbiModalSubtitle');
       document.getElementById('pbiExportTitleEl').textContent = isJB ? t('pbiExportTitleJabalBur') : t('pbiExportTitle');
+      const pbiExportDescEl = document.getElementById('pbiExportDescEl');
+      if (pbiExportDescEl) pbiExportDescEl.textContent = isJB ? t('pbiExportDescJabalBur') : t('pbiExportDesc');
       document.getElementById('downloadDatasetBtnText').textContent = isJB ? t('downloadDatasetBtnJabalBur') : t('downloadDatasetBtn');
       document.getElementById('footerTextEl').textContent = isJB ? t('footerTextJabalBur') : t('footerText');
 
@@ -1919,7 +2034,7 @@
     function populateFilterOptions() {
       const wellSelect = document.getElementById('wellFilterSelect');
       const sourcePeak = [...getFieldPeakDataset()].sort((a, b) => b.otProdRate - a.otProdRate);
-      wellSelect.innerHTML = `<option value="ALL">${t('allWellsOption')}</option>`;
+      wellSelect.innerHTML = `<option value="ALL">${activeField === 'jabal_bur' ? t('allWellsOptionJabalBur') : t('allWellsOption')}</option>`;
       sourcePeak.forEach(r => {
         wellSelect.innerHTML += `<option value="${r.well}">Well ${r.well} (Peak: ${r.otProdRate.toLocaleString()} STB/D)</option>`;
       });
@@ -2236,7 +2351,7 @@
       charts.chart2.data.labels = data.map(r => `Well ${r.well}`);
       charts.chart2.data.datasets = [{
         data: oilData,
-        backgroundColor: ['#10b981', '#0284c7', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'],
+        backgroundColor: ['#10b981', '#0284c7', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f97316'],
         borderWidth: 2,
         borderColor: '#0f172a'
       }];
