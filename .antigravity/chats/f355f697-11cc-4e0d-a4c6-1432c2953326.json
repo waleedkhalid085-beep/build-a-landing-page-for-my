@@ -364,6 +364,30 @@
       "created_at": "2026-12-03T20:41:40.418Z",
       "sender": "ios",
       "is_cancelled": false
+    },
+    {
+      "id": "e2a95dcb-47bb-44c0-b859-6c3acb1a5734",
+      "role": "agent",
+      "content": "تمت إضافة قيم **GOR Total (`scf/bbl`)** للآبار الثمانية في حقل خباز وتدقيق أعلى إنتاجية فحص (`OT Prod Rate`) ومطابقتها بالكامل مع الصورة المرفقة:\n\n### نتيجة التدقيق والمطابقة (حقل خباز - 8 آبار)\n| البئر | أعلى OT Prod Rate (STB/D) | GOR Total (scf/bbl) | حالة المطابقة |\n| :--- | :---: | :---: | :--- |\n| **خباز 35** | `2,671` | `1,192` | مطابق |\n| **خباز 11** | `2,459` | `1,278` | مطابق |\n| **خباز 33** | `2,246` | `1,756` | مطابق |\n| **خباز 43** | `2,085` | `2,296` | مطابق |\n| **خباز 25** | `1,169` | `2,908` | مطابق |\n| **خباز 015 (15)** | `1,147` | `10,260` | مطابق |\n| **خباز 22** | `958` | `4,035` | مطابق |\n| **خباز 18** | `758` | `1,279` | مطابق |\n\n- **متوسط GOR Total للآبار الـ 8**: `3,126 scf/bbl` (محسوب من `3,125.5`).\n- **ملاحظة**: تم الإبقاء على الفحوصات الـ 24 الأخرى في وضع العرض الكامل (32 فحصاً) بقيمة `-` لعدم وجود قياس `GOR Total` خاص بها في الصورة المرفقة، بينما تظهر القيم الدقيقة لجميع فحوصات القمة الـ 8.\n\n### التحديثات المنفذة\n- [`Khabbaz_Peak_Wells_Data.csv`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/Khabbaz_Peak_Wells_Data.csv): إضافة عمود `GOR Total (scf/bbl)` بقيمه الدقيقة للآبار الـ 8.\n- [`index.html`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/index.html):\n  - إضافة حقل `gorTotal` في `peakDataset` وصفوف القمة الثمانية في `allDataset`.\n  - عرض `GOR (scf/bbl)` داخل كروت الآبار الـ 8، وعمود `GOR Total (scf/bbl)` في جدول البيانات وتصدير CSV.\n  - إضافة شارة متوسط `Avg GOR Total: 3,126 scf/bbl` في الشريط العلوي، ومخطط خامس خاص بنسبة `GOR Total (scf/bbl)` لآبار حقل خباز (`chart5Canvas`)، مع دعم استيراد عمود GOR من ملفات Excel/CSV وإخفاء عناصر GOR الخاصة بخباز تلقائياً عند التبديل إلى حقل جبل بور.\n\n### التحقق\n- تم التحقق برمجياً من تطابق قيم `OT Prod Rate` و`GOR Total` لجميع الآبار الـ 8 عبر [`Khabbaz_Peak_Wells_Data.csv`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/Khabbaz_Peak_Wells_Data.csv) و`peakDataset` و`allDataset` في [`index.html`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/index.html).\n- تم فحص سلامة كود JavaScript عبر `node --check` (نجح برمز خروج `0`).",
+      "status": "completed",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "f261f1a8-2d6a-4dec-86b0-f052714bab16",
+      "created_at": "2026-12-03T20:43:49.715Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "0f4e9c3e-939e-456c-82f0-5ee7f0d6a72c",
+      "role": "user",
+      "content": "I attached an image: .antigravity/uploads/photo-1796331154-1.jpg.\n\nفي حقل جبل بور الغي عبارة كافة فحوصات الجريان ال32 (لان هذا يخص خباز)  وضيف عذا الشعار في الاعلى مع ازالة خلفيته البيضاء فقط بدل الشعار الموجود  بالموقع",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-03T20:53:16.943Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }

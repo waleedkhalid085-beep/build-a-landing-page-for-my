@@ -1809,6 +1809,9 @@
       const chart5Card = document.getElementById('chart5Card');
       if (chart5Card) chart5Card.classList.toggle('hidden', isJB);
 
+      const btnViewAll = document.getElementById('btnViewAll');
+      if (btnViewAll) btnViewAll.classList.toggle('hidden', isJB);
+
       const viewPeakText = document.getElementById('btnViewPeakText');
       if (viewPeakText) viewPeakText.textContent = isJB ? t('viewPeakBtnJabalBur') : t('viewPeakBtn');
 
@@ -1974,7 +1977,8 @@
     // 4. Table Scope Switcher (Peak 7 Rows vs All 28 Rows)
     // -------------------------------------------------------------
     function setTableViewMode(mode, skipRefresh) {
-      if (activeField === 'jabal_bur') {
+      const isJB = (activeField === 'jabal_bur');
+      if (isJB) {
         mode = 'peak';
       }
       tableViewMode = mode;
@@ -1986,7 +1990,7 @@
       if (mode === 'peak') {
         activeDataset = [...getFieldPeakDataset()];
         btnPeak.className = "px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow";
-        btnAll.className = "px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center gap-2";
+        btnAll.className = `px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center gap-2${isJB ? ' hidden' : ''}`;
         tableTitle.textContent = activeField === 'jabal_bur' ? t('tableTitleJabalBur') : t('tableTitlePeak');
         tableSubtitle.textContent = activeField === 'jabal_bur' ? t('tableSubtitleJabalBur') : t('tableSubtitlePeak');
       } else {
