@@ -171,8 +171,9 @@
           </p>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0 text-xs">
+      <div class="flex items-center gap-2 shrink-0 text-xs flex-wrap">
         <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-amber-300 border border-slate-700 font-mono font-bold" id="bannerGasText">Total Gas: 34.07 MMSCFD</span>
+        <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-orange-300 border border-slate-700 font-mono font-bold" id="bannerGorText">Avg GOR Total: 3,126 scf/bbl</span>
         <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 font-mono font-bold" id="bannerWellsCount">8 Wells Active</span>
       </div>
     </div>
@@ -364,6 +365,22 @@
         </div>
       </div>
 
+      <!-- Chart 5: GOR Total (scf/bbl) by Well (Khabbaz) -->
+      <div id="chart5Card" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart5Title">
+              <i class="fa-solid fa-fire text-orange-400"></i>
+              <span id="chart5TitleText">Total Gas-Oil Ratio - GOR Total (scf/bbl) by Well</span>
+            </h3>
+            <p class="text-xs text-slate-400" id="chart5Subtitle">GOR Total at each well's highest tested OT Prod Rate (scf/bbl)</p>
+          </div>
+        </div>
+        <div class="relative h-72">
+          <canvas id="chart5Canvas"></canvas>
+        </div>
+      </div>
+
     </section>
 
     <!-- Comprehensive Data Table Section -->
@@ -406,6 +423,7 @@
               <th class="py-3 px-3.5 text-start" data-col="dev">Deviation</th>
               <th class="py-3 px-3.5 text-start" data-col="prodWhp">Prod WH.P</th>
               <th class="py-3 px-3.5 text-start text-amber-400 font-black" data-col="gas">Gas (MMSCFD)</th>
+              <th class="py-3 px-3.5 text-start text-orange-400 font-bold" data-col="gorTotal">GOR Total (scf/bbl)</th>
               <th class="py-3 px-3.5 text-start text-cyan-400" data-col="water">Water (STB/D)</th>
               <th class="py-3 px-3.5 text-start" data-col="spGr">Sp.Gr</th>
               <th class="py-3 px-3.5 text-start text-purple-400 font-bold" data-col="api">API°</th>
@@ -543,6 +561,7 @@
     "deviation": 1496.0,
     "prodWHP": 1064.0,
     "gasRate": 3.781,
+    "gorTotal": 1756,
     "water": 5.0,
     "spGr": 0.845,
     "api": 36.0,
@@ -562,6 +581,7 @@
     "deviation": 1709.0,
     "prodWHP": 1158.0,
     "gasRate": 3.007,
+    "gorTotal": 1278,
     "water": 3.8,
     "spGr": 0.881,
     "api": 29.0,
@@ -581,6 +601,7 @@
     "deviation": 1471.0,
     "prodWHP": 1218.0,
     "gasRate": 3.037,
+    "gorTotal": 1192,
     "water": 0.0,
     "spGr": 0.882,
     "api": 28.9,
@@ -600,6 +621,7 @@
     "deviation": 147.0,
     "prodWHP": 841.0,
     "gasRate": 11.638,
+    "gorTotal": 10260,
     "water": 0.0,
     "spGr": 0.807,
     "api": 44.0,
@@ -619,6 +641,7 @@
     "deviation": -681.0,
     "prodWHP": 1197.0,
     "gasRate": 3.311,
+    "gorTotal": 2908,
     "water": 142.9,
     "spGr": 0.869,
     "api": 31.3,
@@ -638,6 +661,7 @@
     "deviation": -42.0,
     "prodWHP": 1214.0,
     "gasRate": 3.778,
+    "gorTotal": 4035,
     "water": 0.0,
     "spGr": 0.853,
     "api": 34.4,
@@ -657,6 +681,7 @@
     "deviation": 1185.0,
     "prodWHP": 1038.0,
     "gasRate": 4.605,
+    "gorTotal": 2296,
     "water": 0.0,
     "spGr": 0.84,
     "api": 36.9,
@@ -676,6 +701,7 @@
     "deviation": 408.0,
     "prodWHP": 1163.0,
     "gasRate": 0.91,
+    "gorTotal": 1279,
     "water": 29.2,
     "spGr": 0.864,
     "api": 32.4,
@@ -736,6 +762,7 @@
     "deviation": 1496.0,
     "prodWHP": 1064.0,
     "gasRate": 3.781,
+    "gorTotal": 1756,
     "water": 5.0,
     "spGr": 0.845,
     "api": 36.0,
@@ -831,6 +858,7 @@
     "deviation": 1709.0,
     "prodWHP": 1158.0,
     "gasRate": 3.007,
+    "gorTotal": 1278,
     "water": 3.8,
     "spGr": 0.881,
     "api": 29.0,
@@ -926,6 +954,7 @@
     "deviation": 1471.0,
     "prodWHP": 1218.0,
     "gasRate": 3.037,
+    "gorTotal": 1192,
     "water": 0.0,
     "spGr": 0.882,
     "api": 28.9,
@@ -945,6 +974,7 @@
     "deviation": 147.0,
     "prodWHP": 841.0,
     "gasRate": 11.638,
+    "gorTotal": 10260,
     "water": 0.0,
     "spGr": 0.807,
     "api": 44.0,
@@ -1021,6 +1051,7 @@
     "deviation": -681.0,
     "prodWHP": 1197.0,
     "gasRate": 3.311,
+    "gorTotal": 2908,
     "water": 142.9,
     "spGr": 0.869,
     "api": 31.3,
@@ -1097,6 +1128,7 @@
     "deviation": -42.0,
     "prodWHP": 1214.0,
     "gasRate": 3.778,
+    "gorTotal": 4035,
     "water": 0.0,
     "spGr": 0.853,
     "api": 34.4,
@@ -1211,6 +1243,7 @@
     "deviation": 1185.0,
     "prodWHP": 1038.0,
     "gasRate": 4.605,
+    "gorTotal": 2296,
     "water": 0.0,
     "spGr": 0.84,
     "api": 36.9,
@@ -1230,6 +1263,7 @@
     "deviation": 408.0,
     "prodWHP": 1163.0,
     "gasRate": 0.91,
+    "gorTotal": 1279,
     "water": 29.2,
     "spGr": 0.864,
     "api": 32.4,
@@ -1535,6 +1569,7 @@
         colDev: "Deviation",
         colProdWhp: "Prod WH.P",
         colGas: "Gas (MMSCFD)",
+        colGorTotal: "GOR Total (scf/bbl)",
         colWater: "Water (STB/D)",
         colSpGr: "Sp.Gr",
         colApi: "API°",
@@ -1562,7 +1597,9 @@
         chart4TitlePeak: "Wellhead Flowing Pressure at Peak Flow (Psig)",
         chart4SubPeak: "WHP and Flowing Prod WH.P for each well at its highest tested rate",
         chart4TitleJabalBur: "Gas Lift & Wellhead Pressures at Peak Flow (Psig)",
-        chart4SubJabalBur: "WHP OT, Choke UP Pressure, and G.L Press (Valve USP) across Jabal Bur wells"
+        chart4SubJabalBur: "WHP OT, Choke UP Pressure, and G.L Press (Valve USP) across Jabal Bur wells",
+        chart5TitlePeak: "Total Gas-Oil Ratio - GOR Total (scf/bbl) by Well",
+        chart5SubPeak: "GOR Total at each well's highest tested OT Prod Rate (scf/bbl)"
       },
       ar: {
         fieldKhabbazBtn: "حقل خباز",
@@ -1637,7 +1674,7 @@
         pbiDaxDesc: "انسخ معادلات DAX الجاهزة مباشرة والصقها في Power BI لحساب مؤشرات الإنتاج الفورية:",
         pbiEmbedDesc: "الصق رابط التقرير المنشور ليعمل التقرير مباشرة هنا:",
         pbiPlaceholderNotice: "لم يتم إدخال رابط Power BI. أدخل رابط التقرير التفاعلي أعلاه لعرضه هنا.",
-        pbiExportTitle: "ملف بيانات خباز المنظف للآبار الـ 7 (CSV)",
+        pbiExportTitle: "ملف بيانات خباز المنظف للآبار الـ 8 (CSV)",
         pbiExportTitleJabalBur: "ملف بيانات جبل بور المنظف للآبار الـ 7 (CSV)",
         pbiExportDesc: "قاعدة بيانات أعلى إنتاجية للآبار الـ 8 جاهزة للاستيراد الفوري في Power BI:",
         pbiExportDescJabalBur: "قاعدة بيانات أعلى إنتاجية للآبار الـ 7 جاهزة للاستيراد الفوري في Power BI:",
@@ -1657,6 +1694,7 @@
         colDev: "الانحراف (Deviation)",
         colProdWhp: "ضغط الجريان (Prod WH.P)",
         colGas: "معدل الغاز (MMSCFD)",
+        colGorTotal: "GOR Total (scf/bbl)",
         colWater: "الماء المصاحب (STB/D)",
         colSpGr: "الوزن النوعي",
         colApi: "درجة API°",
@@ -1684,7 +1722,9 @@
         chart4TitlePeak: "ضغط رأس البئر عند أعلى تدفق (Psig)",
         chart4SubPeak: "مقارنة WHP وضغط الجريان Prod WH.P لكل بئر عند أعلى فحص",
         chart4TitleJabalBur: "ضغوط الرفع بالغاز ورأس البئر عند أعلى تدفق (Psig)",
-        chart4SubJabalBur: "مقارنة WHP OT وضغط قبل الخانق وضغط صمام الغاز G.L لآبار جبل بور"
+        chart4SubJabalBur: "مقارنة WHP OT وضغط قبل الخانق وضغط صمام الغاز G.L لآبار جبل بور",
+        chart5TitlePeak: "نسبة الغاز إلى النفط الكلية GOR Total (scf/bbl) لكل بئر",
+        chart5SubPeak: "قيمة GOR Total المأخوذة من الفحص صاحب أعلى إنتاجية لكل بئر (scf/bbl)"
       }
     };
 
@@ -1758,6 +1798,17 @@
       const wellsCount = isJB ? 7 : 8;
       document.getElementById('bannerWellsCount').textContent = currentLang === 'ar' ? `${wellsCount} آبار نشطة` : `${wellsCount} Wells Active`;
 
+      const bannerGorEl = document.getElementById('bannerGorText');
+      if (bannerGorEl) {
+        bannerGorEl.classList.toggle('hidden', isJB);
+        if (!isJB) {
+          bannerGorEl.textContent = currentLang === 'ar' ? 'متوسط GOR Total: 3,126 scf/bbl' : 'Avg GOR Total: 3,126 scf/bbl';
+        }
+      }
+
+      const chart5Card = document.getElementById('chart5Card');
+      if (chart5Card) chart5Card.classList.toggle('hidden', isJB);
+
       const viewPeakText = document.getElementById('btnViewPeakText');
       if (viewPeakText) viewPeakText.textContent = isJB ? t('viewPeakBtnJabalBur') : t('viewPeakBtn');
 
@@ -1800,6 +1851,10 @@
       document.getElementById('chart3Subtitle').textContent = t('chart3SubPeak');
       document.getElementById('chart4TitleText').textContent = isJB ? t('chart4TitleJabalBur') : t('chart4TitlePeak');
       document.getElementById('chart4Subtitle').textContent = isJB ? t('chart4SubJabalBur') : t('chart4SubPeak');
+      const c5t = document.getElementById('chart5TitleText');
+      const c5s = document.getElementById('chart5Subtitle');
+      if (c5t) c5t.textContent = t('chart5TitlePeak');
+      if (c5s) c5s.textContent = t('chart5SubPeak');
 
       // Table title
       const tableTitle = document.getElementById('tableMainTitle');
@@ -1903,6 +1958,7 @@
             { id: 'dev', key: 'colDev', align: 'text-start' },
             { id: 'prodWhp', key: 'colProdWhp', align: 'text-start' },
             { id: 'gas', key: 'colGas', align: 'text-start', cls: 'text-amber-400' },
+            { id: 'gorTotal', key: 'colGorTotal', align: 'text-start', cls: 'text-orange-400' },
             { id: 'water', key: 'colWater', align: 'text-start', cls: 'text-cyan-400' },
             { id: 'spGr', key: 'colSpGr', align: 'text-start' },
             { id: 'api', key: 'colApi', align: 'text-start', cls: 'text-purple-400' },
@@ -1996,6 +2052,10 @@
                 <span>${gasLabel}</span>
                 <span class="text-slate-300 font-mono">${gasValue}</span>
               </div>
+              ${!isJB ? `<div class="flex justify-between">
+                <span>GOR (scf/bbl):</span>
+                <span class="text-orange-300 font-mono font-bold">${r.gorTotal !== null && r.gorTotal !== undefined ? r.gorTotal.toLocaleString() : '-'}</span>
+              </div>` : ''}
               <div class="flex justify-between">
                 <span>${thirdLabel}</span>
                 <span class="text-slate-300 font-mono">${thirdValue}</span>
@@ -2090,7 +2150,7 @@
       filteredCount.textContent = data.length;
 
       if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="15" class="text-center py-8 text-slate-500 font-semibold">${t('tableEmpty')}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${activeField === 'jabal_bur' ? 15 : 16}" class="text-center py-8 text-slate-500 font-semibold">${t('tableEmpty')}</td></tr>`;
         if (tfoot) tfoot.classList.add('hidden');
         return;
       }
@@ -2186,6 +2246,7 @@
             <td class="py-2.5 px-3.5 text-start font-mono ${devClass}">${devSign}${row.deviation.toLocaleString()}</td>
             <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${row.prodWHP.toLocaleString()}</td>
             <td class="py-2.5 px-3.5 text-start font-mono font-bold text-amber-400">${row.gasRate.toFixed(3)}</td>
+            <td class="py-2.5 px-3.5 text-start font-mono font-bold text-orange-300">${row.gorTotal !== null && row.gorTotal !== undefined ? row.gorTotal.toLocaleString() : '<span class="text-slate-600">-</span>'}</td>
             <td class="py-2.5 px-3.5 text-start font-mono ${row.water > 0 ? 'text-cyan-400 font-bold' : 'text-slate-500'}">${row.water.toFixed(1)}</td>
             <td class="py-2.5 px-3.5 text-start font-mono text-slate-400">${row.spGr.toFixed(3)}</td>
             <td class="py-2.5 px-3.5 text-start font-mono font-bold text-purple-300">${row.api.toFixed(1)}°</td>
@@ -2308,6 +2369,20 @@
         }
       });
 
+      // 5. Chart 5 Canvas (GOR Total Bar for Khabbaz)
+      const ctx5 = document.getElementById('chart5Canvas').getContext('2d');
+      charts.chart5 = new Chart(ctx5, {
+        type: 'bar',
+        data: { labels: [], datasets: [] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { title: { display: true, text: 'GOR Total (scf/bbl)' } }
+          }
+        }
+      });
+
       updateCharts(data);
     }
 
@@ -2423,6 +2498,21 @@
         ];
       }
       charts.chart4.update();
+
+      // Chart 5: GOR Total (Khabbaz)
+      if (charts.chart5 && !isJB) {
+        const gorRows = data.filter(r => r.gorTotal !== null && r.gorTotal !== undefined);
+        charts.chart5.data.labels = gorRows.map(r => `Well ${r.well} (${r.otProdRate.toLocaleString()} STB/D)`);
+        charts.chart5.data.datasets = [{
+          label: currentLang === 'ar' ? 'نسبة GOR Total (scf/bbl)' : 'GOR Total (scf/bbl)',
+          data: gorRows.map(r => r.gorTotal),
+          backgroundColor: 'rgba(249, 115, 22, 0.85)',
+          borderColor: '#f97316',
+          borderWidth: 1.5,
+          borderRadius: 6
+        }];
+        charts.chart5.update();
+      }
     }
 
     // -------------------------------------------------------------
@@ -2456,6 +2546,7 @@
           let nocIdx = headers.findIndex(h => h.includes('noc') || h.includes('target'));
           let whpIdx = headers.findIndex(h => h.includes('whp') || h.includes('psig'));
           let gasIdx = headers.findIndex(h => h.includes('gas') || h.includes('mmscfd'));
+          let gorIdx = headers.findIndex(h => h.includes('gor'));
           let waterIdx = headers.findIndex(h => h.includes('water') || h.includes('ماء'));
           let apiIdx = headers.findIndex(h => h.includes('api'));
           let bswIdx = headers.findIndex(h => h.includes('bsw') || h.includes('bs&w'));
@@ -2500,6 +2591,7 @@
               deviation: Math.round(otVal - nocVal),
               prodWHP: Math.round(whpVal * 0.96),
               gasRate: gasVal,
+              gorTotal: gorIdx !== -1 && !isNaN(parseFloat(r[gorIdx])) ? parseFloat(r[gorIdx]) : null,
               water: waterVal,
               spGr: 0.85,
               api: apiVal,
@@ -2541,7 +2633,7 @@
       const isJB = (activeField === 'jabal_bur');
       const headers = isJB
         ? ["Well_No", "Field", "WT_Date", "GOSP_Choke_Size", "OT_Choke_Size", "Prod_Type", "WHP_OT_Psig", "Choke_UP_Press_Psig", "Gas_Injection_Rate_MMSCFD", "GL_Press_Valve_USP", "NOC_Prod_Rate_bbld", "OT_Prod_Rate_STBD", "Deviation_STBD", "US_press", "DS_press"]
-        : ["Well_No", "Field", "WT_Date", "Choke_Size", "Prod_Type", "WHP_Psig", "NOC_Prod_bbld", "OT_Prod_Rate_STBD", "Deviation_STBD", "Prod_WHP_Psig", "Gas_Rate_MMSCFD", "Water_STBD", "Sp_Gr", "API", "BSW_Percent"];
+        : ["Well_No", "Field", "WT_Date", "Choke_Size", "Prod_Type", "WHP_Psig", "NOC_Prod_bbld", "OT_Prod_Rate_STBD", "Deviation_STBD", "Prod_WHP_Psig", "Gas_Rate_MMSCFD", "GOR_Total_scf_bbl", "Water_STBD", "Sp_Gr", "API", "BSW_Percent"];
 
       let csvContent = "data:text/csv;charset=utf-8,\uFEFF" + headers.join(",") + "\n";
 
@@ -2554,7 +2646,7 @@
             ]
           : [
               csvCell(r.well), csvCell(r.field), csvCell(r.date), csvCell(r.choke), csvCell(r.type),
-              r.whp, r.nocProd, r.otProdRate, r.deviation, r.prodWHP, r.gasRate, r.water, r.spGr, r.api, r.bsw
+              r.whp, r.nocProd, r.otProdRate, r.deviation, r.prodWHP, r.gasRate, r.gorTotal ?? '', r.water, r.spGr, r.api, r.bsw
             ];
         csvContent += row.join(",") + "\n";
       });

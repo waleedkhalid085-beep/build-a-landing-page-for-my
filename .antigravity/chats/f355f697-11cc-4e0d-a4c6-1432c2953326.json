@@ -340,6 +340,30 @@
       "created_at": "2026-12-03T20:23:42.886Z",
       "sender": "ios",
       "is_cancelled": false
+    },
+    {
+      "id": "1346c9c7-1882-46ab-8eb0-e248291a576b",
+      "role": "agent",
+      "content": "تم تعديل بيانات حقل خباز بإضافة **البئر رقم 18** مع الحفاظ على باقي تفاصيل الحقل وحقل جبل بور كما هي:\n\n### التغييرات المنفذة\n1. **إضافة فحوصات البئر رقم 18 (4 فحوصات)** في [`Khabbaz_Cleaned_Data.csv`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/Khabbaz_Cleaned_Data.csv#L29-L33) وفي مصفوفة `allDataset` داخل [`index.html`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/index.html#L1217-L1288) ليصبح إجمالي الفحوصات **32 فحصاً**.\n2. **اعتماد أعلى فحص إنتاجي (`OT Prod Rate`) للبئر رقم 18** في [`Khabbaz_Peak_Wells_Data.csv`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/Khabbaz_Peak_Wells_Data.csv#L9) ومصفوفة `peakDataset` في [`index.html`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/index.html#L664-L681):\n   - **تاريخ الفحص (`WT Date`)**: `14/11/2026`\n   - **حجم الخانق (`Choke Size`)**: `22/64` (`OT Choke Size`: `NA`)\n   - **نوع الإنتاج**: `T`\n   - **WHP**: `1,167` Psig | **Prod WH.P**: `1,163` Psig\n   - **مستهدف NOC**: `350` bbl/d\n   - **أعلى OT Prod Rate**: **`758` STB/D** (الأعلى بين فحوصات البئر: 758، 755، 700، 509)\n   - **Deviation**: `+408` STB/D\n   - **الغاز**: `0.910` MMSCFD | **الماء**: `29.2` STB/D | **Sp.Gr**: `0.864` | **API**: `32.4°` | **BS&W**: `3.50%`\n3. **تحديث مؤشرات وعناصر العرض لحقل خباز** في [`index.html`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/index.html):\n   - عدد الآبار: **8 آبار** (بدلاً من 7)، مع تحديث شبكة الكروت لتستوعب 8 كروت وإضافة لون ثامن في مخطط التوزيع (`Chart 2`).\n   - إجمالي الطاقة الإنتاجية القصوى للحقل: **`13,493` STB/D** (بدلاً من `12,735`).\n   - إجمالي معدل الغاز عند أعلى تدفق: **`34.07` MMSCFD** (بدلاً من `33.16`).\n   - الحفاظ على كافة تفاصيل **حقل جبل بور** (7 آبار، `6,232` STB/D) كما هي دون تغيير.\n\n### التحقق\n- تم التحقق من تطابق صفوف القمة في [`Khabbaz_Peak_Wells_Data.csv`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/Khabbaz_Peak_Wells_Data.csv) و[`index.html`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/index.html) مع أعلى `OT Prod Rate` لكل بئر في [`Khabbaz_Cleaned_Data.csv`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/Khabbaz_Cleaned_Data.csv) (8 آبار، 32 فحصاً، مجموع `13493.0`).\n- تم فحص سلامة جافاسكربت في [`index.html`](https://github.com/waleedkhalid085-beep/build-a-landing-page-for-my/blob/main/index.html) عبر `node --check` (نجح برمز خروج `0`).",
+      "status": "completed",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "6b0782d3-923f-470b-bd28-82f82f8086b5",
+      "created_at": "2026-12-03T20:26:07.180Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "f261f1a8-2d6a-4dec-86b0-f052714bab16",
+      "role": "user",
+      "content": "I attached an image: .antigravity/uploads/photo-1796330438-1.jpg.\n\nقم باضافة قيمة GOR للابار وكما ترى مع تدقيق الابار واعلى انتاجيته من الصورة المرفقة",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-03T20:41:40.418Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }
