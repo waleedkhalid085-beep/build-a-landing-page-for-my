@@ -316,6 +316,18 @@
       "created_at": "2026-11-24T09:36:47.430Z",
       "sender": "ios",
       "is_cancelled": false
+    },
+    {
+      "id": "3ac540db-056a-4fa5-8beb-1d4843b30e6b",
+      "role": "user",
+      "content": "I attached an image: .antigravity/uploads/photo-1796289733-1.jpg.\n\nقم باضافة حقل جبل بور بجانب حقل خباز عندما اضغط عليه يظهر لي واجهة بنفس ترتيب واجهة خباز وبنفس التفاصيل ولكن ببيانات جبل بور الموجودة بالصورة المرفقة علما ( البيانات الموجودة في الصورة اعلى انتاجية للابار)",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-03T09:24:07.368Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }

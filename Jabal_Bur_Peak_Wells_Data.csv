@@ -1,0 +1,8 @@
+Well No,Field,WT Date,GOSP Choke Size,OT Choke Size,Prod Type,WHP OT Psig,Choke UP Press Psig,Gas Injection Rate MMSCFD,G.L Press (Valve USP),NOC Prod Rate bbl/d,OT Prod Rate STB/D,Deviation,U/S press,D/S press
+423,Jabal Bur,9/11/2026,"7 threads of 10""",181/64,A,61.0,63,0.804,228,1990,1131.0,-859.0,,
+263,Jabal Bur,14/11/2026,"13 threads of 3"" + 3 threads of 10""",181/64,A,,,0.648,152,1000,836.0,-164.0,,
+426,Jabal Bur,10/11/2026,"(7 threads of 2"" + 4"" fully open)",181/64,A,,52,,190,1110,914.0,-196.0,,
+259,Jabal Bur,8/11/2026,"(15 threads of 2.5"" + 6 threads of 1.5"" + 6"" fully open)",181/64,A,,57,0.866,,2080,737.0,-1343.0,,
+276,Jabal Bur,28/10/2026,"(5 threads of 1"", 11 threads of 2"", 6"" fully open)",128/64,A,196.8,,3.181,,1000,624.6,-375.4,,
+280,Jabal Bur,3/11/2026,"(16 threads of 1.5"" + 40% open of 6"")",128/64,A,178.0,,0.952,,1000,1198.0,198.0,,
+422,Jabal Bur,7/11/2026,"(9 threads of 3"" + 3 threads of 6"" + 8"" fully open)",181/64,A,,103,0.621,199,1000,791.0,-209.0,,

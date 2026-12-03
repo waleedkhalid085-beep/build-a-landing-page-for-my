@@ -65,10 +65,10 @@
         </div>
         <div>
           <div class="flex items-center gap-2.5 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-black text-white tracking-wide" data-i18n="appTitle">Khabbaz Oil Field - Peak Well Production Dashboard</h1>
+            <h1 id="appTitleHeading" class="text-lg sm:text-xl font-black text-white tracking-wide" data-i18n="appTitle">Khabbaz Oil Field - Peak Well Production Dashboard</h1>
             <span class="text-[11px] bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider" data-i18n="peakBadge">Highest OT Prod Rate Mode</span>
           </div>
-          <p class="text-xs text-slate-400" data-i18n="appSubtitle">Strictly using the highest tested OT Prod Rate (and its exact test point parameters) for each of the 7 wells</p>
+          <p id="appSubtitlePara" class="text-xs text-slate-400" data-i18n="appSubtitle">Strictly using the highest tested OT Prod Rate (and its exact test point parameters) for each of the 7 wells</p>
         </div>
       </div>
 
@@ -110,15 +110,27 @@
     </div>
   </header>
 
-  <!-- Sub-Header: Scope & Data View Toggle -->
+  <!-- Sub-Header: Field Switcher, Scope & Data View Toggle -->
   <nav class="bg-slate-900/60 border-b border-slate-800/80 px-4 sm:px-6 lg:px-8 py-2.5">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 overflow-x-auto custom-scrollbar">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       
-      <!-- View Scope Pills -->
-      <div class="flex items-center gap-2 min-w-max">
+      <!-- Field Selector + View Scope Pills -->
+      <div class="flex flex-wrap items-center gap-3">
+
+        <!-- Field Switcher: Khabbaz vs Jabal Bur -->
+        <div class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700 text-xs shadow-sm" role="tablist" aria-label="Oil Fields">
+          <button id="btnFieldKhabbaz" onclick="setActiveField('khabbaz')" class="px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-emerald-500 text-slate-950 shadow">
+            <i class="fa-solid fa-oil-well"></i>
+            <span data-i18n="fieldKhabbazBtn">Khabbaz Field</span>
+          </button>
+          <button id="btnFieldJabalBur" onclick="setActiveField('jabal_bur')" class="px-3.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition flex items-center gap-2">
+            <i class="fa-solid fa-mountain-sun"></i>
+            <span data-i18n="fieldJabalBurBtn">Jabal Bur Field</span>
+          </button>
+        </div>
         
         <!-- Table Scope Toggle: 7 Peak Wells vs All 28 Tests -->
-        <div class="flex items-center bg-slate-800 p-0.5 rounded-xl border border-slate-700 text-xs">
+        <div id="viewScopeToggleWrapper" class="flex items-center bg-slate-800 p-0.5 rounded-xl border border-slate-700 text-xs">
           <button id="btnViewPeak" onclick="setTableViewMode('peak')" class="px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow">
             <i class="fa-solid fa-crown text-slate-950"></i>
             <span data-i18n="viewPeakBtn">Only Highest Tested OT Prod (7 Wells)</span>
@@ -134,7 +146,7 @@
       <!-- Scope Indicator Badge -->
       <div class="flex items-center gap-2 shrink-0 text-xs">
         <span class="text-slate-400" data-i18n="currentScopeLabel">Active Wells:</span>
-        <span class="px-2.5 py-1 rounded-lg bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 font-bold font-mono">7 Khabbaz Wells (Natural Flow)</span>
+        <span id="scopeBadgeText" class="px-2.5 py-1 rounded-lg bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 font-bold font-mono">7 Khabbaz Wells (Natural Flow)</span>
       </div>
 
     </div>
@@ -151,10 +163,10 @@
         </div>
         <div>
           <div class="flex items-center gap-2.5 flex-wrap">
-            <span class="text-lg font-black text-white" data-i18n="bannerTitle">Khabbaz Field Peak Capacity: 12,735 STB/D</span>
-            <span class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold font-mono">Peak OT Rate Sum</span>
+            <span id="bannerTitleEl" class="text-lg font-black text-white" data-i18n="bannerTitle">Khabbaz Field Peak Capacity: 12,735 STB/D</span>
+            <span id="bannerModePill" class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold font-mono">Peak OT Rate Sum</span>
           </div>
-          <p class="text-xs text-slate-300 mt-1" data-i18n="bannerDesc">
+          <p id="bannerDescEl" class="text-xs text-slate-300 mt-1" data-i18n="bannerDesc">
             Strictly calculated from the single highest tested OT Prod Rate row of each of the 7 wells (Well 35, 11, 33, 43, 25, 015, 22) and their corresponding parameters.
           </p>
         </div>
@@ -170,7 +182,7 @@
       <div class="flex items-center justify-between">
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
           <i class="fa-solid fa-crown text-amber-400"></i>
-          <span data-i18n="gridTitle">The 7 Khabbaz Wells (Highest Tested OT Prod Rate & Parameters)</span>
+          <span id="gridTitleEl" data-i18n="gridTitle">The 7 Khabbaz Wells (Highest Tested OT Prod Rate & Parameters)</span>
         </h2>
         <span class="text-xs text-slate-500" data-i18n="gridSubtitle">Click any well card to filter the dashboard</span>
       </div>
@@ -238,7 +250,7 @@
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-sky-500/50 transition">
         <div class="text-xs text-slate-400 font-medium" data-i18n="kpiWellsTitle">Monitored Wells</div>
         <div class="text-2xl font-black text-sky-400 mt-1" id="kpiWellsCount">7</div>
-        <div class="text-[11px] text-slate-500 mt-1" data-i18n="kpiWellsSubtitle">Khabbaz Field Wells</div>
+        <div class="text-[11px] text-slate-500 mt-1" id="kpiWellsSubtitle" data-i18n="kpiWellsSubtitle">Khabbaz Field Wells</div>
         <i class="fa-solid fa-bore-hole absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-sky-500/10 transition"></i>
       </div>
 
@@ -250,7 +262,7 @@
         <i class="fa-solid fa-barrel-oil absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-emerald-500/10 transition"></i>
       </div>
 
-      <!-- KPI 3: Total Gas Rate -->
+      <!-- KPI 3: Total Gas Rate / Gas Injection -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-amber-500/50 transition">
         <div class="text-xs text-slate-400 font-medium" id="kpiGasTitle" data-i18n="kpiGasTitlePeak">Peak Gas Flow Rate</div>
         <div class="text-2xl font-black text-amber-400 mt-1" id="kpiTotalGas">33.16 <span class="text-xs text-slate-400 font-normal">MMSCFD</span></div>
@@ -260,26 +272,26 @@
 
       <!-- KPI 4: Avg WHP -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-indigo-500/50 transition">
-        <div class="text-xs text-slate-400 font-medium" data-i18n="kpiWhpTitle">Avg Wellhead Pressure</div>
+        <div class="text-xs text-slate-400 font-medium" id="kpiWhpTitle" data-i18n="kpiWhpTitle">Avg Wellhead Pressure</div>
         <div class="text-2xl font-black text-indigo-400 mt-1" id="kpiAvgWHP">1,202 <span class="text-xs text-slate-400 font-normal">Psig</span></div>
-        <div class="text-[11px] text-slate-500 mt-1">WHP Psig</div>
+        <div class="text-[11px] text-slate-500 mt-1" id="kpiWhpSubtitle">WHP Psig</div>
         <i class="fa-solid fa-gauge-high absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-indigo-500/10 transition"></i>
       </div>
 
-      <!-- KPI 5: Avg API -->
+      <!-- KPI 5: Avg API / G.L Press -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-purple-500/50 transition">
-        <div class="text-xs text-slate-400 font-medium" data-i18n="kpiApiTitle">Avg Crude Oil Gravity</div>
+        <div class="text-xs text-slate-400 font-medium" id="kpi5Title" data-i18n="kpiApiTitle">Avg Crude Oil Gravity</div>
         <div class="text-2xl font-black text-purple-400 mt-1" id="kpiAvgAPI">34.4° <span class="text-xs text-slate-400 font-normal">API</span></div>
-        <div class="text-[11px] text-slate-500 mt-1">Light / Medium Crude</div>
-        <i class="fa-solid fa-flask absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-purple-500/10 transition"></i>
+        <div class="text-[11px] text-slate-500 mt-1" id="kpi5Subtitle">Light / Medium Crude</div>
+        <i id="kpi5Icon" class="fa-solid fa-flask absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-purple-500/10 transition"></i>
       </div>
 
-      <!-- KPI 6: Water Production -->
+      <!-- KPI 6: Water Production / Total Deviation -->
       <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-cyan-500/50 transition">
-        <div class="text-xs text-slate-400 font-medium" data-i18n="kpiWaterTitle">Produced Water</div>
+        <div class="text-xs text-slate-400 font-medium" id="kpi6Title" data-i18n="kpiWaterTitle">Produced Water</div>
         <div class="text-2xl font-black text-cyan-400 mt-1" id="kpiTotalWater">15.5 <span class="text-xs text-slate-400 font-normal">STB/D</span></div>
-        <div class="text-[11px] text-slate-500 mt-1">Water Rate</div>
-        <i class="fa-solid fa-droplet absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-cyan-500/10 transition"></i>
+        <div class="text-[11px] text-slate-500 mt-1" id="kpi6Subtitle">Water Rate</div>
+        <i id="kpi6Icon" class="fa-solid fa-droplet absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-cyan-500/10 transition"></i>
       </div>
 
     </section>
@@ -293,7 +305,7 @@
           <div>
             <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart1Title">
               <i class="fa-solid fa-chart-column text-sky-400"></i>
-              <span>Highest Tested OT Prod Rate & Gas Flow by Well</span>
+              <span id="chart1TitleText">Highest Tested OT Prod Rate & Gas Flow by Well</span>
             </h3>
             <p class="text-xs text-slate-400" id="chart1Subtitle">Peak tested STB/D rate and corresponding MMSCFD gas flow for each well</p>
           </div>
@@ -309,7 +321,7 @@
           <div>
             <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart2Title">
               <i class="fa-solid fa-chart-pie text-purple-400"></i>
-              <span>Peak Well Production Share (%)</span>
+              <span id="chart2TitleText">Peak Well Production Share (%)</span>
             </h3>
             <p class="text-xs text-slate-400" id="chart2Subtitle">Percentage contribution of each well to total capacity (12,735 STB/D)</p>
           </div>
@@ -325,7 +337,7 @@
           <div>
             <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart3Title">
               <i class="fa-solid fa-sliders text-amber-400"></i>
-              <span>Production Deviation at Peak Tests</span>
+              <span id="chart3TitleText">Production Deviation at Peak Tests</span>
             </h3>
             <p class="text-xs text-slate-400" id="chart3Subtitle">Over-quota (+) in green, Under-quota (-) in red against NOC targets</p>
           </div>
@@ -341,7 +353,7 @@
           <div>
             <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart4Title">
               <i class="fa-solid fa-chart-line text-emerald-400"></i>
-              <span>Wellhead Flowing Pressure at Peak Flow (Psig)</span>
+              <span id="chart4TitleText">Wellhead Flowing Pressure at Peak Flow (Psig)</span>
             </h3>
             <p class="text-xs text-slate-400" id="chart4Subtitle">WHP and Flowing Prod WH.P for each well at its highest tested rate</p>
           </div>
@@ -402,6 +414,8 @@
           <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-300">
             <!-- Rendered dynamically by JavaScript -->
           </tbody>
+          <tfoot id="dataTableFoot" class="bg-slate-800/60 border-t-2 border-slate-700 text-slate-200 font-bold hidden">
+          </tfoot>
         </table>
       </div>
 
@@ -425,7 +439,7 @@
         </div>
         <div>
           <h2 class="text-lg font-black text-white" data-i18n="pbiModalTitle">Power BI Integration Hub</h2>
-          <p class="text-xs text-slate-400" data-i18n="pbiModalSubtitle">Connect your Khabbaz field data directly to Microsoft Power BI Desktop & Service</p>
+          <p id="pbiModalSubtitleEl" class="text-xs text-slate-400" data-i18n="pbiModalSubtitle">Connect your Khabbaz field data directly to Microsoft Power BI Desktop & Service</p>
         </div>
       </div>
 
@@ -444,25 +458,25 @@
           <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs font-mono font-bold text-amber-300">Peak Oil Production STB/D (Max per Well)</span>
-              <button onclick="copyToClipboard('Peak Field Oil Prod = SUMX(VALUES(\'Khabbaz\'[Well No]), CALCULATE(MAX(\'Khabbaz\'[OT Prod Rate STB/D])))')" class="text-[11px] text-sky-400 hover:text-sky-300"><i class="fa-regular fa-copy"></i> Copy</button>
+              <button id="daxCopyBtn1" onclick="copyDaxMeasure(1)" class="text-[11px] text-sky-400 hover:text-sky-300"><i class="fa-regular fa-copy"></i> Copy</button>
             </div>
-            <code class="text-xs font-mono text-slate-400 block bg-slate-900/60 p-2 rounded">Peak Field Oil Prod = SUMX(VALUES('Khabbaz'[Well No]), CALCULATE(MAX('Khabbaz'[OT Prod Rate STB/D])))</code>
+            <code id="daxCode1" class="text-xs font-mono text-slate-400 block bg-slate-900/60 p-2 rounded">Peak Field Oil Prod = SUMX(VALUES('Khabbaz'[Well No]), CALCULATE(MAX('Khabbaz'[OT Prod Rate STB/D])))</code>
           </div>
 
           <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-mono font-bold text-amber-300">Total Gas Flow Rate MMSCFD</span>
-              <button onclick="copyToClipboard('Total Gas Rate (MMSCFD) = SUM(\'Khabbaz\'[Gas Rate MMSCFD])')" class="text-[11px] text-sky-400 hover:text-sky-300"><i class="fa-regular fa-copy"></i> Copy</button>
+              <span id="daxLabel2" class="text-xs font-mono font-bold text-amber-300">Total Gas Flow Rate MMSCFD</span>
+              <button id="daxCopyBtn2" onclick="copyDaxMeasure(2)" class="text-[11px] text-sky-400 hover:text-sky-300"><i class="fa-regular fa-copy"></i> Copy</button>
             </div>
-            <code class="text-xs font-mono text-slate-400 block bg-slate-900/60 p-2 rounded">Total Gas Rate (MMSCFD) = SUM('Khabbaz'[Gas Rate MMSCFD])</code>
+            <code id="daxCode2" class="text-xs font-mono text-slate-400 block bg-slate-900/60 p-2 rounded">Total Gas Rate (MMSCFD) = SUM('Khabbaz'[Gas Rate MMSCFD])</code>
           </div>
 
           <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-mono font-bold text-amber-300">Average Wellhead Pressure (Psig)</span>
-              <button onclick="copyToClipboard('Avg WHP (Psig) = AVERAGE(\'Khabbaz\'[WHP Psig])')" class="text-[11px] text-sky-400 hover:text-sky-300"><i class="fa-regular fa-copy"></i> Copy</button>
+              <span id="daxLabel3" class="text-xs font-mono font-bold text-amber-300">Average Wellhead Pressure (Psig)</span>
+              <button id="daxCopyBtn3" onclick="copyDaxMeasure(3)" class="text-[11px] text-sky-400 hover:text-sky-300"><i class="fa-regular fa-copy"></i> Copy</button>
             </div>
-            <code class="text-xs font-mono text-slate-400 block bg-slate-900/60 p-2 rounded">Avg WHP (Psig) = AVERAGE('Khabbaz'[WHP Psig])</code>
+            <code id="daxCode3" class="text-xs font-mono text-slate-400 block bg-slate-900/60 p-2 rounded">Avg WHP (Psig) = AVERAGE('Khabbaz'[WHP Psig])</code>
           </div>
         </div>
       </div>
@@ -484,12 +498,12 @@
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
           <h4 class="text-sm font-bold text-white flex items-center gap-2">
             <i class="fa-solid fa-file-csv text-emerald-400"></i>
-            <span data-i18n="pbiExportTitle">Cleaned Khabbaz Peak Dataset (CSV)</span>
+            <span id="pbiExportTitleEl" data-i18n="pbiExportTitle">Cleaned Khabbaz Peak Dataset (CSV)</span>
           </h4>
           <p class="text-xs text-slate-400" data-i18n="pbiExportDesc">The 7 wells peak production dataset ready for immediate Power BI model ingestion:</p>
           <button id="downloadPbiCsvBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition">
             <i class="fa-solid fa-download"></i>
-            <span data-i18n="downloadDatasetBtn">Download Khabbaz_Peak_Wells_Data.csv</span>
+            <span id="downloadDatasetBtnText" data-i18n="downloadDatasetBtn">Download Khabbaz_Peak_Wells_Data.csv</span>
           </button>
         </div>
       </div>
@@ -500,7 +514,7 @@
   <!-- Footer -->
   <footer class="bg-slate-900 border-t border-slate-800 py-5 mt-10 text-center text-xs text-slate-500">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p data-i18n="footerText">Khabbaz Oil Field Surveillance Dashboard • Peak Well Flow Analytics • Saved to GitHub</p>
+      <p id="footerTextEl" data-i18n="footerText">Khabbaz Oil Field Surveillance Dashboard • Peak Well Flow Analytics • Saved to GitHub</p>
       <div class="flex items-center gap-2 text-slate-400" id="footerWellsList">
         <!-- Rendered by JS -->
       </div>
@@ -1184,8 +1198,146 @@
   }
 ];
 
+    // JABAL BUR: Strictly the 7 Highest OT Production Well Records (Gas Lift) from Jabal_Bur0000.xlsx
+    const jabalBurPeakDataset = [
+  {
+    "well": "423",
+    "field": "Jabal Bur",
+    "fieldAr": "حقل جبل بور",
+    "date": "9/11/2026",
+    "gospChoke": "7 threads of 10\"",
+    "choke": "181/64",
+    "otChoke": "181/64",
+    "type": "A",
+    "whp": 61.0,
+    "chokeUpPress": 63,
+    "gasRate": 0.804,
+    "glPress": 228,
+    "nocProd": 1990.0,
+    "otProdRate": 1131.0,
+    "deviation": -859.0,
+    "usPress": null,
+    "dsPress": null
+  },
+  {
+    "well": "263",
+    "field": "Jabal Bur",
+    "fieldAr": "حقل جبل بور",
+    "date": "14/11/2026",
+    "gospChoke": "13 threads of 3\" + 3 threads of 10\"",
+    "choke": "181/64",
+    "otChoke": "181/64",
+    "type": "A",
+    "whp": null,
+    "chokeUpPress": null,
+    "gasRate": 0.648,
+    "glPress": 152,
+    "nocProd": 1000.0,
+    "otProdRate": 836.0,
+    "deviation": -164.0,
+    "usPress": null,
+    "dsPress": null
+  },
+  {
+    "well": "426",
+    "field": "Jabal Bur",
+    "fieldAr": "حقل جبل بور",
+    "date": "10/11/2026",
+    "gospChoke": "(7 threads of 2\" + 4\" fully open)",
+    "choke": "181/64",
+    "otChoke": "181/64",
+    "type": "A",
+    "whp": null,
+    "chokeUpPress": 52,
+    "gasRate": null,
+    "glPress": 190,
+    "nocProd": 1110.0,
+    "otProdRate": 914.0,
+    "deviation": -196.0,
+    "usPress": null,
+    "dsPress": null
+  },
+  {
+    "well": "259",
+    "field": "Jabal Bur",
+    "fieldAr": "حقل جبل بور",
+    "date": "8/11/2026",
+    "gospChoke": "(15 threads of 2.5\" + 6 threads of 1.5\" + 6\" fully open)",
+    "choke": "181/64",
+    "otChoke": "181/64",
+    "type": "A",
+    "whp": null,
+    "chokeUpPress": 57,
+    "gasRate": 0.866,
+    "glPress": null,
+    "nocProd": 2080.0,
+    "otProdRate": 737.0,
+    "deviation": -1343.0,
+    "usPress": null,
+    "dsPress": null
+  },
+  {
+    "well": "276",
+    "field": "Jabal Bur",
+    "fieldAr": "حقل جبل بور",
+    "date": "28/10/2026",
+    "gospChoke": "(5 threads of 1\", 11 threads of 2\", 6\" fully open)",
+    "choke": "128/64",
+    "otChoke": "128/64",
+    "type": "A",
+    "whp": 196.8,
+    "chokeUpPress": null,
+    "gasRate": 3.181,
+    "glPress": null,
+    "nocProd": 1000.0,
+    "otProdRate": 624.6,
+    "deviation": -375.4,
+    "usPress": null,
+    "dsPress": null
+  },
+  {
+    "well": "280",
+    "field": "Jabal Bur",
+    "fieldAr": "حقل جبل بور",
+    "date": "3/11/2026",
+    "gospChoke": "(16 threads of 1.5\" + 40% open of 6\")",
+    "choke": "128/64",
+    "otChoke": "128/64",
+    "type": "A",
+    "whp": 178.0,
+    "chokeUpPress": null,
+    "gasRate": 0.952,
+    "glPress": null,
+    "nocProd": 1000.0,
+    "otProdRate": 1198.0,
+    "deviation": 198.0,
+    "usPress": null,
+    "dsPress": null
+  },
+  {
+    "well": "422",
+    "field": "Jabal Bur",
+    "fieldAr": "حقل جبل بور",
+    "date": "7/11/2026",
+    "gospChoke": "(9 threads of 3\" + 3 threads of 6\" + 8\" fully open)",
+    "choke": "181/64",
+    "otChoke": "181/64",
+    "type": "A",
+    "whp": null,
+    "chokeUpPress": 103,
+    "gasRate": 0.621,
+    "glPress": 199,
+    "nocProd": 1000.0,
+    "otProdRate": 791.0,
+    "deviation": -209.0,
+    "usPress": null,
+    "dsPress": null
+  }
+];
+
+    let activeField = 'khabbaz'; // 'khabbaz' or 'jabal_bur'
     let activeDataset = [...peakDataset];
-    let tableViewMode = 'peak'; // 'peak' (default, 7 rows) or 'all' (28 rows)
+    let tableViewMode = 'peak'; // 'peak' (default, 7 rows) or 'all' (28 rows for Khabbaz)
     let selectedWell = 'ALL';
     let currentLang = localStorage.getItem('dashboard_lang') || 'en';
     let charts = {};
@@ -1195,9 +1347,13 @@
     // -------------------------------------------------------------
     const i18n = {
       en: {
+        fieldKhabbazBtn: "Khabbaz Field",
+        fieldJabalBurBtn: "Jabal Bur Field",
         appTitle: "Khabbaz Oil Field - Peak Well Production Dashboard",
+        appTitleJabalBur: "Jabal Bur Oil Field - Peak Well Production Dashboard",
         peakBadge: "Highest OT Prod Rate Mode",
         appSubtitle: "Strictly using the highest tested OT Prod Rate (and its exact test point parameters) for each of the 7 wells",
+        appSubtitleJabalBur: "Strictly using the highest tested OT Prod Rate (Gas Lift) and exact parameters for each of the 7 wells",
         powerBiHubBtn: "Power BI Hub",
         uploadExcelBtn: "Upload Excel (.xlsx)",
         exportCsvBtn: "Export CSV",
@@ -1205,34 +1361,56 @@
         viewPeakBtn: "Only Highest Tested OT Prod (7 Wells)",
         viewAllBtn: "All 28 Flow Test Points",
         currentScopeLabel: "Active Wells:",
+        scopeKhabbaz: "7 Khabbaz Wells (Natural Flow)",
+        scopeJabalBur: "7 Jabal Bur Wells (Gas Lift)",
         bannerTitle: "Khabbaz Field Peak Capacity: 12,735 STB/D",
+        bannerTitleJabalBur: "Jabal Bur Field Peak Capacity: 6,232 STB/D",
         bannerDesc: "Strictly calculated from the single highest tested OT Prod Rate row of each of the 7 wells (Well 35, 11, 33, 43, 25, 015, 22) and their corresponding parameters.",
+        bannerDescJabalBur: "Strictly calculated from the highest tested OT Prod Rate (Gas Lift) row of each of the 7 wells (Well 280, 423, 426, 263, 422, 259, 276) and their corresponding parameters.",
         gridTitle: "The 7 Khabbaz Wells (Highest Tested OT Prod Rate & Parameters)",
+        gridTitleJabalBur: "The 7 Jabal Bur Wells (Highest Tested OT Prod Rate - Gas Lift)",
         gridSubtitle: "Click any well card to filter the dashboard",
         filterWellLabel: "Well No:",
         filterChokeLabel: "Choke Size:",
+        filterChokeLabelJabalBur: "OT Choke Size:",
         searchPlaceholder: "Search by Well, Date, Choke, Rate...",
         resetFiltersBtn: "Reset Slicers",
         kpiWellsTitle: "Monitored Wells",
         kpiWellsSubtitle: "Khabbaz Field Wells",
+        kpiWellsSubtitleJabalBur: "Jabal Bur Field Wells (Gas Lift)",
         kpiOilTitlePeak: "Peak Field Oil Prod",
         kpiOilSubtitlePeak: "Sum of Highest OT Tests",
         kpiGasTitlePeak: "Peak Gas Flow Rate",
         kpiGasSubtitlePeak: "At Highest Oil Flows",
+        kpiGasTitleJabalBur: "Gas Injection Rate",
+        kpiGasSubtitleJabalBur: "Total Gas Lift Injection",
         kpiWhpTitle: "Avg Wellhead Pressure",
+        kpiWhpSubtitle: "WHP Psig",
+        kpiWhpTitleJabalBur: "Avg WHP OT",
+        kpiWhpSubtitleJabalBur: "WHP OT Psig (Reported)",
         kpiApiTitle: "Avg Crude Oil Gravity",
+        kpiApiSubtitle: "Light / Medium Crude",
+        kpiGlPressTitleJabalBur: "Avg G.L Press (Valve USP)",
+        kpiGlPressSubtitleJabalBur: "Gas Lift Valve Pressure",
         kpiWaterTitle: "Produced Water",
+        kpiWaterSubtitle: "Water Rate",
+        kpiDevTitleJabalBur: "Total Deviation vs NOC",
+        kpiDevSubtitleJabalBur: "vs NOC Target (9,180 bbl/d)",
         allWellsOption: "All 7 Wells (Combined)",
         allChokesOption: "All Chokes",
         tableTitlePeak: "Highest Tested OT Prod Records (7 Wells)",
         tableSubtitlePeak: "Showing each well's single highest production test row with exact test point parameters",
+        tableTitleJabalBur: "Jabal Bur Highest OT Production Records (7 Wells - Gas Lift)",
+        tableSubtitleJabalBur: "Showing each well's highest OT production record and exact Gas Lift parameters from Jabal_Bur0000.xlsx",
         tableTitleAll: "Complete Well Test & Surveillance Records",
         tableSubtitleAll: "Natural flow and choke performance test logs (28 records)",
         tableShowing: "Showing:",
         tableRecords: "records",
         tableEmpty: "No matching records found for the selected filters.",
+        tableTotalLabel: "Total",
         pbiModalTitle: "Power BI Integration Hub",
         pbiModalSubtitle: "Connect your Khabbaz field data directly to Microsoft Power BI Desktop & Service",
+        pbiModalSubtitleJabalBur: "Connect your Jabal Bur field data directly to Microsoft Power BI Desktop & Service",
         pbiTabDax: "DAX Measures",
         pbiTabEmbed: "Live Embed (iframe)",
         pbiTabExport: "Export Clean Dataset",
@@ -1240,10 +1418,13 @@
         pbiEmbedDesc: "Paste your published Power BI report URL to display it directly here:",
         pbiPlaceholderNotice: "No Power BI URL entered. Enter a link above to display your online interactive report.",
         pbiExportTitle: "Cleaned Khabbaz Peak Dataset (CSV)",
+        pbiExportTitleJabalBur: "Cleaned Jabal Bur Peak Dataset (CSV)",
         pbiExportDesc: "The 7 wells peak production dataset ready for immediate Power BI model ingestion:",
         downloadDatasetBtn: "Download Khabbaz_Peak_Wells_Data.csv",
+        downloadDatasetBtnJabalBur: "Download Jabal_Bur_Peak_Wells_Data.csv",
         footerText: "Khabbaz Oil Field Surveillance Dashboard • Peak Well Flow Analytics • Saved to GitHub",
-        // Table Columns
+        footerTextJabalBur: "Jabal Bur Oil Field Surveillance Dashboard • Gas Lift Peak Analytics • Saved to GitHub",
+        // Khabbaz Table Columns
         colWell: "Well No.",
         colField: "Field",
         colDate: "WT Date",
@@ -1259,20 +1440,39 @@
         colSpGr: "Sp.Gr",
         colApi: "API°",
         colBsw: "BS&W %",
+        // Jabal Bur Table Columns
+        colGospChoke: "GOSP Choke Size",
+        colOtChoke: "OT Choke Size",
+        colProdType: "Prod. Type",
+        colWhpOt: "WHP OT (Psig)",
+        colChokeUp: "Choke UP Press.",
+        colGasInj: "Gas Inj. (MMSCFD)",
+        colGlPress: "G.L Press (Valve USP)",
+        colUsPress: "U/S press",
+        colDsPress: "D/S press",
         // Chart Titles
         chart1TitlePeak: "Highest Tested OT Prod Rate & Gas Flow by Well",
         chart1SubPeak: "Peak tested STB/D rate and corresponding MMSCFD gas flow for each well",
+        chart1TitleJabalBur: "Highest OT Prod Rate & Gas Injection by Well",
+        chart1SubJabalBur: "Peak tested STB/D rate and corresponding MMSCFD gas injection rate (Gas Lift)",
         chart2TitlePeak: "Peak Well Production Share (%)",
         chart2SubPeak: "Percentage contribution of each well to total capacity (12,735 STB/D)",
+        chart2SubJabalBur: "Percentage contribution of each well to total capacity (6,232 STB/D)",
         chart3TitlePeak: "Production Deviation at Peak Tests",
         chart3SubPeak: "Over-quota (+) in green, Under-quota (-) in red against NOC targets",
         chart4TitlePeak: "Wellhead Flowing Pressure at Peak Flow (Psig)",
-        chart4SubPeak: "WHP and Flowing Prod WH.P for each well at its highest tested rate"
+        chart4SubPeak: "WHP and Flowing Prod WH.P for each well at its highest tested rate",
+        chart4TitleJabalBur: "Gas Lift & Wellhead Pressures at Peak Flow (Psig)",
+        chart4SubJabalBur: "WHP OT, Choke UP Pressure, and G.L Press (Valve USP) across Jabal Bur wells"
       },
       ar: {
+        fieldKhabbazBtn: "حقل خباز",
+        fieldJabalBurBtn: "حقل جبل بور",
         appTitle: "داشبورد إنتاج آبار حقل خباز (بأعلى إنتاجية فحص)",
+        appTitleJabalBur: "داشبورد إنتاج آبار حقل جبل بور (بأعلى إنتاجية فحص)",
         peakBadge: "نمط أعلى إنتاجية فحص OT Prod",
         appSubtitle: "اعتماد أعلى فحص إنتاجي (OT Prod Rate) ومعلماته حصراً لكل بئر من الآبار الـ 7",
+        appSubtitleJabalBur: "اعتماد أعلى فحص إنتاجي (OT Prod Rate - الرفع بالغاز) ومعلماته حصراً لكل بئر من الآبار الـ 7",
         powerBiHubBtn: "مركز Power BI",
         uploadExcelBtn: "رفع ملف إكسل (.xlsx)",
         exportCsvBtn: "تصدير CSV",
@@ -1280,34 +1480,56 @@
         viewPeakBtn: "أعلى إنتاجية فحص فقط (الآبار الـ 7)",
         viewAllBtn: "كافة فحوصات الجريان الـ 28",
         currentScopeLabel: "الآبار النشطة:",
+        scopeKhabbaz: "7 آبار خباز (جريان طبيعي)",
+        scopeJabalBur: "7 آبار جبل بور (الرفع بالغاز)",
         bannerTitle: "أعلى طاقة إنتاجية كلية لحقل خباز: 12,735 برميل/يوم",
+        bannerTitleJabalBur: "أعلى طاقة إنتاجية كلية لحقل جبل بور: 6,232 برميل/يوم",
         bannerDesc: "محسوبة بدقة عبر أخذ السطر صاحب أعلى إنتاجية فحص (OT Prod Rate) فقط لكل بئر من الآبار الـ 7 وتفاصيل معلماته الدقيقة.",
+        bannerDescJabalBur: "محسوبة بدقة عبر أخذ السطر صاحب أعلى إنتاجية فحص (OT Prod Rate - الرفع بالغاز) فقط لكل بئر من الآبار الـ 7 (280، 423، 426، 263، 422، 259، 276) وتفاصيل معلماته الدقيقة.",
         gridTitle: "آبار حقل خباز الـ 7 (بأعلى فحص إنتاجي OT Prod ومعلماته)",
+        gridTitleJabalBur: "آبار حقل جبل بور الـ 7 (بأعلى فحص إنتاجي OT Prod - الرفع بالغاز)",
         gridSubtitle: "اضغط على أي كرت بئر لفلترة الداشبورد",
         filterWellLabel: "رقم البئر:",
         filterChokeLabel: "حجم الخانق:",
+        filterChokeLabelJabalBur: "حجم خانق OT:",
         searchPlaceholder: "بحث برقم البئر، التاريخ، الخانق، المعدل...",
         resetFiltersBtn: "إعادة ضبط الفلاتر",
         kpiWellsTitle: "عدد الآبار المراقبة",
         kpiWellsSubtitle: "آبار حقل خباز",
+        kpiWellsSubtitleJabalBur: "آبار حقل جبل بور (الرفع بالغاز)",
         kpiOilTitlePeak: "أعلى إنتاجية كلية للحقل",
         kpiOilSubtitlePeak: "مجموع أعلى إنتاجية فحص للآبار",
         kpiGasTitlePeak: "أعلى معدل تدفق غاز",
         kpiGasSubtitlePeak: "عند أعلى تدفق نفطي للآبار",
+        kpiGasTitleJabalBur: "معدل حقن الغاز",
+        kpiGasSubtitleJabalBur: "إجمالي حقن الغاز (Gas Lift)",
         kpiWhpTitle: "متوسط ضغط رأس البئر",
+        kpiWhpSubtitle: "WHP Psig",
+        kpiWhpTitleJabalBur: "متوسط ضغط رأس البئر (OT)",
+        kpiWhpSubtitleJabalBur: "WHP OT Psig (المقاس)",
         kpiApiTitle: "متوسط كثافة النفط الخام",
+        kpiApiSubtitle: "نفط خام خفيف / متوسط",
+        kpiGlPressTitleJabalBur: "متوسط ضغط صمام الغاز (G.L)",
+        kpiGlPressSubtitleJabalBur: "ضغط صمام الرفع بالغاز (USP)",
         kpiWaterTitle: "الماء المصاحب",
+        kpiWaterSubtitle: "معدل الماء",
+        kpiDevTitleJabalBur: "إجمالي الانحراف عن NOC",
+        kpiDevSubtitleJabalBur: "مقارنة بمستهدف NOC (9,180 bbl/d)",
         allWellsOption: "جميع الآبار الـ 7 (شامل)",
         allChokesOption: "جميع الأحجام",
         tableTitlePeak: "سجلات أعلى إنتاجية فحص للآبار الـ 7 (Highest OT Prod)",
         tableSubtitlePeak: "عرض السطر صاحب أعلى تدفق إنتاجي لكل بئر مع كافة معلماته الدقيقة من ملفك",
+        tableTitleJabalBur: "سجلات أعلى إنتاجية فحص لحقل جبل بور (7 آبار - الرفع بالغاز)",
+        tableSubtitleJabalBur: "عرض بيانات أعلى إنتاجية فحص لكل بئر مع كافة معلمات الرفع بالغاز من صورة Jabal_Bur0000.xlsx",
         tableTitleAll: "جدول كافة قراءات واختبارات الآبار الكامل",
         tableSubtitleAll: "سجلات اختبارات الجريان الطبيعي وأداء الخوانق (28 فحصاً)",
         tableShowing: "عرض:",
         tableRecords: "سجل",
         tableEmpty: "لا توجد سجلات مطابقة لمعايير البحث المحددة.",
+        tableTotalLabel: "المجموع (Total)",
         pbiModalTitle: "مركز تكامل Power BI",
         pbiModalSubtitle: "ربط بيانات حقل خباز مباشرة مع Microsoft Power BI Desktop & Service",
+        pbiModalSubtitleJabalBur: "ربط بيانات حقل جبل بور مباشرة مع Microsoft Power BI Desktop & Service",
         pbiTabDax: "معادلات DAX",
         pbiTabEmbed: "تضمين التقرير (iframe)",
         pbiTabExport: "تصدير البيانات المنظفة",
@@ -1315,10 +1537,13 @@
         pbiEmbedDesc: "الصق رابط التقرير المنشور ليعمل التقرير مباشرة هنا:",
         pbiPlaceholderNotice: "لم يتم إدخال رابط Power BI. أدخل رابط التقرير التفاعلي أعلاه لعرضه هنا.",
         pbiExportTitle: "ملف بيانات خباز المنظف للآبار الـ 7 (CSV)",
+        pbiExportTitleJabalBur: "ملف بيانات جبل بور المنظف للآبار الـ 7 (CSV)",
         pbiExportDesc: "قاعدة بيانات أعلى إنتاجية للآبار الـ 7 جاهزة للاستيراد الفوري في Power BI:",
         downloadDatasetBtn: "تحميل ملف Khabbaz_Peak_Wells_Data.csv",
+        downloadDatasetBtnJabalBur: "تحميل ملف Jabal_Bur_Peak_Wells_Data.csv",
         footerText: "داشبورد مراقبة آبار حقل خباز النفطي • حسابات أعلى تدفق إنتاجي • محفوظ في GitHub",
-        // Table Columns
+        footerTextJabalBur: "داشبورد مراقبة آبار حقل جبل بور النفطي • تحليلات الرفع بالغاز • محفوظ في GitHub",
+        // Khabbaz Table Columns
         colWell: "رقم البئر",
         colField: "الحقل",
         colDate: "تاريخ الاختبار",
@@ -1334,15 +1559,30 @@
         colSpGr: "الوزن النوعي",
         colApi: "درجة API°",
         colBsw: "الشوائب والماء %",
+        // Jabal Bur Table Columns
+        colGospChoke: "حجم خانق GOSP",
+        colOtChoke: "حجم خانق OT",
+        colProdType: "نوع الإنتاج",
+        colWhpOt: "ضغط رأس البئر WHP OT",
+        colChokeUp: "ضغط قبل الخانق (UP)",
+        colGasInj: "حقن الغاز (MMSCFD)",
+        colGlPress: "ضغط صمام الغاز (G.L)",
+        colUsPress: "ضغط U/S",
+        colDsPress: "ضغط D/S",
         // Chart Titles
         chart1TitlePeak: "أعلى إنتاجية فحص (OT Prod Rate) ومعدل الغاز لكل بئر",
         chart1SubPeak: "مقارنة أقصى طاقة مفحوصة للآبار الـ 7 (برميل/يوم مقابل MMSCFD)",
+        chart1TitleJabalBur: "أعلى إنتاجية فحص (OT Prod Rate) ومعدل حقن الغاز لكل بئر",
+        chart1SubJabalBur: "مقارنة أقصى طاقة مفحوصة للآبار الـ 7 مع معدل حقن الغاز (MMSCFD)",
         chart2TitlePeak: "حصة كل بئر من إجمالي إنتاجية الحقل القصوى (%)",
         chart2SubPeak: "نسبة مساهمة كل بئر من طاقة الحقل الإجمالية (12,735 برميل/يوم)",
+        chart2SubJabalBur: "نسبة مساهمة كل بئر من طاقة حقل جبل بور الإجمالية (6,232 برميل/يوم)",
         chart3TitlePeak: "انحراف الإنتاج عن المستهدف عند أعلى فحص",
         chart3SubPeak: "الفائض الإنتاجي (+) بالأخضر والعجز (-) بالأحمر مقارنة بحصة NOC",
         chart4TitlePeak: "ضغط رأس البئر عند أعلى تدفق (Psig)",
-        chart4SubPeak: "مقارنة WHP وضغط الجريان Prod WH.P لكل بئر عند أعلى فحص"
+        chart4SubPeak: "مقارنة WHP وضغط الجريان Prod WH.P لكل بئر عند أعلى فحص",
+        chart4TitleJabalBur: "ضغوط الرفع بالغاز ورأس البئر عند أعلى تدفق (Psig)",
+        chart4SubJabalBur: "مقارنة WHP OT وضغط قبل الخانق وضغط صمام الغاز G.L لآبار جبل بور"
       }
     };
 
@@ -1350,9 +1590,136 @@
       return (i18n[currentLang] && i18n[currentLang][key]) || (i18n['en'][key]) || key;
     }
 
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFieldPeakDataset() {
+      return activeField === 'jabal_bur' ? jabalBurPeakDataset : peakDataset;
+    }
+
     // -------------------------------------------------------------
-    // 3. Language Switching Logic
+    // 3. Field Switcher & Language Switching Logic
     // -------------------------------------------------------------
+    function setActiveField(field) {
+      activeField = field;
+      selectedWell = 'ALL';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+
+      const btnKhabbaz = document.getElementById('btnFieldKhabbaz');
+      const btnJabalBur = document.getElementById('btnFieldJabalBur');
+      const btnViewAll = document.getElementById('btnViewAll');
+
+      if (field === 'jabal_bur') {
+        btnJabalBur.className = "px-3.5 py-1.5 rounded-lg font-black transition flex items-center gap-2 bg-emerald-500 text-slate-950 shadow";
+        btnKhabbaz.className = "px-3.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition flex items-center gap-2";
+        tableViewMode = 'peak';
+        activeDataset = [...jabalBurPeakDataset];
+        if (btnViewAll) btnViewAll.classList.add('hidden');
+      } else {
+        btnKhabbaz.className = "px-3.5 py-1.5 rounded-lg font-black transition flex items-center gap-2 bg-emerald-500 text-slate-950 shadow";
+        btnJabalBur.className = "px-3.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition flex items-center gap-2";
+        if (btnViewAll) btnViewAll.classList.remove('hidden');
+        activeDataset = (tableViewMode === 'peak' ? [...peakDataset] : [...allDataset]);
+      }
+
+      setTableViewMode(tableViewMode, true);
+      updateFieldUI();
+      updateTableHeaders();
+      renderWellsPeakCards();
+      populateFilterOptions();
+      applyFilters();
+    }
+
+    function updateFieldUI() {
+      const isJB = (activeField === 'jabal_bur');
+
+      document.title = isJB
+        ? "Jabal Bur Oil Field - Peak Well Production Dashboard (Highest OT Prod)"
+        : "Khabbaz Oil Field - Peak Well Production Dashboard (Highest OT Prod)";
+
+      document.getElementById('appTitleHeading').textContent = isJB ? t('appTitleJabalBur') : t('appTitle');
+      document.getElementById('appSubtitlePara').textContent = isJB ? t('appSubtitleJabalBur') : t('appSubtitle');
+      document.getElementById('scopeBadgeText').textContent = isJB ? t('scopeJabalBur') : t('scopeKhabbaz');
+
+      document.getElementById('bannerTitleEl').textContent = isJB ? t('bannerTitleJabalBur') : t('bannerTitle');
+      document.getElementById('bannerDescEl').textContent = isJB ? t('bannerDescJabalBur') : t('bannerDesc');
+      document.getElementById('bannerGasText').textContent = isJB
+        ? (currentLang === 'ar' ? 'حقن الغاز: 7.07 MMSCFD' : 'Gas Inj: 7.07 MMSCFD')
+        : (currentLang === 'ar' ? 'إجمالي الغاز: 33.16 MMSCFD' : 'Total Gas: 33.16 MMSCFD');
+      document.getElementById('bannerWellsCount').textContent = currentLang === 'ar' ? '7 آبار نشطة' : '7 Wells Active';
+
+      document.getElementById('gridTitleEl').textContent = isJB ? t('gridTitleJabalBur') : t('gridTitle');
+      document.querySelector('[data-i18n="filterChokeLabel"]').textContent = isJB ? t('filterChokeLabelJabalBur') : t('filterChokeLabel');
+
+      // KPI labels & icons
+      document.getElementById('kpiWellsSubtitle').textContent = isJB ? t('kpiWellsSubtitleJabalBur') : t('kpiWellsSubtitle');
+      document.getElementById('kpiOilSubtitle').textContent = t('kpiOilSubtitlePeak');
+      document.getElementById('kpiGasTitle').textContent = isJB ? t('kpiGasTitleJabalBur') : t('kpiGasTitlePeak');
+      document.getElementById('kpiGasSubtitle').textContent = isJB ? t('kpiGasSubtitleJabalBur') : t('kpiGasSubtitlePeak');
+      document.getElementById('kpiWhpTitle').textContent = isJB ? t('kpiWhpTitleJabalBur') : t('kpiWhpTitle');
+      document.getElementById('kpiWhpSubtitle').textContent = isJB ? t('kpiWhpSubtitleJabalBur') : t('kpiWhpSubtitle');
+
+      document.getElementById('kpi5Title').textContent = isJB ? t('kpiGlPressTitleJabalBur') : t('kpiApiTitle');
+      document.getElementById('kpi5Subtitle').textContent = isJB ? t('kpiGlPressSubtitleJabalBur') : t('kpiApiSubtitle');
+      document.getElementById('kpi5Icon').className = isJB
+        ? 'fa-solid fa-compress-arrows-alt absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-purple-500/10 transition'
+        : 'fa-solid fa-flask absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-purple-500/10 transition';
+
+      document.getElementById('kpi6Title').textContent = isJB ? t('kpiDevTitleJabalBur') : t('kpiWaterTitle');
+      document.getElementById('kpi6Subtitle').textContent = isJB ? t('kpiDevSubtitleJabalBur') : t('kpiWaterSubtitle');
+      document.getElementById('kpi6Icon').className = isJB
+        ? 'fa-solid fa-scale-unbalanced absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-cyan-500/10 transition'
+        : 'fa-solid fa-droplet absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-cyan-500/10 transition';
+
+      // Chart titles
+      document.getElementById('chart1TitleText').textContent = isJB ? t('chart1TitleJabalBur') : t('chart1TitlePeak');
+      document.getElementById('chart1Subtitle').textContent = isJB ? t('chart1SubJabalBur') : t('chart1SubPeak');
+      document.getElementById('chart2TitleText').textContent = t('chart2TitlePeak');
+      document.getElementById('chart2Subtitle').textContent = isJB ? t('chart2SubJabalBur') : t('chart2SubPeak');
+      document.getElementById('chart3TitleText').textContent = t('chart3TitlePeak');
+      document.getElementById('chart3Subtitle').textContent = t('chart3SubPeak');
+      document.getElementById('chart4TitleText').textContent = isJB ? t('chart4TitleJabalBur') : t('chart4TitlePeak');
+      document.getElementById('chart4Subtitle').textContent = isJB ? t('chart4SubJabalBur') : t('chart4SubPeak');
+
+      // Table title
+      const tableTitle = document.getElementById('tableMainTitle');
+      const tableSubtitle = document.getElementById('tableMainSubtitle');
+      if (isJB) {
+        tableTitle.textContent = t('tableTitleJabalBur');
+        tableSubtitle.textContent = t('tableSubtitleJabalBur');
+      } else if (tableViewMode === 'peak') {
+        tableTitle.textContent = t('tableTitlePeak');
+        tableSubtitle.textContent = t('tableSubtitlePeak');
+      } else {
+        tableTitle.textContent = t('tableTitleAll');
+        tableSubtitle.textContent = t('tableSubtitleAll');
+      }
+
+      // Power BI Modal & Footer
+      document.getElementById('pbiModalSubtitleEl').textContent = isJB ? t('pbiModalSubtitleJabalBur') : t('pbiModalSubtitle');
+      document.getElementById('pbiExportTitleEl').textContent = isJB ? t('pbiExportTitleJabalBur') : t('pbiExportTitle');
+      document.getElementById('downloadDatasetBtnText').textContent = isJB ? t('downloadDatasetBtnJabalBur') : t('downloadDatasetBtn');
+      document.getElementById('footerTextEl').textContent = isJB ? t('footerTextJabalBur') : t('footerText');
+
+      const tbl = isJB ? 'Jabal_Bur' : 'Khabbaz';
+      document.getElementById('daxCode1').textContent = `Peak Field Oil Prod = SUMX(VALUES('${tbl}'[Well No]), CALCULATE(MAX('${tbl}'[OT Prod Rate STB/D])))`;
+      document.getElementById('daxLabel2').textContent = isJB ? 'Total Gas Injection Rate MMSCFD' : 'Total Gas Flow Rate MMSCFD';
+      document.getElementById('daxCode2').textContent = isJB
+        ? `Total Gas Inj (MMSCFD) = SUM('Jabal_Bur'[Gas Injection Rate MMSCFD])`
+        : `Total Gas Rate (MMSCFD) = SUM('Khabbaz'[Gas Rate MMSCFD])`;
+      document.getElementById('daxLabel3').textContent = isJB ? 'Average WHP OT Pressure (Psig)' : 'Average Wellhead Pressure (Psig)';
+      document.getElementById('daxCode3').textContent = isJB
+        ? `Avg WHP OT (Psig) = AVERAGE('Jabal_Bur'[WHP OT Psig])`
+        : `Avg WHP (Psig) = AVERAGE('Khabbaz'[WHP Psig])`;
+    }
+
     function setLanguage(lang) {
       currentLang = lang;
       localStorage.setItem('dashboard_lang', lang);
@@ -1375,6 +1742,7 @@
         searchInput.placeholder = t('searchPlaceholder');
       }
 
+      updateFieldUI();
       updateTableHeaders();
       renderWellsPeakCards();
       populateFilterOptions();
@@ -1387,41 +1755,57 @@
     }
 
     function updateTableHeaders() {
-      const cols = [
-        { id: 'well', key: 'colWell', align: 'text-center' },
-        { id: 'field', key: 'colField', align: 'text-start' },
-        { id: 'date', key: 'colDate', align: 'text-start' },
-        { id: 'choke', key: 'colChoke', align: 'text-center' },
-        { id: 'type', key: 'colType', align: 'text-center' },
-        { id: 'whp', key: 'colWhp', align: 'text-start' },
-        { id: 'noc', key: 'colNoc', align: 'text-start' },
-        { id: 'otProd', key: 'colOtProd', align: 'text-start' },
-        { id: 'dev', key: 'colDev', align: 'text-start' },
-        { id: 'prodWhp', key: 'colProdWhp', align: 'text-start' },
-        { id: 'gas', key: 'colGas', align: 'text-start' },
-        { id: 'water', key: 'colWater', align: 'text-start' },
-        { id: 'spGr', key: 'colSpGr', align: 'text-start' },
-        { id: 'api', key: 'colApi', align: 'text-start' },
-        { id: 'bsw', key: 'colBsw', align: 'text-start' }
-      ];
+      const headerRow = document.getElementById('tableHeaderRow');
+      if (!headerRow) return;
 
-      cols.forEach(col => {
-        const th = document.querySelector(`th[data-col="${col.id}"]`);
-        if (th) {
-          th.textContent = t(col.key);
-          th.className = `py-3 px-3.5 ${col.align} font-bold uppercase tracking-wider`;
-          if (col.id === 'otProd') th.classList.add('text-emerald-400');
-          if (col.id === 'gas') th.classList.add('text-amber-400');
-          if (col.id === 'water') th.classList.add('text-cyan-400');
-          if (col.id === 'api') th.classList.add('text-purple-400');
-        }
-      });
+      const cols = activeField === 'jabal_bur'
+        ? [
+            { id: 'well', key: 'colWell', align: 'text-center' },
+            { id: 'field', key: 'colField', align: 'text-start' },
+            { id: 'date', key: 'colDate', align: 'text-start' },
+            { id: 'gospChoke', key: 'colGospChoke', align: 'text-start', cls: 'text-amber-300' },
+            { id: 'otChoke', key: 'colOtChoke', align: 'text-center', cls: 'text-amber-300' },
+            { id: 'type', key: 'colProdType', align: 'text-center' },
+            { id: 'whp', key: 'colWhpOt', align: 'text-start' },
+            { id: 'chokeUp', key: 'colChokeUp', align: 'text-start' },
+            { id: 'gas', key: 'colGasInj', align: 'text-start', cls: 'text-amber-400' },
+            { id: 'glPress', key: 'colGlPress', align: 'text-start', cls: 'text-purple-400' },
+            { id: 'noc', key: 'colNoc', align: 'text-start' },
+            { id: 'otProd', key: 'colOtProd', align: 'text-start', cls: 'text-emerald-400' },
+            { id: 'dev', key: 'colDev', align: 'text-start' },
+            { id: 'usPress', key: 'colUsPress', align: 'text-center' },
+            { id: 'dsPress', key: 'colDsPress', align: 'text-center' }
+          ]
+        : [
+            { id: 'well', key: 'colWell', align: 'text-center' },
+            { id: 'field', key: 'colField', align: 'text-start' },
+            { id: 'date', key: 'colDate', align: 'text-start' },
+            { id: 'choke', key: 'colChoke', align: 'text-center' },
+            { id: 'type', key: 'colType', align: 'text-center' },
+            { id: 'whp', key: 'colWhp', align: 'text-start' },
+            { id: 'noc', key: 'colNoc', align: 'text-start' },
+            { id: 'otProd', key: 'colOtProd', align: 'text-start', cls: 'text-emerald-400' },
+            { id: 'dev', key: 'colDev', align: 'text-start' },
+            { id: 'prodWhp', key: 'colProdWhp', align: 'text-start' },
+            { id: 'gas', key: 'colGas', align: 'text-start', cls: 'text-amber-400' },
+            { id: 'water', key: 'colWater', align: 'text-start', cls: 'text-cyan-400' },
+            { id: 'spGr', key: 'colSpGr', align: 'text-start' },
+            { id: 'api', key: 'colApi', align: 'text-start', cls: 'text-purple-400' },
+            { id: 'bsw', key: 'colBsw', align: 'text-start' }
+          ];
+
+      headerRow.innerHTML = cols.map(col =>
+        `<th class="py-3 px-3.5 ${col.align} font-bold uppercase tracking-wider ${col.cls || ''}" data-col="${col.id}">${t(col.key)}</th>`
+      ).join('');
     }
 
     // -------------------------------------------------------------
     // 4. Table Scope Switcher (Peak 7 Rows vs All 28 Rows)
     // -------------------------------------------------------------
-    function setTableViewMode(mode) {
+    function setTableViewMode(mode, skipRefresh) {
+      if (activeField === 'jabal_bur') {
+        mode = 'peak';
+      }
       tableViewMode = mode;
       const btnPeak = document.getElementById('btnViewPeak');
       const btnAll = document.getElementById('btnViewAll');
@@ -1429,11 +1813,11 @@
       const tableSubtitle = document.getElementById('tableMainSubtitle');
 
       if (mode === 'peak') {
-        activeDataset = [...peakDataset];
+        activeDataset = [...getFieldPeakDataset()];
         btnPeak.className = "px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow";
         btnAll.className = "px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center gap-2";
-        tableTitle.textContent = t('tableTitlePeak');
-        tableSubtitle.textContent = t('tableSubtitlePeak');
+        tableTitle.textContent = activeField === 'jabal_bur' ? t('tableTitleJabalBur') : t('tableTitlePeak');
+        tableSubtitle.textContent = activeField === 'jabal_bur' ? t('tableSubtitleJabalBur') : t('tableSubtitlePeak');
       } else {
         activeDataset = [...allDataset];
         btnAll.className = "px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-sky-600 text-white shadow";
@@ -1442,8 +1826,10 @@
         tableSubtitle.textContent = t('tableSubtitleAll');
       }
 
-      populateFilterOptions();
-      applyFilters();
+      if (!skipRefresh) {
+        populateFilterOptions();
+        applyFilters();
+      }
     }
 
     // -------------------------------------------------------------
@@ -1453,13 +1839,21 @@
       const container = document.getElementById('wellsPeakCards');
       if (!container) return;
 
-      const totalPeak = peakDataset.reduce((acc, c) => acc + c.otProdRate, 0) || 1;
-      const sortedByRate = [...peakDataset].sort((a, b) => b.otProdRate - a.otProdRate);
+      const sourcePeak = getFieldPeakDataset();
+      const totalPeak = sourcePeak.reduce((acc, c) => acc + c.otProdRate, 0) || 1;
+      const sortedByRate = [...sourcePeak].sort((a, b) => b.otProdRate - a.otProdRate);
+      const isJB = (activeField === 'jabal_bur');
 
       container.innerHTML = sortedByRate.map((r, idx) => {
         const isSelected = (selectedWell === r.well);
         const sharePct = ((r.otProdRate / totalPeak) * 100).toFixed(1);
         const rankColor = idx === 0 ? 'text-amber-400' : (idx === 1 ? 'text-slate-300' : (idx === 2 ? 'text-amber-600' : 'text-slate-500'));
+
+        const chokeLabel = isJB ? 'OT Choke:' : 'Choke:';
+        const gasLabel = isJB ? 'Gas Inj:' : 'Gas:';
+        const gasValue = r.gasRate !== null && r.gasRate !== undefined ? `${r.gasRate.toFixed(isJB ? 3 : 2)} M` : '-';
+        const thirdLabel = isJB ? 'WHP OT:' : 'WHP:';
+        const thirdValue = r.whp !== null && r.whp !== undefined ? r.whp : '-';
 
         return `
           <div onclick="selectWellFilter('${r.well}')" class="bg-slate-900 border ${isSelected ? 'border-amber-400 ring-2 ring-amber-400/30 shadow-lg' : 'border-slate-800 hover:border-slate-700'} rounded-2xl p-3.5 cursor-pointer transition transform hover:-translate-y-1 relative overflow-hidden group">
@@ -1480,16 +1874,16 @@
 
             <div class="text-[10px] text-slate-400 space-y-0.5 mt-2 pt-2 border-t border-slate-800/80">
               <div class="flex justify-between">
-                <span>Choke:</span>
-                <span class="text-amber-400 font-mono font-bold">${r.choke}</span>
+                <span>${chokeLabel}</span>
+                <span class="text-amber-400 font-mono font-bold">${escapeHtml(r.choke)}</span>
               </div>
               <div class="flex justify-between">
-                <span>Gas:</span>
-                <span class="text-slate-300 font-mono">${r.gasRate.toFixed(2)} M</span>
+                <span>${gasLabel}</span>
+                <span class="text-slate-300 font-mono">${gasValue}</span>
               </div>
               <div class="flex justify-between">
-                <span>WHP:</span>
-                <span class="text-slate-300 font-mono">${r.whp}</span>
+                <span>${thirdLabel}</span>
+                <span class="text-slate-300 font-mono">${thirdValue}</span>
               </div>
               <div class="flex justify-between text-slate-500 pt-0.5">
                 <span>Date:</span>
@@ -1523,12 +1917,26 @@
     // 6. Filter & Slicers Logic
     // -------------------------------------------------------------
     function populateFilterOptions() {
+      const wellSelect = document.getElementById('wellFilterSelect');
+      const sourcePeak = [...getFieldPeakDataset()].sort((a, b) => b.otProdRate - a.otProdRate);
+      wellSelect.innerHTML = `<option value="ALL">${t('allWellsOption')}</option>`;
+      sourcePeak.forEach(r => {
+        wellSelect.innerHTML += `<option value="${r.well}">Well ${r.well} (Peak: ${r.otProdRate.toLocaleString()} STB/D)</option>`;
+      });
+      wellSelect.value = selectedWell;
+
       const chokeSelect = document.getElementById('chokeFilterSelect');
+      const prevChoke = chokeSelect.value;
       const uniqueChokes = [...new Set(activeDataset.map(d => d.choke).filter(Boolean))].sort();
       chokeSelect.innerHTML = `<option value="ALL">${t('allChokesOption')}</option>`;
       uniqueChokes.forEach(c => {
-        chokeSelect.innerHTML += `<option value="${c}">${c}</option>`;
+        chokeSelect.innerHTML += `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`;
       });
+      if (uniqueChokes.includes(prevChoke)) {
+        chokeSelect.value = prevChoke;
+      } else {
+        chokeSelect.value = 'ALL';
+      }
     }
 
     function getFilteredData() {
@@ -1539,10 +1947,11 @@
       return activeDataset.filter(item => {
         const matchWell = (wellVal === 'ALL' || item.well === wellVal);
         const matchChoke = (chokeVal === 'ALL' || item.choke === chokeVal);
-        const matchSearch = !searchVal || 
+        const matchSearch = !searchVal ||
           item.well.toLowerCase().includes(searchVal) ||
           item.date.toLowerCase().includes(searchVal) ||
-          item.choke.toLowerCase().includes(searchVal) ||
+          (item.choke || '').toLowerCase().includes(searchVal) ||
+          (item.gospChoke || '').toLowerCase().includes(searchVal) ||
           item.otProdRate.toString().includes(searchVal);
 
         return matchWell && matchChoke && matchSearch;
@@ -1561,13 +1970,79 @@
     // -------------------------------------------------------------
     function renderTable(data) {
       const tbody = document.getElementById('dataTableBody');
+      const tfoot = document.getElementById('dataTableFoot');
       const filteredCount = document.getElementById('filteredRowsCount');
       filteredCount.textContent = data.length;
 
       if (data.length === 0) {
         tbody.innerHTML = `<tr><td colspan="15" class="text-center py-8 text-slate-500 font-semibold">${t('tableEmpty')}</td></tr>`;
+        if (tfoot) tfoot.classList.add('hidden');
         return;
       }
+
+      if (activeField === 'jabal_bur') {
+        const fieldName = (currentLang === 'ar' ? 'حقل جبل بور' : 'Jabal Bur');
+        tbody.innerHTML = data.map((row) => {
+          const devClass = row.deviation >= 0 ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold';
+          const devSign = row.deviation > 0 ? '+' : '';
+          const fmtNum = (val, decimals) => (val !== null && val !== undefined)
+            ? (decimals !== undefined ? val.toFixed(decimals) : val.toLocaleString())
+            : '<span class="text-slate-600">-</span>';
+
+          return `
+            <tr class="hover:bg-slate-800/60 transition border-b border-slate-800/80">
+              <td class="py-2.5 px-3.5 text-center font-mono">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  Well ${escapeHtml(row.well)}
+                  <i class="fa-solid fa-crown text-[9px] text-amber-400" title="Highest OT Production"></i>
+                </span>
+              </td>
+              <td class="py-2.5 px-3.5 text-start font-medium">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 border border-slate-700">
+                  ${fieldName}
+                </span>
+              </td>
+              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300 whitespace-nowrap">${escapeHtml(row.date)}</td>
+              <td class="py-2.5 px-3.5 text-start text-[11px] text-slate-300 min-w-[180px]">${escapeHtml(row.gospChoke || '-')}</td>
+              <td class="py-2.5 px-3.5 text-center font-mono font-bold text-amber-300">${escapeHtml(row.otChoke || '-')}</td>
+              <td class="py-2.5 px-3.5 text-center font-semibold text-slate-400">${escapeHtml(row.type)}</td>
+              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${fmtNum(row.whp, 1)}</td>
+              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${fmtNum(row.chokeUpPress)}</td>
+              <td class="py-2.5 px-3.5 text-start font-mono font-bold text-amber-400">${fmtNum(row.gasRate, 3)}</td>
+              <td class="py-2.5 px-3.5 text-start font-mono font-semibold text-purple-300">${fmtNum(row.glPress)}</td>
+              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${row.nocProd.toLocaleString()}</td>
+              <td class="py-2.5 px-3.5 text-start font-mono font-bold text-emerald-400">${row.otProdRate.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</td>
+              <td class="py-2.5 px-3.5 text-start font-mono ${devClass}">${devSign}${row.deviation.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</td>
+              <td class="py-2.5 px-3.5 text-center font-mono text-slate-600">-</td>
+              <td class="py-2.5 px-3.5 text-center font-mono text-slate-600">-</td>
+            </tr>
+          `;
+        }).join('');
+
+        if (tfoot) {
+          const sumNoc = Math.round(data.reduce((a, r) => a + r.nocProd, 0));
+          const sumOt = Math.round(data.reduce((a, r) => a + r.otProdRate, 0));
+          const sumDev = Math.round(data.reduce((a, r) => a + r.deviation, 0));
+          const sumGas = data.reduce((a, r) => a + (r.gasRate || 0), 0);
+          const sumDevClass = sumDev >= 0 ? 'text-emerald-400' : 'text-rose-400';
+
+          tfoot.classList.remove('hidden');
+          tfoot.innerHTML = `
+            <tr>
+              <td colspan="8" class="py-3 px-3.5 text-end text-amber-300 font-black uppercase tracking-wider">${t('tableTotalLabel')}</td>
+              <td class="py-3 px-3.5 text-start font-mono text-amber-300">${sumGas.toFixed(3)}</td>
+              <td class="py-3 px-3.5"></td>
+              <td class="py-3 px-3.5 text-start font-mono text-white bg-emerald-950/50">${sumNoc.toLocaleString()}</td>
+              <td class="py-3 px-3.5 text-start font-mono text-emerald-300 bg-emerald-950/60">${sumOt.toLocaleString()}</td>
+              <td class="py-3 px-3.5 text-start font-mono ${sumDevClass} bg-emerald-950/50">${sumDev > 0 ? '+' : ''}${sumDev.toLocaleString()}</td>
+              <td colspan="2"></td>
+            </tr>
+          `;
+        }
+        return;
+      }
+
+      if (tfoot) tfoot.classList.add('hidden');
 
       tbody.innerHTML = data.map((row) => {
         const fieldName = (currentLang === 'ar' ? 'حقل خباز' : 'Khabbaz');
@@ -1613,16 +2088,42 @@
       document.getElementById('kpiWellsCount').textContent = uniqueWells.size;
 
       const totalOil = data.reduce((acc, c) => acc + c.otProdRate, 0);
-      const totalGas = data.reduce((acc, c) => acc + c.gasRate, 0);
-      const totalWater = data.reduce((acc, c) => acc + c.water, 0);
-      const avgWHP = data.length ? (data.reduce((acc, c) => acc + c.whp, 0) / data.length) : 0;
-      const avgAPI = data.length ? (data.reduce((acc, c) => acc + c.api, 0) / data.length) : 0;
+      const totalGas = data.reduce((acc, c) => acc + (c.gasRate || 0), 0);
+      const whpVals = data.map(c => c.whp).filter(v => v !== null && v !== undefined);
+      const avgWHP = whpVals.length ? (whpVals.reduce((acc, v) => acc + v, 0) / whpVals.length) : 0;
 
       document.getElementById('kpiTotalOil').innerHTML = `${Math.round(totalOil).toLocaleString()} <span class="text-xs text-slate-400 font-normal">STB/D</span>`;
       document.getElementById('kpiTotalGas').innerHTML = `${totalGas.toFixed(2)} <span class="text-xs text-slate-400 font-normal">MMSCFD</span>`;
-      document.getElementById('kpiAvgWHP').innerHTML = `${Math.round(avgWHP).toLocaleString()} <span class="text-xs text-slate-400 font-normal">Psig</span>`;
-      document.getElementById('kpiAvgAPI').innerHTML = `${avgAPI.toFixed(1)}° <span class="text-xs text-slate-400 font-normal">API</span>`;
-      document.getElementById('kpiTotalWater').innerHTML = `${totalWater.toFixed(1)} <span class="text-xs text-slate-400 font-normal">STB/D</span>`;
+      document.getElementById('kpiAvgWHP').innerHTML = whpVals.length
+        ? `${Math.round(avgWHP).toLocaleString()} <span class="text-xs text-slate-400 font-normal">Psig</span>`
+        : `- <span class="text-xs text-slate-400 font-normal">Psig</span>`;
+
+      if (activeField === 'jabal_bur') {
+        const glVals = data.map(c => c.glPress).filter(v => v !== null && v !== undefined);
+        const avgGL = glVals.length ? (glVals.reduce((acc, v) => acc + v, 0) / glVals.length) : 0;
+        const totalDev = data.reduce((acc, c) => acc + c.deviation, 0);
+        const totalNoc = data.reduce((acc, c) => acc + c.nocProd, 0);
+
+        document.getElementById('kpiAvgAPI').innerHTML = glVals.length
+          ? `${Math.round(avgGL).toLocaleString()} <span class="text-xs text-slate-400 font-normal">Psig</span>`
+          : `- <span class="text-xs text-slate-400 font-normal">Psig</span>`;
+
+        const roundedDev = Math.round(totalDev);
+        const devEl = document.getElementById('kpiTotalWater');
+        devEl.className = `text-2xl font-black mt-1 ${roundedDev >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        devEl.innerHTML = `${roundedDev > 0 ? '+' : ''}${roundedDev.toLocaleString()} <span class="text-xs text-slate-400 font-normal">STB/D</span>`;
+        document.getElementById('kpi6Subtitle').textContent = currentLang === 'ar'
+          ? `مقارنة بمستهدف NOC (${Math.round(totalNoc).toLocaleString()} bbl/d)`
+          : `vs NOC Target (${Math.round(totalNoc).toLocaleString()} bbl/d)`;
+      } else {
+        const totalWater = data.reduce((acc, c) => acc + (c.water || 0), 0);
+        const avgAPI = data.length ? (data.reduce((acc, c) => acc + (c.api || 0), 0) / data.length) : 0;
+        document.getElementById('kpiAvgAPI').innerHTML = `${avgAPI.toFixed(1)}° <span class="text-xs text-slate-400 font-normal">API</span>`;
+        const waterEl = document.getElementById('kpiTotalWater');
+        waterEl.className = 'text-2xl font-black text-cyan-400 mt-1';
+        waterEl.innerHTML = `${totalWater.toFixed(1)} <span class="text-xs text-slate-400 font-normal">STB/D</span>`;
+        document.getElementById('kpi6Subtitle').textContent = t('kpiWaterSubtitle');
+      }
     }
 
     // -------------------------------------------------------------
@@ -1685,6 +2186,7 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          spanGaps: true,
           scales: {
             y: { title: { display: true, text: 'Pressure (Psig)' } }
           }
@@ -1697,12 +2199,14 @@
     function updateCharts(data) {
       if (!charts.chart1) return;
 
+      const isJB = (activeField === 'jabal_bur');
       const labels = data.map(r => `Well ${r.well} (${r.choke})`);
       const oilData = data.map(r => r.otProdRate);
-      const gasData = data.map(r => Number(r.gasRate.toFixed(2)));
+      const gasData = data.map(r => (r.gasRate !== null && r.gasRate !== undefined) ? Number(r.gasRate.toFixed(isJB ? 3 : 2)) : null);
       const devData = data.map(r => r.deviation);
 
       // Chart 1: Bar
+      charts.chart1.options.scales.y1.title.text = isJB ? 'Gas Injection (MMSCFD)' : 'Gas (MMSCFD)';
       charts.chart1.data.labels = labels;
       charts.chart1.data.datasets = [
         {
@@ -1715,7 +2219,9 @@
           yAxisID: 'y'
         },
         {
-          label: currentLang === 'ar' ? 'معدل تدفق الغاز (MMSCFD)' : 'Gas Flow (MMSCFD)',
+          label: isJB
+            ? (currentLang === 'ar' ? 'معدل حقن الغاز (MMSCFD)' : 'Gas Injection (MMSCFD)')
+            : (currentLang === 'ar' ? 'معدل تدفق الغاز (MMSCFD)' : 'Gas Flow (MMSCFD)'),
           data: gasData,
           backgroundColor: 'rgba(245, 158, 11, 0.9)',
           borderColor: '#f59e0b',
@@ -1748,26 +2254,59 @@
       }];
       charts.chart3.update();
 
-      // Chart 4: WHP Pressure
+      // Chart 4: Pressures
       charts.chart4.data.labels = labels;
-      charts.chart4.data.datasets = [
-        {
-          label: 'WHP (Psig)',
-          data: data.map(r => r.whp),
-          borderColor: '#0284c7',
-          backgroundColor: 'rgba(2, 132, 199, 0.1)',
-          tension: 0.35,
-          fill: true
-        },
-        {
-          label: 'Prod WH.P (Psig)',
-          data: data.map(r => r.prodWHP),
-          borderColor: '#a855f7',
-          borderDash: [5, 5],
-          backgroundColor: 'transparent',
-          tension: 0.35
-        }
-      ];
+      if (isJB) {
+        charts.chart4.data.datasets = [
+          {
+            label: 'WHP OT (Psig)',
+            data: data.map(r => r.whp),
+            borderColor: '#0284c7',
+            backgroundColor: 'rgba(2, 132, 199, 0.1)',
+            pointRadius: 5,
+            tension: 0.3,
+            spanGaps: true
+          },
+          {
+            label: 'Choke UP Press. (Psig)',
+            data: data.map(r => r.chokeUpPress),
+            borderColor: '#f59e0b',
+            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+            pointRadius: 5,
+            tension: 0.3,
+            spanGaps: true
+          },
+          {
+            label: 'G.L Press (Valve USP)',
+            data: data.map(r => r.glPress),
+            borderColor: '#a855f7',
+            borderDash: [5, 5],
+            backgroundColor: 'transparent',
+            pointRadius: 5,
+            tension: 0.3,
+            spanGaps: true
+          }
+        ];
+      } else {
+        charts.chart4.data.datasets = [
+          {
+            label: 'WHP (Psig)',
+            data: data.map(r => r.whp),
+            borderColor: '#0284c7',
+            backgroundColor: 'rgba(2, 132, 199, 0.1)',
+            tension: 0.35,
+            fill: true
+          },
+          {
+            label: 'Prod WH.P (Psig)',
+            data: data.map(r => r.prodWHP),
+            borderColor: '#a855f7',
+            borderDash: [5, 5],
+            backgroundColor: 'transparent',
+            tension: 0.35
+          }
+        ];
+      }
       charts.chart4.update();
     }
 
@@ -1833,12 +2372,13 @@
 
             const record = {
               well: wellVal,
-              field: "Khabbaz",
-              fieldAr: "حقل خباز",
+              field: activeField === 'jabal_bur' ? "Jabal Bur" : "Khabbaz",
+              fieldAr: activeField === 'jabal_bur' ? "حقل جبل بور" : "حقل خباز",
               date: dateVal,
               choke: chokeVal,
-              otChoke: "-",
-              type: "T",
+              otChoke: chokeVal,
+              gospChoke: "-",
+              type: activeField === 'jabal_bur' ? "A" : "T",
               whp: whpVal,
               nocProd: nocVal,
               otProdRate: otVal,
@@ -1883,21 +2423,32 @@
       const dataToExport = getFilteredData();
       if (!dataToExport.length) return;
 
-      const headers = ["Well_No", "Field", "WT_Date", "Choke_Size", "Prod_Type", "WHP_Psig", "NOC_Prod_bbld", "OT_Prod_Rate_STBD", "Deviation_STBD", "Prod_WHP_Psig", "Gas_Rate_MMSCFD", "Water_STBD", "Sp_Gr", "API", "BSW_Percent"];
+      const isJB = (activeField === 'jabal_bur');
+      const headers = isJB
+        ? ["Well_No", "Field", "WT_Date", "GOSP_Choke_Size", "OT_Choke_Size", "Prod_Type", "WHP_OT_Psig", "Choke_UP_Press_Psig", "Gas_Injection_Rate_MMSCFD", "GL_Press_Valve_USP", "NOC_Prod_Rate_bbld", "OT_Prod_Rate_STBD", "Deviation_STBD", "US_press", "DS_press"]
+        : ["Well_No", "Field", "WT_Date", "Choke_Size", "Prod_Type", "WHP_Psig", "NOC_Prod_bbld", "OT_Prod_Rate_STBD", "Deviation_STBD", "Prod_WHP_Psig", "Gas_Rate_MMSCFD", "Water_STBD", "Sp_Gr", "API", "BSW_Percent"];
+
       let csvContent = "data:text/csv;charset=utf-8,\uFEFF" + headers.join(",") + "\n";
 
       dataToExport.forEach(r => {
-        const row = [
-          `"${r.well}"`, `"${r.field}"`, `"${r.date}"`, `"${r.choke}"`, `"${r.type}"`,
-          r.whp, r.nocProd, r.otProdRate, r.deviation, r.prodWHP, r.gasRate, r.water, r.spGr, r.api, r.bsw
-        ];
+        const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const row = isJB
+          ? [
+              csvCell(r.well), csvCell(r.field), csvCell(r.date), csvCell(r.gospChoke), csvCell(r.otChoke), csvCell(r.type),
+              r.whp ?? '', r.chokeUpPress ?? '', r.gasRate ?? '', r.glPress ?? '', r.nocProd, r.otProdRate, r.deviation, '', ''
+            ]
+          : [
+              csvCell(r.well), csvCell(r.field), csvCell(r.date), csvCell(r.choke), csvCell(r.type),
+              r.whp, r.nocProd, r.otProdRate, r.deviation, r.prodWHP, r.gasRate, r.water, r.spGr, r.api, r.bsw
+            ];
         csvContent += row.join(",") + "\n";
       });
 
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
       link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `Khabbaz_Peak_Wells_Export_${new Date().toISOString().slice(0,10)}.csv`);
+      const prefix = isJB ? 'Jabal_Bur_Peak_Wells_Export_' : 'Khabbaz_Peak_Wells_Export_';
+      link.setAttribute("download", `${prefix}${new Date().toISOString().slice(0,10)}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -1928,9 +2479,10 @@
     });
 
     document.getElementById('downloadPbiCsvBtn').addEventListener('click', () => {
+      const fileName = activeField === 'jabal_bur' ? "Jabal_Bur_Peak_Wells_Data.csv" : "Khabbaz_Peak_Wells_Data.csv";
       const link = document.createElement("a");
-      link.setAttribute("href", "Khabbaz_Peak_Wells_Data.csv");
-      link.setAttribute("download", "Khabbaz_Peak_Wells_Data.csv");
+      link.setAttribute("href", fileName);
+      link.setAttribute("download", fileName);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -1943,6 +2495,11 @@
         container.innerHTML = `<iframe src="${url}" class="w-full h-full border-0 rounded-xl" allowFullScreen="true"></iframe>`;
       }
     });
+
+    function copyDaxMeasure(idx) {
+      const el = document.getElementById(`daxCode${idx}`);
+      if (el) copyToClipboard(el.textContent);
+    }
 
     function copyToClipboard(text) {
       navigator.clipboard.writeText(text).then(() => {
