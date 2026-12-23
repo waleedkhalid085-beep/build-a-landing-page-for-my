@@ -14,10 +14,10 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Google Fonts: Inter (English) & Cairo (Arabic) -->
+  <!-- Google Fonts: Inter (English), Cairo (Arabic) & IBM Plex Mono (Engineering Numerals) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -27,6 +27,7 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             cairo: ['Cairo', 'Inter', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           }
         }
       }
@@ -34,76 +35,402 @@
   </script>
 
   <style>
+    :root {
+      --bg-obsidian: #06090f;
+      --surface-card: rgba(14, 19, 28, 0.88);
+      --surface-card-solid: #0e131c;
+      --surface-elevated: rgba(20, 26, 38, 0.94);
+      --gold: #d4af37;
+      --gold-light: #f0d68a;
+      --gold-deep: #9e7c1e;
+      --hairline: rgba(255, 255, 255, 0.075);
+      --hairline-strong: rgba(255, 255, 255, 0.13);
+      --hairline-gold: rgba(212, 175, 55, 0.30);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 42% at 50% -10%, rgba(212, 175, 55, 0.095), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 92% 18%, rgba(16, 185, 129, 0.055), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 8% 82%, rgba(166, 36, 86, 0.045), transparent 60%),
+        linear-gradient(180deg, #070a11 0%, #05070c 100%);
+      background-attachment: fixed;
     }
+
     [dir="rtl"] body {
       font-family: 'Cairo', 'Inter', sans-serif;
     }
+
+    .tabular-nums, .font-mono {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Frosted Executive Header */
+    .lux-header {
+      background: rgba(8, 11, 18, 0.86);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-bottom: 1px solid var(--hairline);
+      box-shadow: 0 12px 36px -18px rgba(0, 0, 0, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .lux-header::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.45) 30%, rgba(240, 214, 138, 0.65) 50%, rgba(212, 175, 55, 0.45) 70%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .lux-logo-frame {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow:
+        0 6px 20px -6px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .lux-nav {
+      background: rgba(10, 14, 22, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* Refined Layered Surfaces */
+    .lux-card {
+      background: linear-gradient(160deg, rgba(19, 25, 36, 0.88) 0%, rgba(10, 14, 21, 0.94) 100%);
+      border: 1px solid var(--hairline);
+      box-shadow:
+        0 14px 36px -20px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .lux-card:hover {
+      border-color: var(--hairline-strong);
+      box-shadow:
+        0 18px 42px -18px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    .lux-banner {
+      background:
+        linear-gradient(125deg, rgba(212, 175, 55, 0.09) 0%, rgba(16, 22, 32, 0.92) 38%, rgba(11, 15, 23, 0.96) 72%, rgba(16, 185, 129, 0.06) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow:
+        0 20px 50px -24px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 rgba(240, 214, 138, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .lux-banner::before {
+      content: '';
+      position: absolute;
+      inset-inline: 10%;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240, 214, 138, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    .lux-gold-emblem {
+      background: linear-gradient(145deg, #f3dc94 0%, #d4af37 48%, #9e7818 100%);
+      color: #0b0e14;
+      box-shadow:
+        0 10px 26px -8px rgba(212, 175, 55, 0.45),
+        inset 0 1px 1px rgba(255, 250, 224, 0.75);
+    }
+
+    /* Executive KPI Cards with Subtle Top Hairline Accent */
+    .lux-kpi {
+      background: linear-gradient(165deg, rgba(19, 25, 36, 0.9) 0%, rgba(10, 14, 21, 0.95) 100%);
+      border: 1px solid var(--hairline);
+      box-shadow:
+        0 12px 28px -18px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.055);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .lux-kpi::before {
+      content: '';
+      position: absolute;
+      inset-inline: 16px;
+      top: 0;
+      height: 2px;
+      border-radius: 0 0 2px 2px;
+      background: linear-gradient(90deg, transparent, var(--kpi-accent, #d4af37), transparent);
+      opacity: 0.7;
+      transition: opacity 0.22s ease, inset-inline 0.22s ease;
+    }
+    .lux-kpi:hover {
+      transform: translateY(-2px);
+      border-color: var(--hairline-strong);
+      box-shadow:
+        0 16px 34px -16px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.085);
+    }
+    .lux-kpi:hover::before {
+      opacity: 1;
+      inset-inline: 10px;
+    }
+
+    /* Satin Executive Buttons */
+    .lux-btn-gold {
+      background: linear-gradient(135deg, #ebd180 0%, #cf9f2c 55%, #a87e1b 100%);
+      color: #090c12;
+      border: 1px solid rgba(255, 238, 178, 0.45);
+      box-shadow:
+        0 8px 20px -8px rgba(212, 175, 55, 0.48),
+        inset 0 1px 0 rgba(255, 251, 230, 0.65);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lux-btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow:
+        0 12px 24px -8px rgba(212, 175, 55, 0.58),
+        inset 0 1px 0 rgba(255, 251, 230, 0.8);
+    }
+
+    .lux-btn-emerald {
+      background: linear-gradient(135deg, #0d9668 0%, #0a7a5c 100%);
+      color: #ffffff;
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      box-shadow:
+        0 8px 20px -10px rgba(16, 185, 129, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .lux-btn-emerald:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .lux-btn-ghost {
+      background: rgba(18, 24, 35, 0.85);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .lux-btn-ghost:hover {
+      background: rgba(28, 36, 52, 0.92);
+      border-color: rgba(212, 175, 55, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* Segmented Track & Active Pills */
+    .lux-track {
+      background: rgba(8, 11, 18, 0.72);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .lux-field-active {
+      background: linear-gradient(135deg, #ebd180 0%, #d4af37 60%, #b48a20 100%);
+      color: #090c12;
+      box-shadow:
+        0 4px 14px -4px rgba(212, 175, 55, 0.45),
+        inset 0 1px 0 rgba(255, 249, 224, 0.7);
+    }
+
+    /* Well Peak Cards */
+    .lux-well-card {
+      background: linear-gradient(165deg, rgba(18, 24, 34, 0.92) 0%, rgba(9, 13, 20, 0.96) 100%);
+      border: 1px solid var(--hairline);
+      box-shadow:
+        0 10px 24px -16px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.055);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .lux-well-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.32);
+      box-shadow:
+        0 16px 32px -14px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 rgba(240, 214, 138, 0.14);
+    }
+    .lux-well-card-selected {
+      background: linear-gradient(165deg, rgba(36, 30, 16, 0.72) 0%, rgba(12, 15, 22, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      box-shadow:
+        0 16px 36px -14px rgba(0, 0, 0, 0.95),
+        0 0 0 1px rgba(212, 175, 55, 0.22),
+        inset 0 1px 0 rgba(240, 214, 138, 0.22);
+    }
+
+    /* Slicer Controls */
+    .lux-input {
+      background: rgba(9, 13, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lux-input:focus {
+      outline: none;
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Sticky Well Column (LTR & RTL safe) */
+    .lux-sticky-col {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 10;
+      background: #0d121b;
+    }
+    tr:hover .lux-sticky-col {
+      background: #171f2e;
+    }
+    thead .lux-sticky-col {
+      background: #141b28;
+      z-index: 20;
+    }
+
+    /* Subtle Data Table Zebra */
+    #dataTableBody tr:nth-child(even) td:not(.lux-sticky-col) {
+      background: rgba(255, 255, 255, 0.012);
+    }
+    #dataTableBody tr:nth-child(even) .lux-sticky-col {
+      background: #0f1520;
+    }
+    #dataTableBody tr:hover td:not(.lux-sticky-col) {
+      background: rgba(212, 175, 55, 0.045);
+    }
+    #dataTableBody tr:hover .lux-sticky-col {
+      background: #1b2230;
+    }
+
+    /* Refined Modal */
+    .lux-modal {
+      background: linear-gradient(165deg, rgba(17, 23, 34, 0.98) 0%, rgba(9, 12, 19, 0.99) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow:
+        0 32px 72px -20px rgba(0, 0, 0, 0.98),
+        inset 0 1px 0 rgba(240, 214, 138, 0.16);
+    }
+
+    /* Subtle Entrance Motion */
+    @keyframes luxFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .lux-enter {
+      animation: luxFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .lux-delay-1 { animation-delay: 0.06s; }
+    .lux-delay-2 { animation-delay: 0.12s; }
+    .lux-delay-3 { animation-delay: 0.18s; }
+    .lux-delay-4 { animation-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lux-enter { animation: none; }
+      .lux-card, .lux-kpi, .lux-well-card, .lux-btn-gold, .lux-btn-emerald, .lux-btn-ghost {
+        transition: none;
+      }
+    }
+
+    /* Sleek Champagne-tinted Scrollbar */
     .custom-scrollbar::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
     }
     .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.35), rgba(71, 85, 105, 0.55));
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.6), rgba(100, 116, 139, 0.75));
     }
     .custom-scrollbar::-webkit-scrollbar-track {
-      background: #0f172a;
+      background: rgba(7, 10, 17, 0.9);
+    }
+
+    /* Crisp Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      header button, nav, #resetFiltersBtn, label[for="excelFileInput"], .lux-header::after {
+        display: none !important;
+      }
+      .lux-card, .lux-banner, .lux-kpi, .lux-well-card, .lux-sticky-col {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+      }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col custom-scrollbar antialiased">
+<body class="text-slate-100 min-h-screen flex flex-col custom-scrollbar antialiased selection:bg-amber-400/25 selection:text-amber-100">
 
   <!-- Main Navigation Header -->
-  <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-50 shadow-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap justify-between items-center gap-4">
+  <header class="lux-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap justify-between items-center gap-4">
       
       <!-- Brand & Title -->
-      <div class="flex items-center space-x-3 rtl:space-x-reverse">
-        <div class="bg-white rounded-xl px-2.5 py-1.5 flex items-center justify-center shadow-lg shadow-slate-950/50 ring-1 ring-white/20 shrink-0">
+      <div class="flex items-center gap-3.5">
+        <div class="lux-logo-frame rounded-xl px-3 py-1.5 flex items-center justify-center shrink-0">
           <img src="assets/kpod-logo.jpg" alt="KPOD Logo" class="h-8 sm:h-9 w-auto object-contain block">
         </div>
         <div>
           <div class="flex items-center gap-2.5 flex-wrap">
-            <h1 id="appTitleHeading" class="text-lg sm:text-xl font-black text-white tracking-wide" data-i18n="appTitle">Khabbaz Oil Field - Peak Well Production Dashboard</h1>
-            <span class="text-[11px] bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider" data-i18n="peakBadge">Highest OT Prod Rate Mode</span>
+            <h1 id="appTitleHeading" class="text-lg sm:text-xl font-bold text-white tracking-tight" data-i18n="appTitle">Khabbaz Oil Field - Peak Well Production Dashboard</h1>
+            <span class="text-[10px] bg-amber-400/10 text-amber-200 border border-amber-400/25 px-2.5 py-0.5 rounded-full font-semibold uppercase tracking-widest" data-i18n="peakBadge">Highest OT Prod Rate Mode</span>
           </div>
-          <p id="appSubtitlePara" class="text-xs text-slate-400" data-i18n="appSubtitle">Strictly using the highest tested OT Prod Rate (and its exact test point parameters) for each of the 8 wells</p>
+          <p id="appSubtitlePara" class="text-xs text-slate-400 mt-0.5" data-i18n="appSubtitle">Strictly using the highest tested OT Prod Rate (and its exact test point parameters) for each of the 8 wells</p>
         </div>
       </div>
 
       <!-- Action Buttons & Language Switcher -->
-      <div class="flex items-center flex-wrap gap-2.5">
+      <div class="flex items-center flex-wrap gap-2">
         
         <!-- Language Switcher Button (English Default, Arabic Switch) -->
-        <button id="langToggleBtn" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-400 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-2 shadow-sm transition transform hover:-translate-y-0.5">
-          <i class="fa-solid fa-globe text-base text-sky-400"></i>
+        <button id="langToggleBtn" class="lux-btn-ghost text-amber-200 hover:text-amber-100 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl flex items-center gap-2">
+          <i class="fa-solid fa-globe text-sm text-amber-300"></i>
           <span id="langToggleLabel">العربية</span>
         </button>
 
         <!-- Power BI Hub Modal Trigger -->
-        <button id="openPowerBiBtn" class="bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-slate-950 font-black text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-2 shadow-md shadow-amber-600/20 transition transform hover:-translate-y-0.5">
-          <i class="fa-solid fa-chart-pie text-slate-950"></i>
+        <button id="openPowerBiBtn" class="lux-btn-gold font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-2">
+          <i class="fa-solid fa-chart-pie"></i>
           <span data-i18n="powerBiHubBtn">Power BI Hub</span>
         </button>
 
         <!-- Upload Excel Button -->
-        <label for="excelFileInput" class="cursor-pointer bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-2 shadow-md shadow-emerald-900/30 transition transform hover:-translate-y-0.5">
-          <i class="fa-solid fa-file-excel text-base"></i>
+        <label for="excelFileInput" class="cursor-pointer lux-btn-emerald text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl flex items-center gap-2">
+          <i class="fa-solid fa-file-excel text-sm"></i>
           <span data-i18n="uploadExcelBtn">Upload Excel (.xlsx)</span>
           <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" class="hidden">
         </label>
 
         <!-- Export CSV Button -->
-        <button id="exportCsvBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-slate-700 flex items-center gap-1.5 transition">
+        <button id="exportCsvBtn" class="lux-btn-ghost text-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl flex items-center gap-1.5">
           <i class="fa-solid fa-download text-xs text-slate-400"></i>
           <span class="hidden md:inline" data-i18n="exportCsvBtn">Export CSV</span>
         </button>
 
         <!-- Print Button -->
-        <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-slate-700 flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-print"></i>
+        <button onclick="window.print()" class="lux-btn-ghost text-slate-300 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl flex items-center gap-1.5">
+          <i class="fa-solid fa-print text-xs text-slate-400"></i>
           <span class="hidden sm:inline" data-i18n="printBtn">Print</span>
         </button>
 
@@ -112,31 +439,31 @@
   </header>
 
   <!-- Sub-Header: Field Switcher, Scope & Data View Toggle -->
-  <nav class="bg-slate-900/60 border-b border-slate-800/80 px-4 sm:px-6 lg:px-8 py-2.5">
+  <nav class="lux-nav px-4 sm:px-6 lg:px-8 py-3">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       
       <!-- Field Selector + View Scope Pills -->
       <div class="flex flex-wrap items-center gap-3">
 
         <!-- Field Switcher: Khabbaz vs Jabal Bur vs Sarbashah -->
-        <div class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700 text-xs shadow-sm gap-1" role="tablist" aria-label="Oil Fields">
-          <button id="btnFieldKhabbaz" onclick="setActiveField('khabbaz')" class="px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-emerald-500 text-slate-950 shadow">
+        <div class="lux-track flex flex-wrap items-center p-1 rounded-xl text-xs gap-1" role="tablist" aria-label="Oil Fields">
+          <button id="btnFieldKhabbaz" onclick="setActiveField('khabbaz')" class="lux-field-active px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2">
             <i class="fa-solid fa-oil-well"></i>
             <span data-i18n="fieldKhabbazBtn">Khabbaz Field</span>
           </button>
-          <button id="btnFieldJabalBur" onclick="setActiveField('jabal_bur')" class="px-3.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition flex items-center gap-2">
+          <button id="btnFieldJabalBur" onclick="setActiveField('jabal_bur')" class="px-3.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-amber-100 hover:bg-white/5 transition flex items-center gap-2">
             <i class="fa-solid fa-mountain-sun"></i>
             <span data-i18n="fieldJabalBurBtn">Kirkuk field/ Baba Dome/ Jabal bur station</span>
           </button>
-          <button id="btnFieldSarbashah" onclick="setActiveField('sarbashah')" class="px-3.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition flex items-center gap-2">
+          <button id="btnFieldSarbashah" onclick="setActiveField('sarbashah')" class="px-3.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-amber-100 hover:bg-white/5 transition flex items-center gap-2">
             <i class="fa-solid fa-industry"></i>
             <span data-i18n="fieldSarbashahBtn">Avanah Field / Sarbashah Station</span>
           </button>
         </div>
         
         <!-- Table Scope Toggle: 8 Peak Wells vs All 32 Tests -->
-        <div id="viewScopeToggleWrapper" class="flex items-center bg-slate-800 p-0.5 rounded-xl border border-slate-700 text-xs">
-          <button id="btnViewPeak" onclick="setTableViewMode('peak')" class="px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow">
+        <div id="viewScopeToggleWrapper" class="lux-track flex items-center p-1 rounded-xl text-xs gap-0.5">
+          <button id="btnViewPeak" onclick="setTableViewMode('peak')" class="px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-emerald-500/90 text-slate-950 shadow">
             <i class="fa-solid fa-crown text-slate-950"></i>
             <span id="btnViewPeakText" data-i18n="viewPeakBtn">Only Highest Tested OT Prod (8 Wells)</span>
           </button>
@@ -150,47 +477,47 @@
 
       <!-- Scope Indicator Badge -->
       <div class="flex items-center gap-2 shrink-0 text-xs">
-        <span class="text-slate-400" data-i18n="currentScopeLabel">Active Wells:</span>
-        <span id="scopeBadgeText" class="px-2.5 py-1 rounded-lg bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 font-bold font-mono">8 Khabbaz Wells (Natural Flow)</span>
+        <span class="text-slate-400 font-medium" data-i18n="currentScopeLabel">Active Wells:</span>
+        <span id="scopeBadgeText" class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-400/20 font-semibold font-mono tracking-tight">8 Khabbaz Wells (Natural Flow)</span>
       </div>
 
     </div>
   </nav>
 
   <!-- Main Content Area -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex-1 w-full space-y-7">
 
     <!-- Active Field Status & Peak Capacity Banner -->
-    <div class="bg-gradient-to-r from-slate-900 via-amber-950/30 to-slate-900 border border-amber-800/40 rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-600 text-slate-950 flex items-center justify-center text-2xl font-black shadow-lg shadow-amber-500/20 shrink-0">
+    <div class="lux-banner lux-enter rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+      <div class="flex items-center gap-4">
+        <div class="lux-gold-emblem w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl shrink-0">
           <i class="fa-solid fa-trophy"></i>
         </div>
         <div>
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <span id="bannerTitleEl" class="text-lg font-black text-white" data-i18n="bannerTitle">Khabbaz Field Peak Capacity: 13,493 STB/D</span>
-            <span id="bannerModePill" class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold font-mono">Peak OT Rate Sum</span>
+          <div class="flex items-center gap-3 flex-wrap">
+            <span id="bannerTitleEl" class="text-lg sm:text-xl font-bold text-white tracking-tight" data-i18n="bannerTitle">Khabbaz Field Peak Capacity: 13,493 STB/D</span>
+            <span id="bannerModePill" class="text-[10px] uppercase tracking-widest bg-emerald-500/10 text-emerald-300 border border-emerald-400/25 px-2.5 py-0.5 rounded-full font-semibold font-mono">Peak OT Rate Sum</span>
           </div>
-          <p id="bannerDescEl" class="text-xs text-slate-300 mt-1" data-i18n="bannerDesc">
+          <p id="bannerDescEl" class="text-xs sm:text-[13px] text-slate-300/90 mt-1.5 leading-relaxed max-w-3xl" data-i18n="bannerDesc">
             Strictly calculated from the single highest tested OT Prod Rate row of each of the 8 wells (Well 35, 11, 33, 43, 25, 015, 22, 18) and their corresponding parameters.
           </p>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0 text-xs flex-wrap">
-        <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-amber-300 border border-slate-700 font-mono font-bold" id="bannerGasText">Total Gas: 34.07 MMSCFD</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-orange-300 border border-slate-700 font-mono font-bold" id="bannerGorText">Avg GOR Total: 3,126 scf/bbl</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 font-mono font-bold" id="bannerWellsCount">8 Wells Active</span>
+      <div class="flex items-center gap-2.5 shrink-0 text-xs flex-wrap">
+        <span class="px-3.5 py-2 rounded-xl bg-black/35 text-amber-200 border border-amber-400/20 font-mono font-semibold tabular-nums" id="bannerGasText">Total Gas: 34.07 MMSCFD</span>
+        <span class="px-3.5 py-2 rounded-xl bg-black/35 text-orange-200 border border-orange-400/20 font-mono font-semibold tabular-nums" id="bannerGorText">Avg GOR Total: 3,126 scf/bbl</span>
+        <span class="px-3.5 py-2 rounded-xl bg-black/35 text-slate-200 border border-white/10 font-mono font-semibold tabular-nums" id="bannerWellsCount">8 Wells Active</span>
       </div>
     </div>
 
     <!-- Wells Breakdown Grid (Each Well with its exact Peak OT Test) -->
-    <section class="space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-          <i class="fa-solid fa-crown text-amber-400"></i>
+    <section class="space-y-3.5 lux-enter lux-delay-1">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-xs font-semibold uppercase tracking-widest text-amber-200/80 flex items-center gap-2">
+          <i class="fa-solid fa-crown text-amber-300"></i>
           <span id="gridTitleEl" data-i18n="gridTitle">The 8 Khabbaz Wells (Highest Tested OT Prod Rate & Parameters)</span>
         </h2>
-        <span class="text-xs text-slate-500" data-i18n="gridSubtitle">Click any well card to filter the dashboard</span>
+        <span class="text-xs text-slate-400" data-i18n="gridSubtitle">Click any well card to filter the dashboard</span>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3" id="wellsPeakCards">
         <!-- Dynamically rendered cards -->
@@ -198,18 +525,18 @@
     </section>
 
     <!-- Filters & Slicers Bar -->
-    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-sm backdrop-blur">
+    <section class="lux-card lux-enter lux-delay-2 rounded-2xl p-4">
       <div class="flex flex-wrap items-center justify-between gap-4">
         
         <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[280px]">
           
           <!-- Well Slicer -->
           <div class="flex items-center gap-2">
-            <span class="text-xs text-slate-400 font-semibold shrink-0">
-              <i class="fa-solid fa-bore-hole text-emerald-400"></i>
+            <span class="text-xs text-slate-300 font-medium shrink-0">
+              <i class="fa-solid fa-bore-hole text-emerald-400 me-1"></i>
               <span data-i18n="filterWellLabel">Well No:</span>
             </span>
-            <select id="wellFilterSelect" class="bg-slate-800 border border-slate-700 text-slate-200 text-sm rounded-xl px-3 py-1.5 focus:outline-none focus:border-sky-500 cursor-pointer">
+            <select id="wellFilterSelect" class="lux-input text-slate-100 text-sm rounded-xl px-3 py-1.5 cursor-pointer">
               <option value="ALL">All 8 Wells (الكل)</option>
               <option value="35">Well 35 (Peak: 2,671 STB/D)</option>
               <option value="11">Well 11 (Peak: 2,459 STB/D)</option>
@@ -224,11 +551,11 @@
 
           <!-- Choke Size Slicer -->
           <div class="flex items-center gap-2">
-            <span class="text-xs text-slate-400 font-semibold shrink-0">
-              <i class="fa-solid fa-sliders text-amber-400"></i>
+            <span class="text-xs text-slate-300 font-medium shrink-0">
+              <i class="fa-solid fa-sliders text-amber-300 me-1"></i>
               <span data-i18n="filterChokeLabel">Choke Size:</span>
             </span>
-            <select id="chokeFilterSelect" class="bg-slate-800 border border-slate-700 text-slate-200 text-sm rounded-xl px-3 py-1.5 focus:outline-none focus:border-sky-500 cursor-pointer">
+            <select id="chokeFilterSelect" class="lux-input text-slate-100 text-sm rounded-xl px-3 py-1.5 cursor-pointer">
               <option value="ALL">All Chokes</option>
             </select>
           </div>
@@ -236,14 +563,14 @@
           <!-- Search Input -->
           <div class="relative flex-1 min-w-[180px]">
             <i class="fa-solid fa-magnifying-glass absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-slate-500 text-xs pointer-events-none"></i>
-            <input type="text" id="searchInput" placeholder="Search by Well, Date, Choke, Rate..." class="w-full bg-slate-800 border border-slate-700 text-slate-200 text-sm rounded-xl ltr:pl-3 ltr:pr-8 rtl:pr-3 rtl:pl-8 py-1.5 focus:outline-none focus:border-sky-500 placeholder-slate-500">
+            <input type="text" id="searchInput" placeholder="Search by Well, Date, Choke, Rate..." class="lux-input w-full text-slate-100 text-sm rounded-xl ltr:pl-3 ltr:pr-8 rtl:pr-3 rtl:pl-8 py-1.5 placeholder-slate-500">
           </div>
 
         </div>
 
         <!-- Reset Button -->
-        <button id="resetFiltersBtn" class="text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-slate-800 transition flex items-center gap-1.5 shrink-0">
-          <i class="fa-solid fa-arrow-rotate-right"></i>
+        <button id="resetFiltersBtn" class="lux-btn-ghost text-xs text-slate-300 hover:text-amber-200 px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 shrink-0 font-medium">
+          <i class="fa-solid fa-arrow-rotate-right text-[11px]"></i>
           <span data-i18n="resetFiltersBtn">Reset Slicers</span>
         </button>
 
@@ -251,70 +578,70 @@
     </section>
 
     <!-- Top Key Performance Indicators (6 KPI Cards based strictly on Peak tests) -->
-    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 lux-enter lux-delay-2">
       
       <!-- KPI 1: Active Wells -->
-      <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-sky-500/50 transition">
-        <div class="text-xs text-slate-400 font-medium" data-i18n="kpiWellsTitle">Monitored Wells</div>
-        <div class="text-2xl font-black text-sky-400 mt-1" id="kpiWellsCount">8</div>
-        <div class="text-[11px] text-slate-500 mt-1" id="kpiWellsSubtitle" data-i18n="kpiWellsSubtitle">Khabbaz Field Wells</div>
-        <i class="fa-solid fa-bore-hole absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-sky-500/10 transition"></i>
+      <div class="lux-kpi rounded-2xl p-4 group" style="--kpi-accent: #60b4f0;">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium" data-i18n="kpiWellsTitle">Monitored Wells</div>
+        <div class="text-2xl font-bold font-mono tabular-nums tracking-tight text-sky-300 mt-1.5" id="kpiWellsCount">8</div>
+        <div class="text-[11px] text-slate-500 mt-1.5" id="kpiWellsSubtitle" data-i18n="kpiWellsSubtitle">Khabbaz Field Wells</div>
+        <i class="fa-solid fa-bore-hole absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-sky-400/15 transition"></i>
       </div>
 
       <!-- KPI 2: Total Oil Production (Strict Peak Sum) -->
-      <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-emerald-500/50 transition">
-        <div class="text-xs text-slate-400 font-medium" id="kpiOilTitle" data-i18n="kpiOilTitlePeak">Peak Field Oil Prod</div>
-        <div class="text-2xl font-black text-emerald-400 mt-1" id="kpiTotalOil">13,493 <span class="text-xs text-slate-400 font-normal">STB/D</span></div>
-        <div class="text-[11px] text-slate-500 mt-1" id="kpiOilSubtitle">Sum of Highest OT Tests</div>
-        <i class="fa-solid fa-barrel-oil absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-emerald-500/10 transition"></i>
+      <div class="lux-kpi rounded-2xl p-4 group" style="--kpi-accent: #34d399;">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium" id="kpiOilTitle" data-i18n="kpiOilTitlePeak">Peak Field Oil Prod</div>
+        <div class="text-2xl font-bold font-mono tabular-nums tracking-tight text-emerald-300 mt-1.5" id="kpiTotalOil">13,493 <span class="text-xs text-slate-400 font-normal">STB/D</span></div>
+        <div class="text-[11px] text-slate-500 mt-1.5" id="kpiOilSubtitle">Sum of Highest OT Tests</div>
+        <i class="fa-solid fa-barrel-oil absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-emerald-400/15 transition"></i>
       </div>
 
       <!-- KPI 3: Total Gas Rate / Gas Injection -->
-      <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-amber-500/50 transition">
-        <div class="text-xs text-slate-400 font-medium" id="kpiGasTitle" data-i18n="kpiGasTitlePeak">Peak Gas Flow Rate</div>
-        <div class="text-2xl font-black text-amber-400 mt-1" id="kpiTotalGas">34.07 <span class="text-xs text-slate-400 font-normal">MMSCFD</span></div>
-        <div class="text-[11px] text-slate-500 mt-1" id="kpiGasSubtitle">At Highest Oil Flows</div>
-        <i class="fa-solid fa-fire-flame-simple absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-amber-500/10 transition"></i>
+      <div class="lux-kpi rounded-2xl p-4 group" style="--kpi-accent: #e5c158;">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium" id="kpiGasTitle" data-i18n="kpiGasTitlePeak">Peak Gas Flow Rate</div>
+        <div class="text-2xl font-bold font-mono tabular-nums tracking-tight text-amber-200 mt-1.5" id="kpiTotalGas">34.07 <span class="text-xs text-slate-400 font-normal">MMSCFD</span></div>
+        <div class="text-[11px] text-slate-500 mt-1.5" id="kpiGasSubtitle">At Highest Oil Flows</div>
+        <i class="fa-solid fa-fire-flame-simple absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-amber-300/15 transition"></i>
       </div>
 
       <!-- KPI 4: Avg WHP -->
-      <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-indigo-500/50 transition">
-        <div class="text-xs text-slate-400 font-medium" id="kpiWhpTitle" data-i18n="kpiWhpTitle">Avg Wellhead Pressure</div>
-        <div class="text-2xl font-black text-indigo-400 mt-1" id="kpiAvgWHP">1,211 <span class="text-xs text-slate-400 font-normal">Psig</span></div>
-        <div class="text-[11px] text-slate-500 mt-1" id="kpiWhpSubtitle">WHP Psig</div>
-        <i class="fa-solid fa-gauge-high absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-indigo-500/10 transition"></i>
+      <div class="lux-kpi rounded-2xl p-4 group" style="--kpi-accent: #8ba8e0;">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium" id="kpiWhpTitle" data-i18n="kpiWhpTitle">Avg Wellhead Pressure</div>
+        <div class="text-2xl font-bold font-mono tabular-nums tracking-tight text-blue-200 mt-1.5" id="kpiAvgWHP">1,211 <span class="text-xs text-slate-400 font-normal">Psig</span></div>
+        <div class="text-[11px] text-slate-500 mt-1.5" id="kpiWhpSubtitle">WHP Psig</div>
+        <i class="fa-solid fa-gauge-high absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-blue-300/15 transition"></i>
       </div>
 
-      <!-- KPI 5: Avg API / G.L Press -->
-      <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-purple-500/50 transition">
-        <div class="text-xs text-slate-400 font-medium" id="kpi5Title" data-i18n="kpiApiTitle">Avg Crude Oil Gravity</div>
-        <div class="text-2xl font-black text-purple-400 mt-1" id="kpiAvgAPI">34.1° <span class="text-xs text-slate-400 font-normal">API</span></div>
-        <div class="text-[11px] text-slate-500 mt-1" id="kpi5Subtitle">Light / Medium Crude</div>
-        <i id="kpi5Icon" class="fa-solid fa-flask absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-purple-500/10 transition"></i>
+      <!-- KPI 5: Avg API / G.L Press (Brand-harmonized Rosewood) -->
+      <div class="lux-kpi rounded-2xl p-4 group" style="--kpi-accent: #df7ca0;">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium" id="kpi5Title" data-i18n="kpiApiTitle">Avg Crude Oil Gravity</div>
+        <div class="text-2xl font-bold font-mono tabular-nums tracking-tight text-rose-200 mt-1.5" id="kpiAvgAPI">34.1° <span class="text-xs text-slate-400 font-normal">API</span></div>
+        <div class="text-[11px] text-slate-500 mt-1.5" id="kpi5Subtitle">Light / Medium Crude</div>
+        <i id="kpi5Icon" class="fa-solid fa-flask absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-rose-300/15 transition"></i>
       </div>
 
       <!-- KPI 6: Water Production / Total Deviation -->
-      <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-4 shadow relative overflow-hidden group hover:border-cyan-500/50 transition">
-        <div class="text-xs text-slate-400 font-medium" id="kpi6Title" data-i18n="kpiWaterTitle">Produced Water</div>
-        <div class="text-2xl font-black text-cyan-400 mt-1" id="kpiTotalWater">180.9 <span class="text-xs text-slate-400 font-normal">STB/D</span></div>
-        <div class="text-[11px] text-slate-500 mt-1" id="kpi6Subtitle">Water Rate</div>
-        <i id="kpi6Icon" class="fa-solid fa-droplet absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-cyan-500/10 transition"></i>
+      <div class="lux-kpi rounded-2xl p-4 group" style="--kpi-accent: #38c6d9;">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium" id="kpi6Title" data-i18n="kpiWaterTitle">Produced Water</div>
+        <div class="text-2xl font-bold font-mono tabular-nums tracking-tight text-cyan-300 mt-1.5" id="kpiTotalWater">180.9 <span class="text-xs text-slate-400 font-normal">STB/D</span></div>
+        <div class="text-[11px] text-slate-500 mt-1.5" id="kpi6Subtitle">Water Rate</div>
+        <i id="kpi6Icon" class="fa-solid fa-droplet absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-cyan-300/15 transition"></i>
       </div>
 
     </section>
 
     <!-- Interactive Charts Grid (2x2) based on Highest Tested OT Prod -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 lux-enter lux-delay-3">
       
       <!-- Chart 1: Highest Tested OT Prod Rate by Well -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow">
-        <div class="flex items-center justify-between mb-4">
+      <div class="lux-card rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.06]">
           <div>
-            <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart1Title">
-              <i class="fa-solid fa-chart-column text-sky-400"></i>
+            <h3 class="font-bold text-white text-base flex items-center gap-2.5 tracking-tight" id="chart1Title">
+              <span class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 flex items-center justify-center text-xs"><i class="fa-solid fa-chart-column"></i></span>
               <span id="chart1TitleText">Highest Tested OT Prod Rate & Gas Flow by Well</span>
             </h3>
-            <p class="text-xs text-slate-400" id="chart1Subtitle">Peak tested STB/D rate and corresponding MMSCFD gas flow for each well</p>
+            <p class="text-xs text-slate-400 mt-1" id="chart1Subtitle">Peak tested STB/D rate and corresponding MMSCFD gas flow for each well</p>
           </div>
         </div>
         <div class="relative h-72">
@@ -323,14 +650,14 @@
       </div>
 
       <!-- Chart 2: Production Share Distribution -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow">
-        <div class="flex items-center justify-between mb-4">
+      <div class="lux-card rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.06]">
           <div>
-            <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart2Title">
-              <i class="fa-solid fa-chart-pie text-purple-400"></i>
+            <h3 class="font-bold text-white text-base flex items-center gap-2.5 tracking-tight" id="chart2Title">
+              <span class="w-7 h-7 rounded-lg bg-amber-400/10 border border-amber-400/20 text-amber-300 flex items-center justify-center text-xs"><i class="fa-solid fa-chart-pie"></i></span>
               <span id="chart2TitleText">Peak Well Production Share (%)</span>
             </h3>
-            <p class="text-xs text-slate-400" id="chart2Subtitle">Percentage contribution of each well to total capacity (13,493 STB/D)</p>
+            <p class="text-xs text-slate-400 mt-1" id="chart2Subtitle">Percentage contribution of each well to total capacity (13,493 STB/D)</p>
           </div>
         </div>
         <div class="relative h-72">
@@ -339,14 +666,14 @@
       </div>
 
       <!-- Chart 3: Actual vs Target Quota (Deviation) at Peak Test -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow">
-        <div class="flex items-center justify-between mb-4">
+      <div class="lux-card rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.06]">
           <div>
-            <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart3Title">
-              <i class="fa-solid fa-sliders text-amber-400"></i>
+            <h3 class="font-bold text-white text-base flex items-center gap-2.5 tracking-tight" id="chart3Title">
+              <span class="w-7 h-7 rounded-lg bg-sky-400/10 border border-sky-400/20 text-sky-300 flex items-center justify-center text-xs"><i class="fa-solid fa-sliders"></i></span>
               <span id="chart3TitleText">Production Deviation at Peak Tests</span>
             </h3>
-            <p class="text-xs text-slate-400" id="chart3Subtitle">Over-quota (+) in green, Under-quota (-) in red against NOC targets</p>
+            <p class="text-xs text-slate-400 mt-1" id="chart3Subtitle">Over-quota (+) in green, Under-quota (-) in red against NOC targets</p>
           </div>
         </div>
         <div class="relative h-72">
@@ -355,14 +682,14 @@
       </div>
 
       <!-- Chart 4: Wellhead Pressure at Peak Test -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow">
-        <div class="flex items-center justify-between mb-4">
+      <div class="lux-card rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.06]">
           <div>
-            <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart4Title">
-              <i class="fa-solid fa-chart-line text-emerald-400"></i>
+            <h3 class="font-bold text-white text-base flex items-center gap-2.5 tracking-tight" id="chart4Title">
+              <span class="w-7 h-7 rounded-lg bg-blue-400/10 border border-blue-400/20 text-blue-300 flex items-center justify-center text-xs"><i class="fa-solid fa-chart-line"></i></span>
               <span id="chart4TitleText">Wellhead Flowing Pressure at Peak Flow (Psig)</span>
             </h3>
-            <p class="text-xs text-slate-400" id="chart4Subtitle">WHP and Flowing Prod WH.P for each well at its highest tested rate</p>
+            <p class="text-xs text-slate-400 mt-1" id="chart4Subtitle">WHP and Flowing Prod WH.P for each well at its highest tested rate</p>
           </div>
         </div>
         <div class="relative h-72">
@@ -371,14 +698,14 @@
       </div>
 
       <!-- Chart 5: GOR Total (scf/bbl) by Well (Khabbaz) -->
-      <div id="chart5Card" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow lg:col-span-2">
-        <div class="flex items-center justify-between mb-4">
+      <div id="chart5Card" class="lux-card rounded-2xl p-5 sm:p-6 lg:col-span-2">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.06]">
           <div>
-            <h3 class="font-bold text-white text-base flex items-center gap-2" id="chart5Title">
-              <i class="fa-solid fa-fire text-orange-400"></i>
+            <h3 class="font-bold text-white text-base flex items-center gap-2.5 tracking-tight" id="chart5Title">
+              <span class="w-7 h-7 rounded-lg bg-orange-400/10 border border-orange-400/20 text-orange-300 flex items-center justify-center text-xs"><i class="fa-solid fa-fire"></i></span>
               <span id="chart5TitleText">Total Gas-Oil Ratio - GOR Total (scf/bbl) by Well</span>
             </h3>
-            <p class="text-xs text-slate-400" id="chart5Subtitle">GOR Total at each well's highest tested OT Prod Rate (scf/bbl)</p>
+            <p class="text-xs text-slate-400 mt-1" id="chart5Subtitle">GOR Total at each well's highest tested OT Prod Rate (scf/bbl)</p>
           </div>
         </div>
         <div class="relative h-72">
@@ -389,23 +716,23 @@
     </section>
 
     <!-- Comprehensive Data Table Section -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl shadow overflow-hidden">
+    <section class="lux-card lux-enter lux-delay-4 rounded-2xl overflow-hidden">
       
       <!-- Table Header & Summary Controls -->
-      <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
-            <i class="fa-solid fa-table-list"></i>
+      <div class="p-4 sm:p-5 border-b border-white/[0.06] flex flex-wrap items-center justify-between gap-3 bg-white/[0.015]">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-400/10 border border-amber-400/25 text-amber-300 flex items-center justify-center font-bold shrink-0">
+            <i class="fa-solid fa-table-list text-sm"></i>
           </div>
           <div>
-            <h3 class="font-bold text-white text-base" id="tableMainTitle" data-i18n="tableTitlePeak">Highest Tested OT Prod Records (8 Wells)</h3>
-            <p class="text-xs text-slate-400" id="tableMainSubtitle" data-i18n="tableSubtitlePeak">Showing each well's single highest production test row with exact test point parameters</p>
+            <h3 class="font-bold text-white text-base tracking-tight" id="tableMainTitle" data-i18n="tableTitlePeak">Highest Tested OT Prod Records (8 Wells)</h3>
+            <p class="text-xs text-slate-400 mt-0.5" id="tableMainSubtitle" data-i18n="tableSubtitlePeak">Showing each well's single highest production test row with exact test point parameters</p>
           </div>
         </div>
         
         <div class="flex items-center gap-2 text-xs">
           <span class="text-slate-400" data-i18n="tableShowing">Showing:</span>
-          <span class="font-black text-amber-400 text-sm px-2 py-0.5 rounded bg-amber-950/60 border border-amber-800/60 font-mono" id="filteredRowsCount">8</span>
+          <span class="font-bold text-amber-200 text-sm px-2.5 py-0.5 rounded-lg bg-amber-400/10 border border-amber-400/25 font-mono tabular-nums" id="filteredRowsCount">8</span>
           <span class="text-slate-400" data-i18n="tableRecords">records</span>
         </div>
       </div>
@@ -414,31 +741,31 @@
       <!-- In English (LTR): columns flow Left to Right -->
       <!-- In Arabic (RTL): columns flow Right to Left -->
       <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-xs text-start" id="wellsDataTable">
-          <thead class="bg-slate-800/80 text-slate-300 border-b border-slate-700/80 font-bold uppercase tracking-wider text-start">
+        <table class="w-full text-xs text-start border-collapse" id="wellsDataTable">
+          <thead class="bg-[#141b28] text-slate-300 border-b border-amber-400/15 font-semibold uppercase tracking-wider text-start text-[11px]">
             <tr id="tableHeaderRow">
-              <th class="py-3 px-3.5 text-center" data-col="well">Well No.</th>
-              <th class="py-3 px-3.5 text-start" data-col="field">Field</th>
-              <th class="py-3 px-3.5 text-start" data-col="date">WT Date</th>
-              <th class="py-3 px-3.5 text-center" data-col="choke">Choke</th>
-              <th class="py-3 px-3.5 text-center" data-col="type">Type</th>
-              <th class="py-3 px-3.5 text-start" data-col="whp">WHP (Psig)</th>
-              <th class="py-3 px-3.5 text-start" data-col="noc">NOC (bbl/d)</th>
-              <th class="py-3 px-3.5 text-start text-emerald-400 font-black" data-col="otProd">OT Prod Rate</th>
-              <th class="py-3 px-3.5 text-start" data-col="dev">Deviation</th>
-              <th class="py-3 px-3.5 text-start" data-col="prodWhp">Prod WH.P</th>
-              <th class="py-3 px-3.5 text-start text-amber-400 font-black" data-col="gas">Gas (MMSCFD)</th>
-              <th class="py-3 px-3.5 text-start text-orange-400 font-bold" data-col="gorTotal">GOR Total (scf/bbl)</th>
-              <th class="py-3 px-3.5 text-start text-cyan-400" data-col="water">Water (STB/D)</th>
-              <th class="py-3 px-3.5 text-start" data-col="spGr">Sp.Gr</th>
-              <th class="py-3 px-3.5 text-start text-purple-400 font-bold" data-col="api">API°</th>
-              <th class="py-3 px-3.5 text-start" data-col="bsw">BS&W %</th>
+              <th class="lux-sticky-col py-3.5 px-3.5 text-center" data-col="well">Well No.</th>
+              <th class="py-3.5 px-3.5 text-start" data-col="field">Field</th>
+              <th class="py-3.5 px-3.5 text-start" data-col="date">WT Date</th>
+              <th class="py-3.5 px-3.5 text-center" data-col="choke">Choke</th>
+              <th class="py-3.5 px-3.5 text-center" data-col="type">Type</th>
+              <th class="py-3.5 px-3.5 text-start" data-col="whp">WHP (Psig)</th>
+              <th class="py-3.5 px-3.5 text-start" data-col="noc">NOC (bbl/d)</th>
+              <th class="py-3.5 px-3.5 text-start text-emerald-300 font-bold" data-col="otProd">OT Prod Rate</th>
+              <th class="py-3.5 px-3.5 text-start" data-col="dev">Deviation</th>
+              <th class="py-3.5 px-3.5 text-start" data-col="prodWhp">Prod WH.P</th>
+              <th class="py-3.5 px-3.5 text-start text-amber-300 font-bold" data-col="gas">Gas (MMSCFD)</th>
+              <th class="py-3.5 px-3.5 text-start text-orange-300 font-semibold" data-col="gorTotal">GOR Total (scf/bbl)</th>
+              <th class="py-3.5 px-3.5 text-start text-cyan-300" data-col="water">Water (STB/D)</th>
+              <th class="py-3.5 px-3.5 text-start" data-col="spGr">Sp.Gr</th>
+              <th class="py-3.5 px-3.5 text-start text-rose-300 font-semibold" data-col="api">API°</th>
+              <th class="py-3.5 px-3.5 text-start" data-col="bsw">BS&W %</th>
             </tr>
           </thead>
-          <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-300">
+          <tbody id="dataTableBody" class="divide-y divide-white/[0.045] text-slate-300">
             <!-- Rendered dynamically by JavaScript -->
           </tbody>
-          <tfoot id="dataTableFoot" class="bg-slate-800/60 border-t-2 border-slate-700 text-slate-200 font-bold hidden">
+          <tfoot id="dataTableFoot" class="bg-[#121824] border-t border-amber-400/25 text-slate-100 font-bold hidden">
           </tfoot>
         </table>
       </div>
@@ -448,30 +775,30 @@
   </main>
 
   <!-- Power BI Hub Modal -->
-  <div id="powerBiModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-3xl w-full p-6 shadow-2xl relative space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
+  <div id="powerBiModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="lux-modal rounded-3xl max-w-3xl w-full p-6 sm:p-7 relative space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
       
       <!-- Close Button -->
-      <button id="closePowerBiModal" class="absolute top-5 ltr:right-5 rtl:left-5 text-slate-400 hover:text-white text-lg w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center transition">
+      <button id="closePowerBiModal" class="lux-btn-ghost absolute top-5 ltr:right-5 rtl:left-5 text-slate-300 hover:text-amber-200 text-base w-9 h-9 rounded-full flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
       <!-- Modal Header -->
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl font-bold">
+      <div class="flex items-center gap-3.5">
+        <div class="lux-gold-emblem w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0">
           <i class="fa-solid fa-chart-pie"></i>
         </div>
         <div>
-          <h2 class="text-lg font-black text-white" data-i18n="pbiModalTitle">Power BI Integration Hub</h2>
-          <p id="pbiModalSubtitleEl" class="text-xs text-slate-400" data-i18n="pbiModalSubtitle">Connect your Khabbaz field data directly to Microsoft Power BI Desktop & Service</p>
+          <h2 class="text-lg font-bold text-white tracking-tight" data-i18n="pbiModalTitle">Power BI Integration Hub</h2>
+          <p id="pbiModalSubtitleEl" class="text-xs text-slate-400 mt-0.5" data-i18n="pbiModalSubtitle">Connect your Khabbaz field data directly to Microsoft Power BI Desktop & Service</p>
         </div>
       </div>
 
       <!-- Power BI Tabs -->
-      <div class="flex border-b border-slate-800 gap-2 text-xs font-bold" id="pbiTabs">
-        <button class="px-4 py-2 text-amber-400 border-b-2 border-amber-400 pbi-tab" data-tab="dax" data-i18n="pbiTabDax">DAX Measures</button>
-        <button class="px-4 py-2 text-slate-400 hover:text-white pbi-tab" data-tab="embed" data-i18n="pbiTabEmbed">Live Embed (iframe)</button>
-        <button class="px-4 py-2 text-slate-400 hover:text-white pbi-tab" data-tab="export" data-i18n="pbiTabExport">Export Clean Dataset</button>
+      <div class="flex border-b border-white/[0.08] gap-2 text-xs font-semibold" id="pbiTabs">
+        <button class="px-4 py-2.5 text-amber-300 border-b-2 border-amber-400 pbi-tab transition" data-tab="dax" data-i18n="pbiTabDax">DAX Measures</button>
+        <button class="px-4 py-2.5 text-slate-400 hover:text-white pbi-tab transition" data-tab="embed" data-i18n="pbiTabEmbed">Live Embed (iframe)</button>
+        <button class="px-4 py-2.5 text-slate-400 hover:text-white pbi-tab transition" data-tab="export" data-i18n="pbiTabExport">Export Clean Dataset</button>
       </div>
 
       <!-- Tab 1: DAX Measures -->
@@ -479,28 +806,28 @@
         <p class="text-xs text-slate-300" data-i18n="pbiDaxDesc">Copy and paste these pre-formulated DAX measures into Power BI Desktop for instant executive KPIs:</p>
         
         <div class="space-y-3">
-          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-mono font-bold text-amber-300">Peak Oil Production STB/D (Max per Well)</span>
-              <button id="daxCopyBtn1" onclick="copyDaxMeasure(1)" class="text-[11px] text-sky-400 hover:text-sky-300"><i class="fa-regular fa-copy"></i> Copy</button>
+          <div class="bg-black/35 p-3.5 rounded-xl border border-white/[0.07]">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-mono font-semibold text-amber-200">Peak Oil Production STB/D (Max per Well)</span>
+              <button id="daxCopyBtn1" onclick="copyDaxMeasure(1)" class="text-[11px] text-sky-300 hover:text-amber-200 transition"><i class="fa-regular fa-copy me-1"></i>Copy</button>
             </div>
-            <code id="daxCode1" class="text-xs font-mono text-slate-400 block bg-slate-900/60 p-2 rounded">Peak Field Oil Prod = SUMX(VALUES('Khabbaz'[Well No]), CALCULATE(MAX('Khabbaz'[OT Prod Rate STB/D])))</code>
+            <code id="daxCode1" dir="ltr" class="text-xs font-mono text-left text-slate-300 block bg-black/40 border border-white/[0.05] p-2.5 rounded-lg">Peak Field Oil Prod = SUMX(VALUES('Khabbaz'[Well No]), CALCULATE(MAX('Khabbaz'[OT Prod Rate STB/D])))</code>
           </div>
 
-          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
-            <div class="flex items-center justify-between mb-1">
-              <span id="daxLabel2" class="text-xs font-mono font-bold text-amber-300">Total Gas Flow Rate MMSCFD</span>
-              <button id="daxCopyBtn2" onclick="copyDaxMeasure(2)" class="text-[11px] text-sky-400 hover:text-sky-300"><i class="fa-regular fa-copy"></i> Copy</button>
+          <div class="bg-black/35 p-3.5 rounded-xl border border-white/[0.07]">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="daxLabel2" class="text-xs font-mono font-semibold text-amber-200">Total Gas Flow Rate MMSCFD</span>
+              <button id="daxCopyBtn2" onclick="copyDaxMeasure(2)" class="text-[11px] text-sky-300 hover:text-amber-200 transition"><i class="fa-regular fa-copy me-1"></i>Copy</button>
             </div>
-            <code id="daxCode2" class="text-xs font-mono text-slate-400 block bg-slate-900/60 p-2 rounded">Total Gas Rate (MMSCFD) = SUM('Khabbaz'[Gas Rate MMSCFD])</code>
+            <code id="daxCode2" dir="ltr" class="text-xs font-mono text-left text-slate-300 block bg-black/40 border border-white/[0.05] p-2.5 rounded-lg">Total Gas Rate (MMSCFD) = SUM('Khabbaz'[Gas Rate MMSCFD])</code>
           </div>
 
-          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
-            <div class="flex items-center justify-between mb-1">
-              <span id="daxLabel3" class="text-xs font-mono font-bold text-amber-300">Average Wellhead Pressure (Psig)</span>
-              <button id="daxCopyBtn3" onclick="copyDaxMeasure(3)" class="text-[11px] text-sky-400 hover:text-sky-300"><i class="fa-regular fa-copy"></i> Copy</button>
+          <div class="bg-black/35 p-3.5 rounded-xl border border-white/[0.07]">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="daxLabel3" class="text-xs font-mono font-semibold text-amber-200">Average Wellhead Pressure (Psig)</span>
+              <button id="daxCopyBtn3" onclick="copyDaxMeasure(3)" class="text-[11px] text-sky-300 hover:text-amber-200 transition"><i class="fa-regular fa-copy me-1"></i>Copy</button>
             </div>
-            <code id="daxCode3" class="text-xs font-mono text-slate-400 block bg-slate-900/60 p-2 rounded">Avg WHP (Psig) = AVERAGE('Khabbaz'[WHP Psig])</code>
+            <code id="daxCode3" dir="ltr" class="text-xs font-mono text-left text-slate-300 block bg-black/40 border border-white/[0.05] p-2.5 rounded-lg">Avg WHP (Psig) = AVERAGE('Khabbaz'[WHP Psig])</code>
           </div>
         </div>
       </div>
@@ -509,23 +836,23 @@
       <div id="pbiTabContent-embed" class="space-y-4 hidden">
         <p class="text-xs text-slate-300" data-i18n="pbiEmbedDesc">Paste your published Power BI report URL to display it directly here:</p>
         <div class="flex gap-2">
-          <input type="text" id="pbiEmbedUrlInput" placeholder="https://app.powerbi.com/view?r=..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
-          <button id="saveEmbedUrlBtn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">Load Report</button>
+          <input type="text" id="pbiEmbedUrlInput" placeholder="https://app.powerbi.com/view?r=..." class="lux-input flex-1 rounded-xl px-3 py-2 text-xs text-white">
+          <button id="saveEmbedUrlBtn" class="lux-btn-gold font-bold px-4 py-2 rounded-xl text-xs">Load Report</button>
         </div>
-        <div id="pbiEmbedContainer" class="w-full h-80 bg-slate-950 rounded-2xl border border-slate-800 flex items-center justify-center text-slate-500 text-xs overflow-hidden">
+        <div id="pbiEmbedContainer" class="w-full h-80 bg-black/35 rounded-2xl border border-white/[0.07] flex items-center justify-center text-slate-500 text-xs overflow-hidden">
           <span data-i18n="pbiPlaceholderNotice">No Power BI URL entered. Enter a link above to display your online interactive report.</span>
         </div>
       </div>
 
       <!-- Tab 3: Export Clean Dataset -->
       <div id="pbiTabContent-export" class="space-y-4 hidden">
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="bg-black/35 border border-white/[0.07] rounded-2xl p-5 space-y-3">
           <h4 class="text-sm font-bold text-white flex items-center gap-2">
             <i class="fa-solid fa-file-csv text-emerald-400"></i>
             <span id="pbiExportTitleEl" data-i18n="pbiExportTitle">Cleaned Khabbaz Peak Dataset (CSV)</span>
           </h4>
           <p id="pbiExportDescEl" class="text-xs text-slate-400" data-i18n="pbiExportDesc">The 8 wells peak production dataset ready for immediate Power BI model ingestion:</p>
-          <button id="downloadPbiCsvBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition">
+          <button id="downloadPbiCsvBtn" class="lux-btn-emerald font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2">
             <i class="fa-solid fa-download"></i>
             <span id="downloadDatasetBtnText" data-i18n="downloadDatasetBtn">Download Khabbaz_Peak_Wells_Data.csv</span>
           </button>
@@ -536,10 +863,10 @@
   </div>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 border-t border-slate-800 py-5 mt-10 text-center text-xs text-slate-500">
+  <footer class="bg-[#070a11]/90 border-t border-white/[0.06] py-6 mt-12 text-center text-xs text-slate-500 relative">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p id="footerTextEl" data-i18n="footerText">Khabbaz Oil Field Surveillance Dashboard • Peak Well Flow Analytics • Saved to GitHub</p>
-      <div class="flex items-center gap-2 text-slate-400" id="footerWellsList">
+      <p id="footerTextEl" data-i18n="footerText" class="text-slate-400">Khabbaz Oil Field Surveillance Dashboard • Peak Well Flow Analytics • Saved to GitHub</p>
+      <div class="flex items-center gap-2 text-slate-400 flex-wrap justify-center font-mono text-[11px]" id="footerWellsList">
         <!-- Rendered by JS -->
       </div>
     </div>
@@ -1475,7 +1802,7 @@
   {
     "well": "332",
     "field": "Avanah Field / Sarbashah Station",
-    "fieldAr": "حقل أفانة / محطة سربشاخ",
+    "fieldAr": "قبة افانا / محطة سربشاخ",
     "date": "7/11/2026",
     "gospChoke": "5 threads of 3\" + 6\" fully open",
     "choke": "181/64",
@@ -1501,7 +1828,7 @@
   {
     "well": "343",
     "field": "Avanah Field / Sarbashah Station",
-    "fieldAr": "حقل أفانة / محطة سربشاخ",
+    "fieldAr": "قبة افانا / محطة سربشاخ",
     "date": "10/11/2026",
     "gospChoke": "8 threads of 2\" + 6\" fully open",
     "choke": "181/64",
@@ -1527,7 +1854,7 @@
   {
     "well": "345",
     "field": "Avanah Field / Sarbashah Station",
-    "fieldAr": "حقل أفانة / محطة سربشاخ",
+    "fieldAr": "قبة افانا / محطة سربشاخ",
     "date": "11/11/2026",
     "gospChoke": "8 threads of 2\" + 6\" fully open",
     "choke": "181/64",
@@ -1553,7 +1880,7 @@
   {
     "well": "347",
     "field": "Avanah Field / Sarbashah Station",
-    "fieldAr": "حقل أفانة / محطة سربشاخ",
+    "fieldAr": "قبة افانا / محطة سربشاخ",
     "date": "12/11/2026",
     "gospChoke": "8 threads of 2\" + 6\" fully open",
     "choke": "181/64",
@@ -1579,7 +1906,7 @@
   {
     "well": "360",
     "field": "Avanah Field / Sarbashah Station",
-    "fieldAr": "حقل أفانة / محطة سربشاخ",
+    "fieldAr": "قبة افانا / محطة سربشاخ",
     "date": "14/11/2026",
     "gospChoke": "5 threads of 4\" + 10\" fully open",
     "choke": "128/64",
@@ -1605,7 +1932,7 @@
   {
     "well": "354",
     "field": "Avanah Field / Sarbashah Station",
-    "fieldAr": "حقل أفانة / محطة سربشاخ",
+    "fieldAr": "قبة افانا / محطة سربشاخ",
     "date": "21/11/2026",
     "gospChoke": "7 threads of 2.5\" + 10\" fully open",
     "choke": "128/64",
@@ -1631,7 +1958,7 @@
   {
     "well": "370",
     "field": "Avanah Field / Sarbashah Station",
-    "fieldAr": "حقل أفانة / محطة سربشاخ",
+    "fieldAr": "قبة افانا / محطة سربشاخ",
     "date": "15/11/2026",
     "gospChoke": "5 threads of 4\" + 10\" fully open",
     "choke": "181/64",
@@ -1657,7 +1984,7 @@
   {
     "well": "373",
     "field": "Avanah Field / Sarbashah Station",
-    "fieldAr": "حقل أفانة / محطة سربشاخ",
+    "fieldAr": "قبة افانا / محطة سربشاخ",
     "date": "28/11/2026",
     "gospChoke": "5 threads of 2.5\" + 10\" fully open",
     "choke": "40/64",
@@ -1683,7 +2010,7 @@
   {
     "well": "349",
     "field": "Avanah Field / Sarbashah Station",
-    "fieldAr": "حقل أفانة / محطة سربشاخ",
+    "fieldAr": "قبة افانا / محطة سربشاخ",
     "date": "22/11/2026",
     "gospChoke": "5 threads of 3\" + 6\" fully open",
     "choke": "128/64",
@@ -1870,10 +2197,10 @@
       ar: {
         fieldKhabbazBtn: "حقل خباز",
         fieldJabalBurBtn: "حقل كركوك / قبة بابا / محطة جبل بور",
-        fieldSarbashahBtn: "حقل أفانة / محطة سربشاخ",
+        fieldSarbashahBtn: "قبة افانا / محطة سربشاخ",
         appTitle: "داشبورد إنتاج آبار حقل خباز (بأعلى إنتاجية فحص)",
         appTitleJabalBur: "داشبورد إنتاج آبار حقل كركوك / قبة بابا / محطة جبل بور (بأعلى إنتاجية فحص)",
-        appTitleSarbashah: "داشبورد إنتاج آبار حقل أفانة / محطة سربشاخ (بأعلى إنتاجية فحص)",
+        appTitleSarbashah: "داشبورد إنتاج آبار قبة افانا / محطة سربشاخ (بأعلى إنتاجية فحص)",
         peakBadge: "نمط أعلى إنتاجية فحص OT Prod",
         appSubtitle: "اعتماد أعلى فحص إنتاجي (OT Prod Rate) ومعلماته حصراً لكل بئر من الآبار الـ 8",
         appSubtitleJabalBur: "اعتماد أعلى فحص إنتاجي (OT Prod Rate - الرفع بالغاز) ومعلماته حصراً لكل بئر من الآبار الـ 7",
@@ -1889,16 +2216,16 @@
         currentScopeLabel: "الآبار النشطة:",
         scopeKhabbaz: "8 آبار خباز (جريان طبيعي)",
         scopeJabalBur: "7 آبار حقل كركوك / قبة بابا / محطة جبل بور (الرفع بالغاز)",
-        scopeSarbashah: "9 آبار حقل أفانة / محطة سربشاخ (جريان طبيعي)",
+        scopeSarbashah: "9 آبار قبة افانا / محطة سربشاخ (جريان طبيعي)",
         bannerTitle: "أعلى طاقة إنتاجية كلية لحقل خباز: 13,493 برميل/يوم",
         bannerTitleJabalBur: "أعلى طاقة إنتاجية كلية لحقل كركوك / قبة بابا / محطة جبل بور: 6,232 برميل/يوم",
-        bannerTitleSarbashah: "أعلى طاقة إنتاجية كلية لحقل أفانة / محطة سربشاخ: 27,530 برميل/يوم",
+        bannerTitleSarbashah: "أعلى طاقة إنتاجية كلية لقبة افانا / محطة سربشاخ: 27,530 برميل/يوم",
         bannerDesc: "محسوبة بدقة عبر أخذ السطر صاحب أعلى إنتاجية فحص (OT Prod Rate) فقط لكل بئر من الآبار الـ 8 (35، 11، 33، 43، 25، 015، 22، 18) وتفاصيل معلماته الدقيقة.",
         bannerDescJabalBur: "محسوبة بدقة عبر أخذ السطر صاحب أعلى إنتاجية فحص (OT Prod Rate - الرفع بالغاز) فقط لكل بئر من الآبار الـ 7 (280، 423، 426، 263، 422، 259، 276) وتفاصيل معلماته الدقيقة.",
         bannerDescSarbashah: "محسوبة بدقة عبر أخذ السطر صاحب أعلى إنتاجية فحص (OT Prod Rate - جريان طبيعي) فقط لكل بئر من الآبار الـ 9 (370، 343، 345، 347، 354، 360، 349، 332، 373) وتفاصيل معلماته الدقيقة.",
         gridTitle: "آبار حقل خباز الـ 8 (بأعلى فحص إنتاجي OT Prod ومعلماته)",
         gridTitleJabalBur: "آبار حقل كركوك / قبة بابا / محطة جبل بور الـ 7 (بأعلى فحص إنتاجي OT Prod - الرفع بالغاز)",
-        gridTitleSarbashah: "آبار حقل أفانة / محطة سربشاخ الـ 9 (بأعلى فحص إنتاجي OT Prod - جريان طبيعي)",
+        gridTitleSarbashah: "آبار قبة افانا / محطة سربشاخ الـ 9 (بأعلى فحص إنتاجي OT Prod - جريان طبيعي)",
         gridSubtitle: "اضغط على أي كرت بئر لفلترة الداشبورد",
         filterWellLabel: "رقم البئر:",
         filterChokeLabel: "حجم الخانق:",
@@ -1908,7 +2235,7 @@
         kpiWellsTitle: "عدد الآبار المراقبة",
         kpiWellsSubtitle: "آبار حقل خباز",
         kpiWellsSubtitleJabalBur: "آبار حقل كركوك / قبة بابا / محطة جبل بور (الرفع بالغاز)",
-        kpiWellsSubtitleSarbashah: "آبار حقل أفانة / محطة سربشاخ (جريان طبيعي)",
+        kpiWellsSubtitleSarbashah: "آبار قبة افانا / محطة سربشاخ (جريان طبيعي)",
         kpiOilTitlePeak: "أعلى إنتاجية كلية للحقل",
         kpiOilSubtitlePeak: "مجموع أعلى إنتاجية فحص للآبار",
         kpiGasTitlePeak: "أعلى معدل تدفق غاز",
@@ -1935,7 +2262,7 @@
         tableSubtitlePeak: "عرض السطر صاحب أعلى تدفق إنتاجي لكل بئر مع كافة معلماته الدقيقة من ملفك",
         tableTitleJabalBur: "سجلات أعلى إنتاجية فحص لحقل كركوك / قبة بابا / محطة جبل بور (7 آبار - الرفع بالغاز)",
         tableSubtitleJabalBur: "عرض بيانات أعلى إنتاجية فحص لكل بئر مع كافة معلمات الرفع بالغاز من صورة Jabal_Bur0000.xlsx",
-        tableTitleSarbashah: "سجلات أعلى إنتاجية فحص لحقل أفانة / محطة سربشاخ (9 آبار - جريان طبيعي)",
+        tableTitleSarbashah: "سجلات أعلى إنتاجية فحص لقبة افانا / محطة سربشاخ (9 آبار - جريان طبيعي)",
         tableSubtitleSarbashah: "عرض بيانات أعلى إنتاجية فحص لكل بئر مع كافة معلمات الجريان الطبيعي وقياسات الخانق و GOR",
         tableTitleAll: "جدول كافة قراءات واختبارات الآبار الكامل",
         tableSubtitleAll: "سجلات اختبارات الجريان الطبيعي وأداء الخوانق (32 فحصاً)",
@@ -1946,7 +2273,7 @@
         pbiModalTitle: "مركز تكامل Power BI",
         pbiModalSubtitle: "ربط بيانات حقل خباز مباشرة مع Microsoft Power BI Desktop & Service",
         pbiModalSubtitleJabalBur: "ربط بيانات حقل كركوك / قبة بابا / محطة جبل بور مباشرة مع Microsoft Power BI Desktop & Service",
-        pbiModalSubtitleSarbashah: "ربط بيانات حقل أفانة / محطة سربشاخ مباشرة مع Microsoft Power BI Desktop & Service",
+        pbiModalSubtitleSarbashah: "ربط بيانات قبة افانا / محطة سربشاخ مباشرة مع Microsoft Power BI Desktop & Service",
         pbiTabDax: "معادلات DAX",
         pbiTabEmbed: "تضمين التقرير (iframe)",
         pbiTabExport: "تصدير البيانات المنظفة",
@@ -1955,7 +2282,7 @@
         pbiPlaceholderNotice: "لم يتم إدخال رابط Power BI. أدخل رابط التقرير التفاعلي أعلاه لعرضه هنا.",
         pbiExportTitle: "ملف بيانات خباز المنظف للآبار الـ 8 (CSV)",
         pbiExportTitleJabalBur: "ملف بيانات حقل كركوك / قبة بابا / محطة جبل بور المنظف للآبار الـ 7 (CSV)",
-        pbiExportTitleSarbashah: "ملف بيانات حقل أفانة / محطة سربشاخ المنظف للآبار الـ 9 (CSV)",
+        pbiExportTitleSarbashah: "ملف بيانات قبة افانا / محطة سربشاخ المنظف للآبار الـ 9 (CSV)",
         pbiExportDesc: "قاعدة بيانات أعلى إنتاجية للآبار الـ 8 جاهزة للاستيراد الفوري في Power BI:",
         pbiExportDescJabalBur: "قاعدة بيانات أعلى إنتاجية للآبار الـ 7 جاهزة للاستيراد الفوري في Power BI:",
         pbiExportDescSarbashah: "قاعدة بيانات أعلى إنتاجية للآبار الـ 9 جاهزة للاستيراد الفوري في Power BI:",
@@ -1964,7 +2291,7 @@
         downloadDatasetBtnSarbashah: "تحميل ملف Sarbashah_Peak_Wells_Data.csv",
         footerText: "داشبورد مراقبة آبار حقل خباز النفطي • حسابات أعلى تدفق إنتاجي • محفوظ في GitHub",
         footerTextJabalBur: "داشبورد مراقبة آبار حقل كركوك / قبة بابا / محطة جبل بور • تحليلات الرفع بالغاز • محفوظ في GitHub",
-        footerTextSarbashah: "داشبورد مراقبة آبار حقل أفانة / محطة سربشاخ • تحليلات الجريان الطبيعي • محفوظ في GitHub",
+        footerTextSarbashah: "داشبورد مراقبة آبار قبة افانا / محطة سربشاخ • تحليلات الجريان الطبيعي • محفوظ في GitHub",
         // Khabbaz Table Columns
         colWell: "رقم البئر",
         colField: "الحقل",
@@ -2003,7 +2330,7 @@
         chart2TitlePeak: "حصة كل بئر من إجمالي إنتاجية الحقل القصوى (%)",
         chart2SubPeak: "نسبة مساهمة كل بئر من طاقة الحقل الإجمالية (13,493 برميل/يوم)",
         chart2SubJabalBur: "نسبة مساهمة كل بئر من طاقة حقل كركوك / قبة بابا / محطة جبل بور الإجمالية (6,232 برميل/يوم)",
-        chart2SubSarbashah: "نسبة مساهمة كل بئر من طاقة حقل أفانة / محطة سربشاخ الإجمالية (27,530 برميل/يوم)",
+        chart2SubSarbashah: "نسبة مساهمة كل بئر من طاقة قبة افانا / محطة سربشاخ الإجمالية (27,530 برميل/يوم)",
         chart3TitlePeak: "انحراف الإنتاج عن المستهدف عند أعلى فحص",
         chart3SubPeak: "الفائض الإنتاجي (+) بالأخضر والعجز (-) بالأحمر مقارنة بحصة NOC",
         chart4TitlePeak: "ضغط رأس البئر عند أعلى تدفق (Psig)",
@@ -2119,10 +2446,10 @@
         hasAllView: false,
         isGasLift: false,
         wellsCount: 9,
-        gridColsClass: 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9 gap-3',
+        gridColsClass: 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5',
         docTitle: 'Avanah Field / Sarbashah Station - Peak Well Production Dashboard (Highest OT Prod)',
         fieldEn: 'Avanah Field / Sarbashah Station',
-        fieldAr: 'حقل أفانة / محطة سربشاخ',
+        fieldAr: 'قبة افانا / محطة سربشاخ',
         defaultProdType: 'T',
         appTitleKey: 'appTitleSarbashah',
         appSubtitleKey: 'appSubtitleSarbashah',
@@ -2179,8 +2506,8 @@
       const searchEl = document.getElementById('searchInput');
       if (searchEl) searchEl.value = '';
 
-      const activeBtnCls = "px-3.5 py-1.5 rounded-lg font-black transition flex items-center gap-2 bg-emerald-500 text-slate-950 shadow";
-      const inactiveBtnCls = "px-3.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition flex items-center gap-2";
+      const activeBtnCls = "lux-field-active px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2";
+      const inactiveBtnCls = "px-3.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-amber-100 hover:bg-white/5 transition flex items-center gap-2";
 
       Object.entries(FIELD_CONFIG).forEach(([key, item]) => {
         const btn = document.getElementById(item.btnId);
@@ -2209,7 +2536,7 @@
       const cfg = getFieldCfg();
       const isJB = cfg.isGasLift;
 
-      document.title = cfg.docTitle;
+      document.title = currentLang === 'ar' ? t(cfg.appTitleKey) : cfg.docTitle;
 
       document.getElementById('appTitleHeading').textContent = t(cfg.appTitleKey);
       document.getElementById('appSubtitlePara').textContent = t(cfg.appSubtitleKey);
@@ -2255,14 +2582,14 @@
       document.getElementById('kpi5Title').textContent = isJB ? t('kpiGlPressTitleJabalBur') : t('kpiApiTitle');
       document.getElementById('kpi5Subtitle').textContent = isJB ? t('kpiGlPressSubtitleJabalBur') : t('kpiApiSubtitle');
       document.getElementById('kpi5Icon').className = isJB
-        ? 'fa-solid fa-compress-arrows-alt absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-purple-500/10 transition'
-        : 'fa-solid fa-flask absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-purple-500/10 transition';
+        ? 'fa-solid fa-compress-arrows-alt absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-rose-300/15 transition'
+        : 'fa-solid fa-flask absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-rose-300/15 transition';
 
       document.getElementById('kpi6Title').textContent = isJB ? t('kpiDevTitleJabalBur') : t('kpiWaterTitle');
       document.getElementById('kpi6Subtitle').textContent = isJB ? t('kpiDevSubtitleJabalBur') : t('kpiWaterSubtitle');
       document.getElementById('kpi6Icon').className = isJB
-        ? 'fa-solid fa-scale-unbalanced absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-cyan-500/10 transition'
-        : 'fa-solid fa-droplet absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-slate-800/60 group-hover:text-cyan-500/10 transition';
+        ? 'fa-solid fa-scale-unbalanced absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-cyan-300/15 transition'
+        : 'fa-solid fa-droplet absolute ltr:right-3 rtl:left-3 bottom-3 text-2xl text-white/[0.04] group-hover:text-cyan-300/15 transition';
 
       // Chart titles
       document.getElementById('chart1TitleText').textContent = t(cfg.chart1TitleKey);
@@ -2354,10 +2681,10 @@
           { id: 'type', key: 'colProdType', align: 'text-center' },
           { id: 'whp', key: 'colWhpOt', align: 'text-start' },
           { id: 'chokeUp', key: 'colChokeUp', align: 'text-start' },
-          { id: 'gas', key: 'colGasInj', align: 'text-start', cls: 'text-amber-400' },
-          { id: 'glPress', key: 'colGlPress', align: 'text-start', cls: 'text-purple-400' },
+          { id: 'gas', key: 'colGasInj', align: 'text-start', cls: 'text-amber-300' },
+          { id: 'glPress', key: 'colGlPress', align: 'text-start', cls: 'text-rose-300' },
           { id: 'noc', key: 'colNoc', align: 'text-start' },
-          { id: 'otProd', key: 'colOtProd', align: 'text-start', cls: 'text-emerald-400' },
+          { id: 'otProd', key: 'colOtProd', align: 'text-start', cls: 'text-emerald-300' },
           { id: 'dev', key: 'colDev', align: 'text-start' },
           { id: 'usPress', key: 'colUsPress', align: 'text-center' },
           { id: 'dsPress', key: 'colDsPress', align: 'text-center' }
@@ -2368,25 +2695,25 @@
           { id: 'well', key: 'colWell', align: 'text-center' },
           { id: 'field', key: 'colField', align: 'text-start' },
           { id: 'date', key: 'colDate', align: 'text-start' },
-          { id: 'gospChoke', key: 'colGospChoke', align: 'text-start', cls: 'text-amber-300' },
-          { id: 'otChoke', key: 'colOtChoke', align: 'text-center', cls: 'text-amber-300' },
+          { id: 'gospChoke', key: 'colGospChoke', align: 'text-start', cls: 'text-amber-200' },
+          { id: 'otChoke', key: 'colOtChoke', align: 'text-center', cls: 'text-amber-200' },
           { id: 'type', key: 'colProdType', align: 'text-center' },
           { id: 'whp', key: 'colWhpOt', align: 'text-start' },
           { id: 'chokeUp', key: 'colChokeUp', align: 'text-start' },
           { id: 'noc', key: 'colNoc', align: 'text-start' },
-          { id: 'otProd', key: 'colOtProd', align: 'text-start', cls: 'text-emerald-400' },
+          { id: 'otProd', key: 'colOtProd', align: 'text-start', cls: 'text-emerald-300' },
           { id: 'dev', key: 'colDev', align: 'text-start' },
           { id: 'usPress', key: 'colUsPress', align: 'text-center' },
           { id: 'dsPress', key: 'colDsPress', align: 'text-center' },
           { id: 'prodWhp', key: 'colProdWhp', align: 'text-start' },
-          { id: 'gas', key: 'colGas', align: 'text-start', cls: 'text-amber-400' },
-          { id: 'water', key: 'colWater', align: 'text-start', cls: 'text-cyan-400' },
+          { id: 'gas', key: 'colGas', align: 'text-start', cls: 'text-amber-300' },
+          { id: 'water', key: 'colWater', align: 'text-start', cls: 'text-cyan-300' },
           { id: 'spGr', key: 'colSpGr', align: 'text-start' },
-          { id: 'api', key: 'colApi', align: 'text-start', cls: 'text-purple-400' },
+          { id: 'api', key: 'colApi', align: 'text-start', cls: 'text-rose-300' },
           { id: 'bsw', key: 'colBsw', align: 'text-start' },
-          { id: 'gor1', key: 'colGor1', align: 'text-start', cls: 'text-orange-300' },
-          { id: 'gor2', key: 'colGor2', align: 'text-start', cls: 'text-orange-300' },
-          { id: 'gorTotal', key: 'colGorTotal', align: 'text-start', cls: 'text-orange-400' }
+          { id: 'gor1', key: 'colGor1', align: 'text-start', cls: 'text-orange-200' },
+          { id: 'gor2', key: 'colGor2', align: 'text-start', cls: 'text-orange-200' },
+          { id: 'gorTotal', key: 'colGorTotal', align: 'text-start', cls: 'text-orange-300' }
         ];
       }
       return [
@@ -2397,14 +2724,14 @@
         { id: 'type', key: 'colType', align: 'text-center' },
         { id: 'whp', key: 'colWhp', align: 'text-start' },
         { id: 'noc', key: 'colNoc', align: 'text-start' },
-        { id: 'otProd', key: 'colOtProd', align: 'text-start', cls: 'text-emerald-400' },
+        { id: 'otProd', key: 'colOtProd', align: 'text-start', cls: 'text-emerald-300' },
         { id: 'dev', key: 'colDev', align: 'text-start' },
         { id: 'prodWhp', key: 'colProdWhp', align: 'text-start' },
-        { id: 'gas', key: 'colGas', align: 'text-start', cls: 'text-amber-400' },
-        { id: 'gorTotal', key: 'colGorTotal', align: 'text-start', cls: 'text-orange-400' },
-        { id: 'water', key: 'colWater', align: 'text-start', cls: 'text-cyan-400' },
+        { id: 'gas', key: 'colGas', align: 'text-start', cls: 'text-amber-300' },
+        { id: 'gorTotal', key: 'colGorTotal', align: 'text-start', cls: 'text-orange-300' },
+        { id: 'water', key: 'colWater', align: 'text-start', cls: 'text-cyan-300' },
         { id: 'spGr', key: 'colSpGr', align: 'text-start' },
-        { id: 'api', key: 'colApi', align: 'text-start', cls: 'text-purple-400' },
+        { id: 'api', key: 'colApi', align: 'text-start', cls: 'text-rose-300' },
         { id: 'bsw', key: 'colBsw', align: 'text-start' }
       ];
     }
@@ -2415,7 +2742,7 @@
 
       const cols = getTableColumns();
       headerRow.innerHTML = cols.map(col =>
-        `<th class="py-3 px-3.5 ${col.align} font-bold uppercase tracking-wider ${col.cls || ''}" data-col="${col.id}">${t(col.key)}</th>`
+        `<th class="${col.id === 'well' ? 'lux-sticky-col ' : ''}py-3.5 px-3.5 ${col.align} font-semibold uppercase tracking-wider text-[11px] whitespace-nowrap ${col.cls || ''}" data-col="${col.id}">${t(col.key)}</th>`
       ).join('');
     }
 
@@ -2435,13 +2762,13 @@
 
       if (mode === 'peak') {
         activeDataset = [...cfg.peakDataset];
-        btnPeak.className = "px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow";
+        btnPeak.className = "px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-emerald-500/90 text-slate-950 shadow";
         btnAll.className = `px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center gap-2${!cfg.hasAllView ? ' hidden' : ''}`;
         tableTitle.textContent = t(cfg.tableTitleKey);
         tableSubtitle.textContent = t(cfg.tableSubtitleKey);
       } else {
         activeDataset = [...allDataset];
-        btnAll.className = "px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-sky-600 text-white shadow";
+        btnAll.className = "px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-2 bg-sky-500/90 text-slate-950 shadow";
         btnPeak.className = "px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center gap-2";
         tableTitle.textContent = t('tableTitleAll');
         tableSubtitle.textContent = t('tableSubtitleAll');
@@ -2464,13 +2791,18 @@
       const sourcePeak = cfg.peakDataset;
       const totalPeak = sourcePeak.reduce((acc, c) => acc + c.otProdRate, 0) || 1;
       const sortedByRate = [...sourcePeak].sort((a, b) => b.otProdRate - a.otProdRate);
+      const maxRate = (sortedByRate[0] && sortedByRate[0].otProdRate) || 1;
       const isJB = cfg.isGasLift;
       const hasOtCols = (activeField !== 'khabbaz');
 
       container.innerHTML = sortedByRate.map((r, idx) => {
         const isSelected = (selectedWell === r.well);
         const sharePct = ((r.otProdRate / totalPeak) * 100).toFixed(1);
-        const rankColor = idx === 0 ? 'text-amber-400' : (idx === 1 ? 'text-slate-300' : (idx === 2 ? 'text-amber-600' : 'text-slate-500'));
+        const barWidth = Math.max(8, Math.round((r.otProdRate / maxRate) * 100));
+        const rankColor = idx === 0 ? 'text-amber-300' : (idx === 1 ? 'text-slate-200' : (idx === 2 ? 'text-orange-400' : 'text-slate-600'));
+        const barColor = idx === 0
+          ? 'from-amber-400 to-emerald-400'
+          : (isSelected ? 'from-amber-300 to-amber-500' : 'from-emerald-500/80 to-teal-400/80');
 
         const chokeLabel = hasOtCols ? 'OT Choke:' : 'Choke:';
         const gasLabel = isJB ? 'Gas Inj:' : 'Gas:';
@@ -2479,46 +2811,50 @@
         const thirdValue = r.whp !== null && r.whp !== undefined ? r.whp : '-';
 
         return `
-          <div onclick="selectWellFilter('${r.well}')" class="bg-slate-900 border ${isSelected ? 'border-amber-400 ring-2 ring-amber-400/30 shadow-lg' : 'border-slate-800 hover:border-slate-700'} rounded-2xl p-3.5 cursor-pointer transition transform hover:-translate-y-1 relative overflow-hidden group">
-            <div class="flex items-center justify-between mb-2">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-black text-white bg-slate-800 px-2 py-0.5 rounded-lg border border-slate-700 font-mono">W-${r.well}</span>
-                <i class="fa-solid fa-crown text-[10px] ${rankColor}"></i>
+          <div onclick="selectWellFilter('${r.well}')" class="${isSelected ? 'lux-well-card-selected' : 'lux-well-card'} rounded-2xl p-3.5 cursor-pointer relative overflow-hidden group">
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span dir="ltr" class="whitespace-nowrap text-xs font-bold text-white bg-black/40 px-2 py-0.5 rounded-lg border border-white/10 font-mono tabular-nums">W-${r.well}</span>
+                <i class="fa-solid fa-crown text-[10px] ${rankColor} shrink-0" title="#${idx + 1}"></i>
               </div>
-              <span class="text-[10px] font-mono font-bold text-amber-300 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
+              <span dir="ltr" class="whitespace-nowrap text-[10px] font-mono tabular-nums font-semibold text-amber-200 bg-amber-400/10 px-1.5 py-0.5 rounded-md border border-amber-400/20">
                 ${sharePct}%
               </span>
             </div>
 
-            <div class="text-base sm:text-lg font-black font-mono text-emerald-400 tracking-tight">
+            <div dir="ltr" class="text-base sm:text-lg font-bold font-mono tabular-nums text-emerald-300 tracking-tight ${currentLang === 'ar' ? 'text-right' : 'text-left'}">
               ${r.otProdRate.toLocaleString()}
               <span class="text-[10px] text-slate-400 font-normal">STB/D</span>
             </div>
 
-            <div class="text-[10px] text-slate-400 space-y-0.5 mt-2 pt-2 border-t border-slate-800/80">
-              <div class="flex justify-between">
-                <span>${chokeLabel}</span>
-                <span class="text-amber-400 font-mono font-bold">${escapeHtml(r.choke)}</span>
+            <div class="w-full h-1 bg-white/[0.06] rounded-full overflow-hidden mt-2">
+              <div class="h-full bg-gradient-to-r ${barColor} rounded-full transition-all duration-500" style="width: ${barWidth}%"></div>
+            </div>
+
+            <div class="text-[10px] text-slate-400 space-y-1 mt-2.5 pt-2 border-t border-white/[0.06]">
+              <div class="flex justify-between gap-1">
+                <span dir="ltr">${chokeLabel}</span>
+                <span dir="ltr" class="text-amber-200 font-mono font-semibold tabular-nums">${escapeHtml(r.choke)}</span>
               </div>
-              <div class="flex justify-between">
-                <span>${gasLabel}</span>
-                <span class="text-slate-300 font-mono">${gasValue}</span>
+              <div class="flex justify-between gap-1">
+                <span dir="ltr">${gasLabel}</span>
+                <span dir="ltr" class="text-slate-200 font-mono tabular-nums">${gasValue}</span>
               </div>
-              ${!isJB ? `<div class="flex justify-between">
-                <span>GOR (scf/bbl):</span>
-                <span class="text-orange-300 font-mono font-bold">${r.gorTotal !== null && r.gorTotal !== undefined ? r.gorTotal.toLocaleString() : '-'}</span>
+              ${!isJB ? `<div class="flex justify-between gap-1">
+                <span dir="ltr">GOR:</span>
+                <span dir="ltr" class="text-orange-200 font-mono font-semibold tabular-nums">${r.gorTotal !== null && r.gorTotal !== undefined ? r.gorTotal.toLocaleString() : '-'}</span>
               </div>` : ''}
-              <div class="flex justify-between">
-                <span>${thirdLabel}</span>
-                <span class="text-slate-300 font-mono">${thirdValue}</span>
+              <div class="flex justify-between gap-1">
+                <span dir="ltr">${thirdLabel}</span>
+                <span dir="ltr" class="text-slate-200 font-mono tabular-nums">${thirdValue}</span>
               </div>
               <div class="flex justify-between text-slate-500 pt-0.5">
-                <span>Date:</span>
-                <span class="font-mono text-[9px]">${r.date}</span>
+                <span dir="ltr">Date:</span>
+                <span dir="ltr" class="font-mono text-[9px] tabular-nums">${r.date}</span>
               </div>
             </div>
 
-            <div class="mt-2 text-[10px] font-bold text-sky-400 flex items-center justify-between pt-1 border-t border-slate-800/40">
+            <div class="mt-2.5 text-[10px] font-semibold ${isSelected ? 'text-amber-300' : 'text-sky-300/90 group-hover:text-amber-200'} flex items-center justify-between pt-1.5 border-t border-white/[0.05] transition">
               <span>${isSelected ? (currentLang === 'ar' ? 'محدد حالياً' : 'Selected') : (currentLang === 'ar' ? 'فحص البئر' : 'Inspect')}</span>
               <i class="fa-solid fa-arrow-right rtl:rotate-180 text-[9px]"></i>
             </div>
@@ -2529,7 +2865,7 @@
       // Footer wells list
       const footerList = document.getElementById('footerWellsList');
       if (footerList) {
-        footerList.innerHTML = sortedByRate.map(r => `<span class="hover:text-amber-400 cursor-pointer" onclick="selectWellFilter('${r.well}')">Well ${r.well} (${r.otProdRate} STB/D)</span>`).join('<span class="text-slate-600">&bull;</span>');
+        footerList.innerHTML = sortedByRate.map(r => `<span dir="ltr" class="hover:text-amber-300 cursor-pointer whitespace-nowrap transition" onclick="selectWellFilter('${r.well}')">Well ${r.well} (${r.otProdRate.toLocaleString()} STB/D)</span>`).join('<span class="text-slate-700">&bull;</span>');
       }
     }
 
@@ -2615,35 +2951,35 @@
 
       if (activeField === 'jabal_bur') {
         tbody.innerHTML = data.map((row) => {
-          const devClass = row.deviation >= 0 ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold';
+          const devClass = row.deviation >= 0 ? 'text-emerald-300 font-semibold' : 'text-rose-400 font-semibold';
           const devSign = row.deviation > 0 ? '+' : '';
 
           return `
-            <tr class="hover:bg-slate-800/60 transition border-b border-slate-800/80">
-              <td class="py-2.5 px-3.5 text-center font-mono">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            <tr class="transition border-b border-white/[0.045]">
+              <td class="lux-sticky-col py-3 px-3.5 text-center font-mono whitespace-nowrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-amber-400/10 text-amber-200 border border-amber-400/25">
                   Well ${escapeHtml(row.well)}
-                  <i class="fa-solid fa-crown text-[9px] text-amber-400" title="Highest OT Production"></i>
+                  <i class="fa-solid fa-crown text-[9px] text-amber-300" title="Highest OT Production"></i>
                 </span>
               </td>
-              <td class="py-2.5 px-3.5 text-start font-medium">
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 border border-slate-700">
+              <td class="py-3 px-3.5 text-start font-medium">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] bg-white/[0.04] text-slate-200 border border-white/[0.08] whitespace-nowrap">
                   ${fieldName}
                 </span>
               </td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300 whitespace-nowrap">${escapeHtml(row.date)}</td>
-              <td class="py-2.5 px-3.5 text-start text-[11px] text-slate-300 min-w-[180px]">${escapeHtml(row.gospChoke || '-')}</td>
-              <td class="py-2.5 px-3.5 text-center font-mono font-bold text-amber-300">${escapeHtml(row.otChoke || '-')}</td>
-              <td class="py-2.5 px-3.5 text-center font-semibold text-slate-400">${escapeHtml(row.type)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${fmtNum(row.whp, 1)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${fmtNum(row.chokeUpPress)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono font-bold text-amber-400">${fmtNum(row.gasRate, 3)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono font-semibold text-purple-300">${fmtNum(row.glPress)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${row.nocProd.toLocaleString()}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono font-bold text-emerald-400">${fmtComma(row.otProdRate, 1)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono ${devClass}">${devSign}${fmtComma(row.deviation, 1)}</td>
-              <td class="py-2.5 px-3.5 text-center font-mono text-slate-600">-</td>
-              <td class="py-2.5 px-3.5 text-center font-mono text-slate-600">-</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300 whitespace-nowrap">${escapeHtml(row.date)}</td>
+              <td class="py-3 px-3.5 text-start text-[11px] text-slate-300 min-w-[180px]">${escapeHtml(row.gospChoke || '-')}</td>
+              <td class="py-3 px-3.5 text-center font-mono tabular-nums font-semibold text-amber-200">${escapeHtml(row.otChoke || '-')}</td>
+              <td class="py-3 px-3.5 text-center font-semibold text-slate-400">${escapeHtml(row.type)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${fmtNum(row.whp, 1)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${fmtNum(row.chokeUpPress)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums font-semibold text-amber-300">${fmtNum(row.gasRate, 3)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums font-semibold text-rose-200">${fmtNum(row.glPress)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${row.nocProd.toLocaleString()}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums font-bold text-emerald-300">${fmtComma(row.otProdRate, 1)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums ${devClass}"><span dir="ltr" class="inline-block">${devSign}${fmtComma(row.deviation, 1)}</span></td>
+              <td class="py-3 px-3.5 text-center font-mono text-slate-600">-</td>
+              <td class="py-3 px-3.5 text-center font-mono text-slate-600">-</td>
             </tr>
           `;
         }).join('');
@@ -2653,17 +2989,17 @@
           const sumOt = Math.round(data.reduce((a, r) => a + r.otProdRate, 0));
           const sumDev = Math.round(data.reduce((a, r) => a + r.deviation, 0));
           const sumGas = data.reduce((a, r) => a + (r.gasRate || 0), 0);
-          const sumDevClass = sumDev >= 0 ? 'text-emerald-400' : 'text-rose-400';
+          const sumDevClass = sumDev >= 0 ? 'text-emerald-300' : 'text-rose-400';
 
           tfoot.classList.remove('hidden');
           tfoot.innerHTML = `
             <tr>
-              <td colspan="8" class="py-3 px-3.5 text-end text-amber-300 font-black uppercase tracking-wider">${t('tableTotalLabel')}</td>
-              <td class="py-3 px-3.5 text-start font-mono text-amber-300">${sumGas.toFixed(3)}</td>
-              <td class="py-3 px-3.5"></td>
-              <td class="py-3 px-3.5 text-start font-mono text-white bg-emerald-950/50">${sumNoc.toLocaleString()}</td>
-              <td class="py-3 px-3.5 text-start font-mono text-emerald-300 bg-emerald-950/60">${sumOt.toLocaleString()}</td>
-              <td class="py-3 px-3.5 text-start font-mono ${sumDevClass} bg-emerald-950/50">${sumDev > 0 ? '+' : ''}${sumDev.toLocaleString()}</td>
+              <td colspan="8" class="py-3.5 px-3.5 text-end text-amber-200 font-bold uppercase tracking-wider text-[11px]">${t('tableTotalLabel')}</td>
+              <td class="py-3.5 px-3.5 text-start font-mono tabular-nums text-amber-200">${sumGas.toFixed(3)}</td>
+              <td class="py-3.5 px-3.5"></td>
+              <td class="py-3.5 px-3.5 text-start font-mono tabular-nums text-white bg-emerald-500/[0.08]">${sumNoc.toLocaleString()}</td>
+              <td class="py-3.5 px-3.5 text-start font-mono tabular-nums text-emerald-300 bg-emerald-500/[0.12]">${sumOt.toLocaleString()}</td>
+              <td class="py-3.5 px-3.5 text-start font-mono tabular-nums ${sumDevClass} bg-emerald-500/[0.08]"><span dir="ltr" class="inline-block">${sumDev > 0 ? '+' : ''}${sumDev.toLocaleString()}</span></td>
               <td colspan="2"></td>
             </tr>
           `;
@@ -2673,42 +3009,42 @@
 
       if (activeField === 'sarbashah') {
         tbody.innerHTML = data.map((row) => {
-          const devClass = row.deviation >= 0 ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold';
+          const devClass = row.deviation >= 0 ? 'text-emerald-300 font-semibold' : 'text-rose-400 font-semibold';
           const devSign = row.deviation > 0 ? '+' : '';
 
           return `
-            <tr class="hover:bg-slate-800/60 transition border-b border-slate-800/80">
-              <td class="py-2.5 px-3.5 text-center font-mono">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            <tr class="transition border-b border-white/[0.045]">
+              <td class="lux-sticky-col py-3 px-3.5 text-center font-mono whitespace-nowrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-amber-400/10 text-amber-200 border border-amber-400/25">
                   Well ${escapeHtml(row.well)}
-                  <i class="fa-solid fa-crown text-[9px] text-amber-400" title="Highest OT Production"></i>
+                  <i class="fa-solid fa-crown text-[9px] text-amber-300" title="Highest OT Production"></i>
                 </span>
               </td>
-              <td class="py-2.5 px-3.5 text-start font-medium">
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
+              <td class="py-3 px-3.5 text-start font-medium">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] bg-white/[0.04] text-slate-200 border border-white/[0.08] whitespace-nowrap">
                   ${fieldName}
                 </span>
               </td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300 whitespace-nowrap">${escapeHtml(row.date)}</td>
-              <td class="py-2.5 px-3.5 text-start text-[11px] text-slate-300 min-w-[190px]">${escapeHtml(row.gospChoke || '-')}</td>
-              <td class="py-2.5 px-3.5 text-center font-mono font-bold text-amber-300">${escapeHtml(row.otChoke || '-')}</td>
-              <td class="py-2.5 px-3.5 text-center font-semibold text-slate-400">${escapeHtml(row.type)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${fmtNum(row.whp, 1)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${fmtNum(row.chokeUpPress)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${row.nocProd.toLocaleString()}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono font-bold text-emerald-400">${fmtComma(row.otProdRate, 1)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono ${devClass}">${devSign}${row.deviation.toLocaleString()}</td>
-              <td class="py-2.5 px-3.5 text-center font-mono text-slate-300">${fmtNum(row.usPress)}</td>
-              <td class="py-2.5 px-3.5 text-center font-mono text-slate-300">${fmtNum(row.dsPress)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${fmtNum(row.prodWHP)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono font-bold text-amber-400">${fmtNum(row.gasRate, 3)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono ${row.water > 0 ? 'text-cyan-400 font-bold' : 'text-slate-500'}">${fmtNum(row.water, 1)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-400">${fmtNum(row.spGr, 3)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono font-bold text-purple-300">${row.api !== null && row.api !== undefined ? `${row.api.toFixed(1)}°` : '-'}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${row.bsw !== null && row.bsw !== undefined ? `${row.bsw.toFixed(1)}%` : '-'}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-orange-300">${fmtNum(row.gor1)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono text-orange-300">${fmtNum(row.gor2)}</td>
-              <td class="py-2.5 px-3.5 text-start font-mono font-bold text-orange-400">${fmtNum(row.gorTotal)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300 whitespace-nowrap">${escapeHtml(row.date)}</td>
+              <td class="py-3 px-3.5 text-start text-[11px] text-slate-300 min-w-[190px]">${escapeHtml(row.gospChoke || '-')}</td>
+              <td class="py-3 px-3.5 text-center font-mono tabular-nums font-semibold text-amber-200">${escapeHtml(row.otChoke || '-')}</td>
+              <td class="py-3 px-3.5 text-center font-semibold text-slate-400">${escapeHtml(row.type)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${fmtNum(row.whp, 1)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${fmtNum(row.chokeUpPress)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${row.nocProd.toLocaleString()}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums font-bold text-emerald-300">${fmtComma(row.otProdRate, 1)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums ${devClass}"><span dir="ltr" class="inline-block">${devSign}${row.deviation.toLocaleString()}</span></td>
+              <td class="py-3 px-3.5 text-center font-mono tabular-nums text-slate-300">${fmtNum(row.usPress)}</td>
+              <td class="py-3 px-3.5 text-center font-mono tabular-nums text-slate-300">${fmtNum(row.dsPress)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${fmtNum(row.prodWHP)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums font-semibold text-amber-300">${fmtNum(row.gasRate, 3)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums ${row.water > 0 ? 'text-cyan-300 font-semibold' : 'text-slate-500'}">${fmtNum(row.water, 1)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-400">${fmtNum(row.spGr, 3)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums font-semibold text-rose-200">${row.api !== null && row.api !== undefined ? `${row.api.toFixed(1)}°` : '-'}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${row.bsw !== null && row.bsw !== undefined ? `${row.bsw.toFixed(1)}%` : '-'}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-orange-200">${fmtNum(row.gor1)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums text-orange-200">${fmtNum(row.gor2)}</td>
+              <td class="py-3 px-3.5 text-start font-mono tabular-nums font-semibold text-orange-300">${fmtNum(row.gorTotal)}</td>
             </tr>
           `;
         }).join('');
@@ -2719,18 +3055,18 @@
           const sumDev = Math.round(data.reduce((a, r) => a + r.deviation, 0));
           const sumGas = data.reduce((a, r) => a + (r.gasRate || 0), 0);
           const sumWater = data.reduce((a, r) => a + (r.water || 0), 0);
-          const sumDevClass = sumDev >= 0 ? 'text-emerald-400' : 'text-rose-400';
+          const sumDevClass = sumDev >= 0 ? 'text-emerald-300' : 'text-rose-400';
 
           tfoot.classList.remove('hidden');
           tfoot.innerHTML = `
             <tr>
-              <td colspan="8" class="py-3 px-3.5 text-end text-amber-300 font-black uppercase tracking-wider">${t('tableTotalLabel')}</td>
-              <td class="py-3 px-3.5 text-start font-mono text-white bg-emerald-950/50">${sumNoc.toLocaleString()}</td>
-              <td class="py-3 px-3.5 text-start font-mono text-emerald-300 bg-emerald-950/60">${sumOt.toLocaleString()}</td>
-              <td class="py-3 px-3.5 text-start font-mono ${sumDevClass} bg-emerald-950/50">${sumDev > 0 ? '+' : ''}${sumDev.toLocaleString()}</td>
+              <td colspan="8" class="py-3.5 px-3.5 text-end text-amber-200 font-bold uppercase tracking-wider text-[11px]">${t('tableTotalLabel')}</td>
+              <td class="py-3.5 px-3.5 text-start font-mono tabular-nums text-white bg-emerald-500/[0.08]">${sumNoc.toLocaleString()}</td>
+              <td class="py-3.5 px-3.5 text-start font-mono tabular-nums text-emerald-300 bg-emerald-500/[0.12]">${sumOt.toLocaleString()}</td>
+              <td class="py-3.5 px-3.5 text-start font-mono tabular-nums ${sumDevClass} bg-emerald-500/[0.08]"><span dir="ltr" class="inline-block">${sumDev > 0 ? '+' : ''}${sumDev.toLocaleString()}</span></td>
               <td colspan="3"></td>
-              <td class="py-3 px-3.5 text-start font-mono text-amber-300">${sumGas.toFixed(3)}</td>
-              <td class="py-3 px-3.5 text-start font-mono text-cyan-300">${sumWater.toFixed(1)}</td>
+              <td class="py-3.5 px-3.5 text-start font-mono tabular-nums text-amber-200">${sumGas.toFixed(3)}</td>
+              <td class="py-3.5 px-3.5 text-start font-mono tabular-nums text-cyan-200">${sumWater.toFixed(1)}</td>
               <td colspan="6"></td>
             </tr>
           `;
@@ -2741,36 +3077,36 @@
       if (tfoot) tfoot.classList.add('hidden');
 
       tbody.innerHTML = data.map((row) => {
-        const devClass = row.deviation >= 0 ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold';
+        const devClass = row.deviation >= 0 ? 'text-emerald-300 font-semibold' : 'text-rose-400 font-semibold';
         const devSign = row.deviation > 0 ? '+' : '';
 
         return `
-          <tr class="hover:bg-slate-800/60 transition border-b border-slate-800/80">
-            <td class="py-2.5 px-3.5 text-center font-mono">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          <tr class="transition border-b border-white/[0.045]">
+            <td class="lux-sticky-col py-3 px-3.5 text-center font-mono whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-amber-400/10 text-amber-200 border border-amber-400/25">
                 Well ${row.well}
-                <i class="fa-solid fa-crown text-[9px] text-amber-400" title="Peak OT Test"></i>
+                <i class="fa-solid fa-crown text-[9px] text-amber-300" title="Peak OT Test"></i>
               </span>
             </td>
-            <td class="py-2.5 px-3.5 text-start font-medium">
-              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 border border-slate-700">
+            <td class="py-3 px-3.5 text-start font-medium">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] bg-white/[0.04] text-slate-200 border border-white/[0.08] whitespace-nowrap">
                 ${fieldName}
               </span>
             </td>
-            <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${row.date}</td>
-            <td class="py-2.5 px-3.5 text-center font-mono font-bold text-amber-300">${row.choke || '-'}</td>
-            <td class="py-2.5 px-3.5 text-center font-semibold text-slate-400">${row.type}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${row.whp.toLocaleString()}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono text-slate-400">${row.nocProd.toLocaleString()}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono font-bold text-emerald-400">${row.otProdRate.toLocaleString()}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono ${devClass}">${devSign}${row.deviation.toLocaleString()}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${row.prodWHP.toLocaleString()}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono font-bold text-amber-400">${row.gasRate.toFixed(3)}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono font-bold text-orange-300">${row.gorTotal !== null && row.gorTotal !== undefined ? row.gorTotal.toLocaleString() : '<span class="text-slate-600">-</span>'}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono ${row.water > 0 ? 'text-cyan-400 font-bold' : 'text-slate-500'}">${row.water.toFixed(1)}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono text-slate-400">${row.spGr.toFixed(3)}</td>
-            <td class="py-2.5 px-3.5 text-start font-mono font-bold text-purple-300">${row.api.toFixed(1)}°</td>
-            <td class="py-2.5 px-3.5 text-start font-mono text-slate-300">${row.bsw.toFixed(2)}%</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300 whitespace-nowrap">${row.date}</td>
+            <td class="py-3 px-3.5 text-center font-mono tabular-nums font-semibold text-amber-200">${row.choke || '-'}</td>
+            <td class="py-3 px-3.5 text-center font-semibold text-slate-400">${row.type}</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${row.whp.toLocaleString()}</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-400">${row.nocProd.toLocaleString()}</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums font-bold text-emerald-300">${row.otProdRate.toLocaleString()}</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums ${devClass}"><span dir="ltr" class="inline-block">${devSign}${row.deviation.toLocaleString()}</span></td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${row.prodWHP.toLocaleString()}</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums font-semibold text-amber-300">${row.gasRate.toFixed(3)}</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums font-semibold text-orange-200">${row.gorTotal !== null && row.gorTotal !== undefined ? row.gorTotal.toLocaleString() : '<span class="text-slate-600">-</span>'}</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums ${row.water > 0 ? 'text-cyan-300 font-semibold' : 'text-slate-500'}">${row.water.toFixed(1)}</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-400">${row.spGr.toFixed(3)}</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums font-semibold text-rose-200">${row.api.toFixed(1)}°</td>
+            <td class="py-3 px-3.5 text-start font-mono tabular-nums text-slate-300">${row.bsw.toFixed(2)}%</td>
           </tr>
         `;
       }).join('');
@@ -2806,8 +3142,8 @@
 
         const roundedDev = Math.round(totalDev);
         const devEl = document.getElementById('kpiTotalWater');
-        devEl.className = `text-2xl font-black mt-1 ${roundedDev >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-        devEl.innerHTML = `${roundedDev > 0 ? '+' : ''}${roundedDev.toLocaleString()} <span class="text-xs text-slate-400 font-normal">STB/D</span>`;
+        devEl.className = `text-2xl font-bold font-mono tabular-nums tracking-tight mt-1.5 ${roundedDev >= 0 ? 'text-emerald-300' : 'text-rose-400'}`;
+        devEl.innerHTML = `<span dir="ltr" class="inline-block">${roundedDev > 0 ? '+' : ''}${roundedDev.toLocaleString()}</span> <span class="text-xs text-slate-400 font-normal">STB/D</span>`;
         document.getElementById('kpi6Subtitle').textContent = currentLang === 'ar'
           ? `مقارنة بمستهدف NOC (${Math.round(totalNoc).toLocaleString()} bbl/d)`
           : `vs NOC Target (${Math.round(totalNoc).toLocaleString()} bbl/d)`;
@@ -2816,7 +3152,7 @@
         const avgAPI = data.length ? (data.reduce((acc, c) => acc + (c.api || 0), 0) / data.length) : 0;
         document.getElementById('kpiAvgAPI').innerHTML = `${avgAPI.toFixed(1)}° <span class="text-xs text-slate-400 font-normal">API</span>`;
         const waterEl = document.getElementById('kpiTotalWater');
-        waterEl.className = 'text-2xl font-black text-cyan-400 mt-1';
+        waterEl.className = 'text-2xl font-bold font-mono tabular-nums tracking-tight text-cyan-300 mt-1.5';
         waterEl.innerHTML = `${totalWater.toFixed(1)} <span class="text-xs text-slate-400 font-normal">STB/D</span>`;
         document.getElementById('kpi6Subtitle').textContent = t('kpiWaterSubtitle');
       }
@@ -2825,10 +3161,80 @@
     // -------------------------------------------------------------
     // 9. Interactive Visualizations (Charts)
     // -------------------------------------------------------------
+    function makeBarGradient(ctx, topColor, bottomColor) {
+      const grad = ctx.createLinearGradient(0, 0, 0, 290);
+      grad.addColorStop(0, topColor);
+      grad.addColorStop(1, bottomColor);
+      return grad;
+    }
+
+    function getLuxTooltipConfig() {
+      return {
+        backgroundColor: 'rgba(9, 12, 19, 0.96)',
+        titleColor: '#f0d68a',
+        bodyColor: '#e2e8f0',
+        borderColor: 'rgba(212, 175, 55, 0.42)',
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 10,
+        boxPadding: 5,
+        usePointStyle: true,
+        titleFont: { weight: '700', size: 12 },
+        bodyFont: { family: 'IBM Plex Mono, Inter, Cairo, sans-serif', size: 11 }
+      };
+    }
+
+    function getLuxLegendConfig(position = 'top') {
+      return {
+        position,
+        labels: {
+          color: '#cbd5e1',
+          usePointStyle: true,
+          pointStyle: 'circle',
+          boxWidth: 8,
+          boxHeight: 8,
+          padding: 14,
+          font: { size: 11, weight: '600' }
+        }
+      };
+    }
+
+    function getLuxAxisConfig(titleText, position = 'left', drawGrid = true) {
+      return {
+        position,
+        border: { display: false },
+        grid: {
+          display: drawGrid,
+          color: 'rgba(148, 163, 184, 0.08)',
+          tickLength: 0
+        },
+        ticks: {
+          color: '#8893a7',
+          padding: 8,
+          font: { family: 'IBM Plex Mono, Inter, sans-serif', size: 10 }
+        },
+        title: {
+          display: Boolean(titleText),
+          text: titleText,
+          color: '#94a3b8',
+          font: { size: 11, weight: '600' }
+        }
+      };
+    }
+
     function initCharts(data) {
-      Chart.defaults.color = '#94a3b8';
-      Chart.defaults.borderColor = '#1e293b';
-      Chart.defaults.font.family = (currentLang === 'ar' ? 'Cairo' : 'Inter');
+      Chart.defaults.color = '#8893a7';
+      Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.08)';
+      Chart.defaults.font.family = (currentLang === 'ar' ? 'Cairo, Inter, sans-serif' : 'Inter, system-ui, sans-serif');
+
+      const xAxisBase = {
+        border: { display: false },
+        grid: { display: false },
+        ticks: {
+          color: '#94a3b8',
+          font: { size: 10, weight: '500' }
+        }
+      };
 
       // 1. Chart 1 Canvas
       const ctx1 = document.getElementById('chart1Canvas').getContext('2d');
@@ -2839,9 +3245,14 @@
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
+          plugins: {
+            tooltip: getLuxTooltipConfig(),
+            legend: getLuxLegendConfig('top')
+          },
           scales: {
-            y: { position: 'left', title: { display: true, text: 'Oil (STB/D)' } },
-            y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Gas (MMSCFD)' } }
+            x: xAxisBase,
+            y: getLuxAxisConfig('Oil (STB/D)', 'left', true),
+            y1: getLuxAxisConfig('Gas (MMSCFD)', 'right', false)
           }
         }
       });
@@ -2854,8 +3265,10 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          cutout: '64%',
           plugins: {
-            legend: { position: 'right' }
+            tooltip: getLuxTooltipConfig(),
+            legend: getLuxLegendConfig('right')
           }
         }
       });
@@ -2868,8 +3281,13 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          plugins: {
+            tooltip: getLuxTooltipConfig(),
+            legend: getLuxLegendConfig('top')
+          },
           scales: {
-            y: { title: { display: true, text: 'Deviation (bbl/d)' } }
+            x: xAxisBase,
+            y: getLuxAxisConfig('Deviation (bbl/d)', 'left', true)
           }
         }
       });
@@ -2883,13 +3301,19 @@
           responsive: true,
           maintainAspectRatio: false,
           spanGaps: true,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            tooltip: getLuxTooltipConfig(),
+            legend: getLuxLegendConfig('top')
+          },
           scales: {
-            y: { title: { display: true, text: 'Pressure (Psig)' } }
+            x: xAxisBase,
+            y: getLuxAxisConfig('Pressure (Psig)', 'left', true)
           }
         }
       });
 
-      // 5. Chart 5 Canvas (GOR Total Bar for Khabbaz)
+      // 5. Chart 5 Canvas (GOR Total Bar for Khabbaz & Sarbashah)
       const ctx5 = document.getElementById('chart5Canvas').getContext('2d');
       charts.chart5 = new Chart(ctx5, {
         type: 'bar',
@@ -2897,8 +3321,13 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          plugins: {
+            tooltip: getLuxTooltipConfig(),
+            legend: getLuxLegendConfig('top')
+          },
           scales: {
-            y: { title: { display: true, text: 'GOR Total (scf/bbl)' } }
+            x: xAxisBase,
+            y: getLuxAxisConfig('GOR Total (scf/bbl)', 'left', true)
           }
         }
       });
@@ -2909,6 +3338,8 @@
     function updateCharts(data) {
       if (!charts.chart1) return;
 
+      Chart.defaults.font.family = (currentLang === 'ar' ? 'Cairo, Inter, sans-serif' : 'Inter, system-ui, sans-serif');
+
       const cfg = getFieldCfg();
       const isJB = cfg.isGasLift;
       const isSarbashah = (activeField === 'sarbashah');
@@ -2917,17 +3348,22 @@
       const gasData = data.map(r => (r.gasRate !== null && r.gasRate !== undefined) ? Number(r.gasRate.toFixed((isJB || isSarbashah) ? 3 : 2)) : null);
       const devData = data.map(r => r.deviation);
 
-      // Chart 1: Bar
+      // Chart 1: Bar with Satin Gradients
+      const ctx1 = charts.chart1.ctx;
+      const oilGrad = makeBarGradient(ctx1, 'rgba(52, 211, 153, 0.92)', 'rgba(13, 148, 136, 0.35)');
+      const gasGrad = makeBarGradient(ctx1, 'rgba(240, 214, 138, 0.92)', 'rgba(180, 138, 32, 0.35)');
+
       charts.chart1.options.scales.y1.title.text = isJB ? 'Gas Injection (MMSCFD)' : 'Gas (MMSCFD)';
       charts.chart1.data.labels = labels;
       charts.chart1.data.datasets = [
         {
           label: currentLang === 'ar' ? 'أعلى إنتاجية فحص (STB/D)' : 'Peak Tested OT Prod (STB/D)',
           data: oilData,
-          backgroundColor: 'rgba(16, 185, 129, 0.85)',
-          borderColor: '#10b981',
-          borderWidth: 1.5,
-          borderRadius: 6,
+          backgroundColor: oilGrad,
+          borderColor: '#34d399',
+          borderWidth: 1,
+          borderRadius: { topLeft: 7, topRight: 7 },
+          borderSkipped: 'bottom',
           yAxisID: 'y'
         },
         {
@@ -2935,67 +3371,90 @@
             ? (currentLang === 'ar' ? 'معدل حقن الغاز (MMSCFD)' : 'Gas Injection (MMSCFD)')
             : (currentLang === 'ar' ? 'معدل تدفق الغاز (MMSCFD)' : 'Gas Flow (MMSCFD)'),
           data: gasData,
-          backgroundColor: 'rgba(245, 158, 11, 0.9)',
-          borderColor: '#f59e0b',
-          borderWidth: 1.5,
-          borderRadius: 6,
+          backgroundColor: gasGrad,
+          borderColor: '#d4af37',
+          borderWidth: 1,
+          borderRadius: { topLeft: 7, topRight: 7 },
+          borderSkipped: 'bottom',
           yAxisID: 'y1'
         }
       ];
       charts.chart1.update();
 
-      // Chart 2: Donut
+      // Chart 2: Donut (Harmonized Luxury Palette)
       charts.chart2.data.labels = data.map(r => `Well ${r.well}`);
       charts.chart2.data.datasets = [{
         data: oilData,
-        backgroundColor: ['#10b981', '#0284c7', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#14b8a6'],
-        borderWidth: 2,
-        borderColor: '#0f172a'
+        backgroundColor: ['#26c485', '#d4af37', '#4a90d9', '#d66891', '#38b6c7', '#e08242', '#7da2d4', '#63b995', '#b89445'],
+        borderWidth: 2.5,
+        borderColor: '#0e131c',
+        hoverOffset: 8
       }];
       charts.chart2.update();
 
       // Chart 3: Deviation
+      const ctx3 = charts.chart3.ctx;
+      const devPosGrad = makeBarGradient(ctx3, 'rgba(52, 211, 153, 0.88)', 'rgba(16, 185, 129, 0.30)');
+      const devNegGrad = makeBarGradient(ctx3, 'rgba(244, 63, 94, 0.85)', 'rgba(190, 18, 60, 0.35)');
       charts.chart3.data.labels = labels;
       charts.chart3.data.datasets = [{
         label: currentLang === 'ar' ? 'الانحراف عن المستهدف (Deviation)' : 'Peak Target Deviation (bbl/d)',
         data: devData,
-        backgroundColor: devData.map(v => v >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(244, 63, 94, 0.8)'),
-        borderColor: devData.map(v => v >= 0 ? '#10b981' : '#f43f5e'),
-        borderWidth: 1.5,
-        borderRadius: 4
+        backgroundColor: devData.map(v => v >= 0 ? devPosGrad : devNegGrad),
+        borderColor: devData.map(v => v >= 0 ? '#34d399' : '#f43f5e'),
+        borderWidth: 1,
+        borderRadius: 6
       }];
       charts.chart3.update();
 
-      // Chart 4: Pressures
+      // Chart 4: Pressures with Satin Area Fill
+      const ctx4 = charts.chart4.ctx;
+      const whpAreaGrad = makeBarGradient(ctx4, 'rgba(90, 169, 230, 0.22)', 'rgba(90, 169, 230, 0.01)');
       charts.chart4.data.labels = labels;
       if (isJB) {
         charts.chart4.data.datasets = [
           {
             label: 'WHP OT (Psig)',
             data: data.map(r => r.whp),
-            borderColor: '#0284c7',
-            backgroundColor: 'rgba(2, 132, 199, 0.1)',
-            pointRadius: 5,
-            tension: 0.3,
+            borderColor: '#5aa9e6',
+            backgroundColor: whpAreaGrad,
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#5aa9e6',
+            pointBorderColor: '#0e131c',
+            pointBorderWidth: 1.5,
+            tension: 0.32,
+            fill: true,
             spanGaps: true
           },
           {
             label: 'Choke UP Press. (Psig)',
             data: data.map(r => r.chokeUpPress),
-            borderColor: '#f59e0b',
-            backgroundColor: 'rgba(245, 158, 11, 0.1)',
-            pointRadius: 5,
-            tension: 0.3,
+            borderColor: '#e5c158',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#e5c158',
+            pointBorderColor: '#0e131c',
+            pointBorderWidth: 1.5,
+            tension: 0.32,
             spanGaps: true
           },
           {
             label: 'G.L Press (Valve USP)',
             data: data.map(r => r.glPress),
-            borderColor: '#a855f7',
+            borderColor: '#df7ca0',
             borderDash: [5, 5],
             backgroundColor: 'transparent',
-            pointRadius: 5,
-            tension: 0.3,
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#df7ca0',
+            pointBorderColor: '#0e131c',
+            pointBorderWidth: 1.5,
+            tension: 0.32,
             spanGaps: true
           }
         ];
@@ -3004,48 +3463,68 @@
           {
             label: 'WHP OT (Psig)',
             data: data.map(r => r.whp),
-            borderColor: '#0284c7',
-            backgroundColor: 'rgba(2, 132, 199, 0.1)',
-            pointRadius: 5,
-            tension: 0.3,
+            borderColor: '#5aa9e6',
+            backgroundColor: whpAreaGrad,
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#5aa9e6',
+            pointBorderColor: '#0e131c',
+            pointBorderWidth: 1.5,
+            tension: 0.32,
+            fill: true,
             spanGaps: true
           },
           {
             label: 'Choke UP Press. (Psig)',
             data: data.map(r => r.chokeUpPress),
-            borderColor: '#f59e0b',
-            backgroundColor: 'rgba(245, 158, 11, 0.1)',
-            pointRadius: 5,
-            tension: 0.3,
+            borderColor: '#e5c158',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#e5c158',
+            pointBorderColor: '#0e131c',
+            pointBorderWidth: 1.5,
+            tension: 0.32,
             spanGaps: true
           },
           {
             label: 'U/S press',
             data: data.map(r => r.usPress),
-            borderColor: '#10b981',
+            borderColor: '#34d399',
             backgroundColor: 'transparent',
-            pointRadius: 4,
-            tension: 0.3,
+            borderWidth: 2,
+            pointRadius: 3.5,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#34d399',
+            tension: 0.32,
             spanGaps: true
           },
           {
             label: 'D/S press',
             data: data.map(r => r.dsPress),
-            borderColor: '#ec4899',
+            borderColor: '#df7ca0',
             borderDash: [4, 4],
             backgroundColor: 'transparent',
-            pointRadius: 4,
-            tension: 0.3,
+            borderWidth: 2,
+            pointRadius: 3.5,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#df7ca0',
+            tension: 0.32,
             spanGaps: true
           },
           {
             label: 'Prod WH.P (Psig)',
             data: data.map(r => r.prodWHP),
-            borderColor: '#a855f7',
+            borderColor: '#38c6d9',
             borderDash: [5, 5],
             backgroundColor: 'transparent',
-            pointRadius: 5,
-            tension: 0.3,
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#38c6d9',
+            tension: 0.32,
             spanGaps: true
           }
         ];
@@ -3054,17 +3533,29 @@
           {
             label: 'WHP (Psig)',
             data: data.map(r => r.whp),
-            borderColor: '#0284c7',
-            backgroundColor: 'rgba(2, 132, 199, 0.1)',
+            borderColor: '#5aa9e6',
+            backgroundColor: whpAreaGrad,
+            borderWidth: 2.2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#5aa9e6',
+            pointBorderColor: '#0e131c',
+            pointBorderWidth: 1.5,
             tension: 0.35,
             fill: true
           },
           {
             label: 'Prod WH.P (Psig)',
             data: data.map(r => r.prodWHP),
-            borderColor: '#a855f7',
+            borderColor: '#df7ca0',
             borderDash: [5, 5],
             backgroundColor: 'transparent',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#df7ca0',
+            pointBorderColor: '#0e131c',
+            pointBorderWidth: 1.5,
             tension: 0.35
           }
         ];
@@ -3073,15 +3564,18 @@
 
       // Chart 5: GOR Total (Natural Flow fields: Khabbaz & Sarbashah)
       if (charts.chart5 && !isJB) {
+        const ctx5 = charts.chart5.ctx;
+        const gorGrad = makeBarGradient(ctx5, 'rgba(229, 143, 76, 0.92)', 'rgba(180, 83, 9, 0.32)');
         const gorRows = data.filter(r => r.gorTotal !== null && r.gorTotal !== undefined);
         charts.chart5.data.labels = gorRows.map(r => `Well ${r.well} (${r.otProdRate.toLocaleString()} STB/D)`);
         charts.chart5.data.datasets = [{
           label: currentLang === 'ar' ? 'نسبة GOR Total (scf/bbl)' : 'GOR Total (scf/bbl)',
           data: gorRows.map(r => r.gorTotal),
-          backgroundColor: 'rgba(249, 115, 22, 0.85)',
-          borderColor: '#f97316',
-          borderWidth: 1.5,
-          borderRadius: 6
+          backgroundColor: gorGrad,
+          borderColor: '#e58f4c',
+          borderWidth: 1,
+          borderRadius: { topLeft: 7, topRight: 7 },
+          borderSkipped: 'bottom'
         }];
         charts.chart5.update();
       }
